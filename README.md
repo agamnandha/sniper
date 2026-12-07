@@ -10,11 +10,13 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 
 ## What is in it
 
-- Twelve story contracts, from a walled compound at midday to a mountain airstrip in a crosswind
+- Thirteen story contracts, from a walled compound at midday to a running fight up a market street with mortars walking in behind you
 - A training course, an endless Holdout mode and a daily contract with modifiers
 - Three difficulties, first and third person views
+- Sprinting, sliding, and climbing over walls and onto low roofs
 - Stealth: sight cones, hearing, bodies being found, alarm runners, takedowns, thrown stones
 - Bullet drop and wind, with wind marks and a ranged scope
+- A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Guard types: heavies, spotters, marksmen and guard dogs that bark but do not bite
 - Weather: dust fronts and rain that change what guards can see and hear
 - Career points, ranks, unlockable gear, medals and a service record
@@ -31,6 +33,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 | Zoom | Mouse wheel while scoped |
 | Sprint / hold breath | Left Shift |
 | Jump | Space |
+| Climb a ledge | Space twice |
 | Crouch / slide | C |
 | Reload | R |
 | Switch weapon | 1 2 3 |
