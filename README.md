@@ -1,6 +1,6 @@
 # Dustline
 
-A 3D sniper game that runs in the browser. One file, no install, no build step.
+A 3D sniper game that runs in the browser. One page, no install.
 
 ## Play
 
@@ -10,17 +10,21 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 
 ## What is in it
 
-- Thirteen story contracts, from a walled compound at midday to a running fight up a market street with mortars walking in behind you
+- Fourteen story contracts: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, and a night raid across rooftops
 - A training course, an endless Holdout mode and a daily contract with modifiers
 - Three difficulties, first and third person views
-- Sprinting, sliding, and climbing over walls and onto low roofs
+- A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
+- Movement: sprint, slide, climb walls and low roofs, leap an alley and catch the far edge
 - Stealth: sight cones, hearing, bodies being found, alarm runners, takedowns, thrown stones
+- Guards that work together: some flank, one throws a grenade when you sit tight, a wounded man is pulled into cover
 - Bullet drop and wind, with wind marks and a ranged scope
-- A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Guard types: heavies, spotters, marksmen and guard dogs that bark but do not bite
 - Weather: dust fronts and rain that change what guards can see and hear
-- Career points, ranks, unlockable gear, medals and a service record
+- Yellow markers over every place you still have to go
+- A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
+- Career points, ranks, medals and a service record
 - Touch controls with an adjustable layout, gamepad support, key rebinding and a colour-blind option
+- Graphics on Auto lower themselves if the frame rate drops; a frame-rate readout is in Settings
 
 ## Controls (desktop defaults)
 
@@ -52,8 +56,40 @@ Every key can be changed under Settings and controls.
 
 Progress is kept in the browser's local storage, separately for each address the game is opened from. To move it to another browser or address, open Service record, copy the progress code, and load it in the other place.
 
+## Working on it
+
+`index.html` is built from the files in `src/`. Edit those, not `index.html`.
+
+```
+src/index.html      the page, with /*STYLE*/ and /*SCRIPT*/ placeholders
+src/style.css       all styles
+src/js/NN-*.js      the game, in sections, joined in name order
+build.py            joins them into index.html
+tests/              browser tests, see tests/README.md
+```
+
+```
+python3 build.py            # write index.html
+python3 build.py --check    # fail if index.html is out of date
+python3 tests/run_all.py    # run the tests against the built page
+```
+
+The build only joins files. Nothing is bundled, transformed or minified, and the sections share one script scope, so the order of the files matters.
+
+| Section | What lives there |
+| --- | --- |
+| `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
+| `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
+| `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles |
+| `11-audio`, `12-music` | sound effects (generated in code) and the music |
+| `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
+| `16-weapons`, `17-player` | weapon table and loadout, firing, movement and mantling |
+| `18-hud` | objectives, minimap, markers |
+| `19-missions` | every contract's map and rules |
+| `20` to `23` | career and medals, main loop, menu, settings and touch controls |
+
 ## Built with
 
 - [Three.js](https://threejs.org/) r128 (MIT licence), loaded from cdnjs
 - Saira Stencil One and Barlow Condensed from Google Fonts (SIL Open Font Licence)
-- All sound, music and textures are generated in code. No recorded audio or image files are used.
+- All sound, music and textures in this repository are generated in code. No recorded audio or image files are used.

@@ -1,0 +1,30 @@
+# Tests
+
+Browser tests that drive the built `index.html` in headless Chrome.
+
+## Setup
+
+```
+pip install playwright && playwright install chromium
+npm install three@0.128.0        # a local copy of three.js so the tests run offline
+```
+
+Set `CHROME=/path/to/chrome` to use an installed browser instead of Playwright's.
+
+## Run
+
+```
+python3 build.py                 # tests run against the built page
+python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
+```
+
+| File | What it checks |
+| --- | --- |
+| `test_smoke.py` | Every contract starts on every difficulty with no errors and nobody spawned inside a wall |
+| `test_regression.py` | Guard behaviour on the ten original contracts against a recorded baseline |
+| `test_movement.py` | Mantling limits and roof-to-roof leaps |
+| `test_contracts.py` | Gauntlet and Roofline from start to finish |
+| `test_weapons.py` | Every weapon in the loadout loads and kills |
+
+`make_test_page.py` writes `tests/_page/index.html`: the game plus a hook, `window.__d`, that exposes its internals to the tests.
+The tests step the simulation directly, so they do not depend on frame rate. They do not judge how the game looks, sounds or feels.

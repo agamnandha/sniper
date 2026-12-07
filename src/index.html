@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#151810">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Dustline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="c"></div>
+<div id="vig"></div><div id="spd"></div><canvas class="hud" id="emk"></canvas>
+<div class="hud" id="obj"></div>
+<div class="hud" id="intro"></div>
+<div class="hud" id="status"><canvas id="cmp" width="640" height="84"></canvas><div class="lab" id="slab">Undetected</div><div id="det"><i></i></div><div id="warn"></div></div>
+<canvas class="hud" id="map" width="440" height="440"></canvas><div class="hud" id="mapl"></div>
+<div class="hud" id="hp"><div id="items"></div>Health<div class="bar"><i></i></div></div>
+<div class="hud" id="ammo"><div class="w" id="wname"></div><span class="n">5</span><span class="r"> / 20</span><div class="s" id="ast">Ready</div><div id="slots"></div></div>
+<div class="hud" id="cross"></div>
+<div class="hud" id="scope">
+<svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width=".25" fill="none"><line x1="0" y1="50" x2="46" y2="50"/><line x1="54" y1="50" x2="100" y2="50"/><line x1="50" y1="0" x2="50" y2="46"/><line x1="50" y1="54" x2="50" y2="100"/><line x1="46" y1="50" x2="54" y2="50" stroke-width=".1"/><line x1="50" y1="46" x2="50" y2="100" stroke-width=".1"/></g><g fill="currentColor"><rect x="0" y="49.3" width="12" height="1.4"/><rect x="88" y="49.3" width="12" height="1.4"/></g></svg>
+<div id="marks"></div><div id="rng"></div><div id="bc"></div>
+<div id="zoom"><span id="zl">4x</span><span id="zh"> · scroll to zoom · Shift to steady · Q to lower</span><div id="breath"><i></i></div></div>
+</div>
+<div class="hud" id="hint"><span></span><div class="bar"><i></i></div></div>
+<div class="hud" id="msg"></div>
+<div class="hud" id="hs">Headshot</div>
+<div class="hud" id="low"></div>
+<div class="hud" id="dmg"></div>
+<div class="hud" id="hitdir"><i></i></div>
+<div class="hud" id="hm"></div>
+<div class="hud" id="kf"></div>
+<div class="hud" id="fps"></div>
+<div class="hud" id="inv"></div>
+
+<div class="screen" id="title"><div class="tt">
+<div class="kick">Ten contracts. One rifle.</div>
+<h1>Dustline</h1>
+<p>Work from range, stay unseen, get out. Choose how you are playing.</p>
+<div class="dev">
+<button class="dv" data-m="0"><i></i><b>Desktop</b><span>Keyboard and mouse</span></button>
+<button class="dv" data-m="1"><i></i><b>Mobile</b><span>Touch controls for phone or tablet</span></button>
+</div>
+<p class="note" style="margin-top:12px">You can switch later under Settings.</p>
+</div></div>
+
+<div class="screen" id="menu" hidden><div class="card">
+<h1>Dustline</h1>
+<p>Twelve contracts, a training course, an endless holdout and a daily contract. Work from range, stay unseen, get out. Bullets take time to arrive and fall on the way, so hold over at distance. Each site has a red alarm box: shoot it and nobody can call for help.</p>
+<div id="mlist"></div>
+<div id="dlist"></div>
+<div class="seg" id="vlist" style="margin:10px 0 2px"><button data-v="0">Third person</button><button data-v="1">First person</button></div>
+<div id="kit"></div><div id="brf"><div><p id="mstory"></p><p id="mbrief"></p></div><canvas id="msk" width="480" height="360"></canvas></div>
+<button class="b" id="go">Deploy</button><button class="b alt" id="keysb">Settings and controls</button><button class="b alt" id="recb">Service record</button><button class="b alt" id="todev">Change device</button>
+</div></div>
+
+<div class="screen" id="rec" hidden><div class="card">
+<h2>Service record</h2><h1 id="rrank"></h1>
+<div id="rbody"></div>
+<h3>Progress code</h3><p class="note" style="margin:0 0 8px">Progress is kept by the browser, separately for each place the game is opened from. To carry it somewhere else, copy this code there and load it. Loading only ever adds: it never lowers a score, star or medal.</p><textarea id="pcode" rows="3" spellcheck="false"></textarea><div class="prow"><button class="b alt" id="pcopy">Copy code</button><button class="b alt" id="pload">Load code</button><span id="pmsg"></span></div>
+<button class="b" id="rdone">Back</button>
+</div></div>
+
+<div class="screen" id="ctl" hidden><div class="card">
+<h2>Settings</h2><h1>Controls</h1>
+<div class="row"><label>Device</label><div class="seg" id="sdev"><button data-v="0">Desktop</button><button data-v="1">Mobile</button></div></div>
+<div class="row"><label for="ssens">Look sensitivity</label><input type="range" id="ssens" min="0.4" max="2.5" step="0.05"><output id="osens"></output></div>
+<div class="row"><label>View</label><div class="seg" id="sview"><button data-v="0">Third person</button><button data-v="1">First person</button></div></div>
+<div class="row"><label>Vertical look</label><div class="seg" id="sinv"><button data-v="0">Normal</button><button data-v="1">Inverted</button></div></div>
+<div class="row"><label for="sfov">Field of view</label><input type="range" id="sfov" min="36" max="80" step="2"><output id="ofov"></output></div>
+<p class="note" style="margin:4px 0 6px">A lower field of view zooms the whole picture in, so distant things look bigger.</p>
+<div class="row"><label>Graphics</label><div class="seg" id="sgfx"><button data-v="-1">Auto</button><button data-v="2">High</button><button data-v="1">Medium</button><button data-v="0">Low</button></div></div>
+<div class="row"><label>Frame rate</label><div class="seg" id="sfps"><button data-v="0">Hidden</button><button data-v="1">Shown</button></div></div>
+<div class="row"><label>Marker colours</label><div class="seg" id="scb"><button data-v="0">Standard</button><button data-v="1">Colour-blind</button></div></div>
+<div class="row"><label>Contracts</label><div class="seg" id="sopen"><button data-v="0">All open</button><button data-v="1">In order</button></div></div>
+<div class="row"><label>Gear</label><div class="seg" id="sgear"><button data-v="0">Earned by rank</button><button data-v="1">All unlocked</button></div></div>
+<div class="row"><label>Music</label><div class="seg" id="smus"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+<div id="mset" hidden>
+<div class="row"><label for="ssize">Button size</label><input type="range" id="ssize" min="0.7" max="1.5" step="0.05"><output id="osize"></output></div>
+<div class="row"><label>Layout</label><div class="seg" id="shand"><button data-v="0">Right-handed</button><button data-v="1">Left-handed</button></div></div>
+<div class="row"><label>Aim assist</label><div class="seg" id="sass"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+<button class="b alt" id="sedit">Move buttons</button><button class="b alt" id="sreset">Reset button layout</button>
+<div class="keys">
+<span>Move <em>Left stick</em></span><span>Sprint <em>Push the stick past its ring</em></span>
+<span>Slide <em>CROUCH while sprinting</em></span><span>Slide hop <em>JUMP during a slide</em></span>
+<span>Look <em>Drag the other half of the screen</em></span><span>Fire <em>FIRE, drag on it to keep aiming</em></span>
+<span>Scope on / off <em>SCOPE, then EXIT</em></span><span>Zoom and steady <em>Shown while scoped</em></span>
+<span>Interact <em>Hold USE when it appears</em></span><span>Takedown / drag body <em>Action button when it appears</em></span>
+<span>Inventory and map <em>Tap the minimap</em></span><span>Pause <em>Top corner button</em></span>
+</div>
+</div>
+<div class="keys" id="keys"></div>
+<div id="kxtra"><button class="b alt" id="kreset">Reset keys</button><p class="note" style="margin:10px 0 0">Click a key to change it, then press the new one. A gamepad also works once a contract has started: left stick to move, right stick to look, right trigger to fire, left trigger to scope, A jump, B crouch or slide, X reload, Y next weapon, left bumper grenade, right bumper knife or action, D-pad for medkit, zoom, stone and interact, click the left stick to sprint and the right stick to steady, Start to pause.</p></div>
+<button class="b" id="sdone">Done</button>
+</div></div>
+
+<div id="tc" hidden>
+<div id="tlook"></div>
+<div class="tb" id="b-joy"><i></i></div>
+<div class="tb" id="b-map" data-k="map"></div>
+<div class="tb" id="b-pause" data-k="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></div>
+<div class="tb" id="b-fire" data-k="fire"><svg viewBox="0 0 24 24"><path d="M12 3c2 2 3 4.5 3 7v8H9v-8c0-2.5 1-5 3-7zM8.5 21h7"/></svg><span>Fire</span></div>
+<div class="tb" id="b-scope" data-k="scope"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg><span>Scope</span></div>
+<div class="tb" id="b-jump" data-k="jump"><svg viewBox="0 0 24 24"><path d="M12 20V6M6 12l6-6 6 6"/></svg><span>Jump</span></div>
+<div class="tb" id="b-crouch" data-k="crouch"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6M6 13l6 6 6-6"/></svg><span>Crouch</span></div>
+<div class="tb" id="b-reload" data-k="reload"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 3.5V8h-4.5"/></svg><span>Reload</span></div>
+<div class="tb" id="b-swap" data-k="swap"><svg viewBox="0 0 24 24"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg><span>Rifle</span></div>
+<div class="tb" id="b-nade" data-k="nade"><svg viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5.5"/><path d="M10 9V5.5h4V9M14 5.5h3.5V9"/></svg><span>Nade 3</span></div>
+<div class="tb" id="b-med" data-k="med"><svg viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></svg><span>Med 1</span></div>
+<div class="tb" id="b-stone" data-k="stone"><svg viewBox="0 0 24 24"><path d="M5 15l3-7 6-2 5 5-2 7-8 1z"/></svg><span>Stone</span></div>
+<div class="tb t" id="b-use" data-k="use" hidden><span>Use</span></div>
+<div class="tb t" id="b-knife" data-k="knife" hidden><span>Knife</span></div>
+<div class="tb t" id="b-zoom" data-k="zoom" hidden><span>4x</span></div>
+<div class="tb t" id="b-steady" data-k="steady" hidden><span>Steady</span></div>
+<div class="tb t pill" id="b-ctx" data-k="ctx" hidden><span>Detonate</span></div>
+<div id="ebar" hidden><span>Drag any button to move it</span><button class="b alt" id="ereset">Reset</button><button class="b" id="edone">Done</button></div>
+</div>
+<div id="rot">Turn your phone sideways to play</div>
+
+<div class="screen" id="pause" hidden><div class="card">
+<h1>Paused</h1><p id="ptxt">Click resume to recapture the mouse.</p>
+<button class="b" id="resume">Resume</button><button class="b alt" id="restart">Restart mission</button><button class="b alt" id="quit">Mission select</button><br><button class="b alt" id="snd">Sound: on</button><button class="b alt" id="kcb">Kill cam and slow motion: on</button><button class="b alt" id="pctl">Controls</button>
+</div></div>
+
+<div class="screen" id="end" hidden><div class="card">
+<h2 id="etag">Mission report</h2><h1 id="etitle">Mission complete</h1>
+<p id="ereason"></p><p id="eafter"></p>
+<div id="stars"></div><div id="crit"></div>
+<div class="stats" id="estats"></div><div id="escore"></div><div id="ecareer"></div>
+<button class="b" id="again">Redeploy</button><button class="b alt" id="next">Next mission</button><button class="b alt" id="tomenu">Mission select</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
