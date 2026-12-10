@@ -60,7 +60,7 @@ function deathAnim(e,dt){const H=e.h,g=e.g;if(e.gone)return;if(e.dog){if(e.dT<1)
 function hurt(n,src){stats.hurt++;P.shk=Math.max(P.shk,.7);nz(.22,300,.12);tone(170,.07,.16,'sawtooth',100);P.hp-=n;const el=$('dmg');el.className='hud'+(P.scoped?' sc':'');el.style.transition='none';el.style.opacity=Math.min(1,.5+n/36);clearTimeout(hurt.t);hurt.t=setTimeout(()=>{el.style.transition='opacity .7s';el.style.opacity=0;},160);
  if(src){const dx=src.x-P.x,dz=src.z-P.z,c=Math.cos(P.yaw),sn=Math.sin(P.yaw),h=$('hitdir');h.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(dx*c-dz*sn,-(dx*sn+dz*c))}rad)`;h.style.opacity=1;clearTimeout(hurt.t2);hurt.t2=setTimeout(()=>h.style.opacity=0,650);}
  if(P.hp<=0){P.hp=0;finish(false,'You were cut down before the job was done.');}}
-function enemyFire(e){const d=dist(e,P);let p=e.mark?Math.min(.8,.5*DF.acc):Math.min(.92,Math.min(.55,Math.max(.05,.62-d/150))*DF.acc*(e.acc||1));if(tNow<P.grT)p*=.12;if(P.crouch)p*=.65;if(P.moving>6)p*=.75;if(P.slide>0)p*=.6;if(MS.night&&!lit())p*=.6;
+function enemyFire(e){const d=dist(e,P);let p=e.mark?Math.min(.8,.5*DF.acc):Math.min(.92,Math.min(.55,Math.max(.05,.62-d/150))*DF.acc*(e.acc||1));if(tNow<P.grT)p*=.12;if(P.crouch)p*=.65;if(P.moving>6)p*=.75;if(P.slide>0)p*=.6;if(P.car&&Math.abs(P.car.v)>8)p*=.6;if(MS.night&&!lit())p*=.6;
  at(e.x,e.z,()=>rv(.45,()=>{if(!smp(e.gd||e.gk===0?'rifle':'carb',.8*att(d,95)+.035,{lp:Math.max(650,9000/(1+d/32)),rate:.9,when:Math.min(.4,d/343)})){nz(.3*att(d,110)+.03,1100,.22);nz(.08*att(d,110),450,.5,'lowpass',.12);}}));const to=chest(),from=e.gd?new V3(e.x,e.y+1.45,e.z):e.h.guns[0].localToWorld(new V3(0,.02,-.6));muzzle(from,to.clone().sub(from).normalize(),false);{const fd=camera.position.distanceTo(from);if(fd>20){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffe2a0,transparent:true,depthWrite:false,fog:false,blending:THREE.AdditiveBlending}));m.position.copy(from);m.scale.setScalar(Math.min(5,fd*.03*camera.fov/70));scene.add(m);fx.push({m,t:0,life:.11,k:'flash'});}}
  const hit=Math.random()<p;if(!hit)to.add(new V3((Math.random()-.5)*3,(Math.random()-.2)*2,(Math.random()-.5)*3));tracer(from,to,0xffe08a);if(hit){P.grT=tNow+DF.grace;hurt((11+Math.random()*7)*DF.dmg*(e.mark?2.1:1),e);}else{nz(.2,5000,.03,'highpass');tone(2200,.05,.14,'sine',700);}}
 const lit=()=>lamps.some(l=>l.on&&Math.hypot(l.x-P.x,l.z-P.z)<(l.r||9))||fires.some(f=>Math.hypot(f.x-P.x,f.z-P.z)<7)||!!(CFG.beam&&CFG.beam.hit);
@@ -69,7 +69,7 @@ function findCover(e){const pc=chest();for(const r of[3,6,10])for(let k=0;k<10;k
  if(blocked(x,z,e.y,.45)||floorAt(x,z,e.y)!==e.y)continue;const c={x,y:e.y,z};if(!los(new V3(x,e.y+1.25,z),pc)&&canWalk(e,c))return c;}return null;}
 
 function updEnemy(e,dt){
- if(e.ride){const v=e.ride;e.x=v.x+e.off.x;e.z=v.z+e.off.z;e.y=e.off.y;}
+ if(e.ride){const v=e.ride;e.x=v.x+e.off.x;e.z=v.z+e.off.z;e.y=(v.ry||0)+e.off.y;}
  if(!e.alive){deathAnim(e,dt);return;}
  if(e.dog){dogStep(e,dt);return;}
  if(e.duel){updDuel(e,dt);return;}
@@ -79,14 +79,14 @@ function updEnemy(e,dt){
  if(e.carried){e.wp+=dt*3;e.cr+=(1-e.cr)*Math.min(1,dt*8);e.px=e.x;e.pz=e.z;pose(e.h,e.wp,.25,e.cr);place(e);return;}
  if(e.hidden&&e.state!=='patrol'){e.hidden=false;e.g.visible=true;}
  if(e.glint){const on=e.mark?e.state==='combat'&&e.see&&e.fireT<1.1:Math.sin(tNow*1.9+e.ph)>.55;e.glint.visible=on;if(on){const cd=camera.position.distanceTo(e.g.position);e.glint.position.set(e.x-Math.sin(e.yaw)*.35,e.y+1.66-.4*e.cr,e.z-Math.cos(e.yaw)*.35);e.glint.scale.setScalar(Math.max(.35,cd*(e.mark?.02:.013))*camera.fov/70);}}
- if(e.ride){e.yaw=-Math.PI/2;pose(e.h,0,0,.9);e.h.gun.rotation.x=-.3;place(e);return;}
+ if(e.ride){e.yaw=e.rideYaw!==undefined?e.rideYaw:-Math.PI/2;pose(e.h,0,0,.9);e.h.gun.rotation.x=-.3;place(e);return;}
  e.chk-=dt;
  if(e.chk<=0){if(!e.static&&blocked(e.x,e.z,e.y,.05))unstick(e);e.chk=.15+Math.random()*.05;const eye=new V3(e.x,e.y+1.7-.4*e.cr,e.z),pc=chest(),d=eye.distanceTo(pc),vis=MS.night?(lit()?1.15:.4):1;
   const R=Math.min(CFG.seeMax||1e9,e.state==='combat'?170*Math.max(vis,.6)*WX.see:Math.min(e.range*DF.see,e.rmax)*WX.see*vis*(P.crouch?.6:1)*(inBush()?.3:1)*(e.state!=='patrol'?1.3:1)*(alarm.on?1.25:1));
   let ok=d<R&&e.cr<.5&&!e.hidden;if(ok&&e.state!=='combat'){const fx_=-Math.sin(e.yaw),fz=-Math.cos(e.yaw);ok=((pc.x-e.x)*fx_+(pc.z-e.z)*fz)/Math.max(.01,Math.hypot(pc.x-e.x,pc.z-e.z))>.42;}
   e.see=ok&&!P.safe&&los(eye,pc);e.seeD=d;e.R=R;
   if(e.state!=='combat'&&e.state!=='flee')for(const b of enemies)if(!b.alive&&!b.found&&!b.ride&&b.dT>=1&&dist(b,e)<24&&los(eye,new V3(b.x,b.y+.4,b.z))){b.found=true;const bp={x:b.x,y:b.y,z:b.z};hear(e,bp,.75);say(CFG.noKill?'A guard found a man down':'A guard found a body');raise(bp);}}
- if(e.state==='patrol'||e.state==='search'){if(e.see){e.sus+=dt*DF.rate*(.22+1*Math.max(0,1-e.seeD/e.R))*(e.state==='search'?1.4:1);if(e.sus>=1)combat(e);}else e.sus=Math.max(0,e.sus-dt*.16);}
+ if(e.state==='patrol'||e.state==='search'){if(e.see){e.sus+=dt*DF.rate*(P.sneak||1)*(.22+1*Math.max(0,1-e.seeD/e.R))*(e.state==='search'?1.4:1);if(e.sus>=1)combat(e);}else e.sus=Math.max(0,e.sus-dt*.16);}
  e.crT=0;if(e.duck>0){e.duck-=dt;e.crT=1;}const mob=!e.static;
  if(e.state==='combat'){
   if(e.see){e.lostT=0;e.last=Ppos();}else e.lostT+=dt;

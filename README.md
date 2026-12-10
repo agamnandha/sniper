@@ -10,11 +10,15 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 
 ## What is in it
 
-- Fourteen story contracts: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, and a night raid across rooftops
-- A training course, an endless Holdout mode and a daily contract with modifiers
+- Sixteen story contracts: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
+- A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
 - Three difficulties, first and third person views
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
+- A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts
+- Gadgets: a recon drone that tags guards, night vision, a thermal scope and tripwire charges
 - Movement: sprint, slide, climb walls and low roofs, leap an alley and catch the far edge
+- A jeep and a motorbike you can drive, ram with and shoot from
+- Destruction: rifle rounds go through wood, canvas and thin sheet metal; crates break up; fuel drums burn and explode and set each other off; a knocked-out vehicle blows if it is hit hard again
 - Stealth: sight cones, hearing, bodies being found, alarm runners, takedowns, thrown stones
 - Guards that work together: some flank, one throws a grenade when you sit tight, a wounded man is pulled into cover
 - Bullet drop and wind, with wind marks and a ranged scope
@@ -41,13 +45,18 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 | Crouch / slide | C |
 | Reload | R |
 | Switch weapon | 1 2 3 |
-| Interact | F |
+| Interact, get in or out of a vehicle | F |
+| Drive | W S, steer with A D |
 | Takedown / drag body | E |
 | Grenade | G |
 | Medkit | H |
 | Throw a stone | T |
 | First / third person | V |
 | Map range | M |
+| Night vision | X |
+| Thermal scope | Z |
+| Recon drone | 4 (Space and C change its height) |
+| Tripwire charge | 5 |
 | Inventory | Tab (hold) |
 
 Every key can be changed under Settings and controls.
@@ -80,13 +89,13 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 | --- | --- |
 | `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
-| `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles |
+| `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles (the convoy and the ones you drive) |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
-| `16-weapons`, `17-player` | weapon table and loadout, firing, movement and mantling |
+| `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |
 | `18-hud` | objectives, minimap, markers |
 | `19-missions` | every contract's map and rules |
-| `20` to `23` | career and medals, main loop, menu, settings and touch controls |
+| `20` to `23` | career, medals and run mode, main loop, menu, settings and touch controls |
 
 ## Built with
 

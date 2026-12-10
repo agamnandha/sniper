@@ -28,6 +28,7 @@ function backdrop(){if(!TER)return;const col=TER.col,env=MS.env,sky=env.sky,snow
    pos[k]=x;pos[k+1]=y;pos[k+2]=z;ca[k]=c.r;ca[k+1]=c.g;ca[k+2]=c.b;if(i<NA&&j<NR){const A=j*(NA+1)+i,B=A+1,C=A+NA+1,D=C+1;idx.push(A,C,B,B,C,D);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(ca,3));g.setIndex(idx);g.computeVertexNormals();
   world.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1,metalness:0,fog:false,emissive:new THREE.Color(sky).multiplyScalar(.3)})));}
+ if(MS.moving)return;
  // boulders and trees in the belt just outside the playable square
  const out=(x,z)=>Math.abs(x)>BOUND+6||Math.abs(z)>BOUND+6,ring=(n,f)=>{let c=0;for(let i=0;i<n*4&&c<n;i++){const a=R()*6.2832,r=186+R()*88,x=Math.cos(a)*r,z=Math.sin(a)*r;if(out(x,z)){f(x,z,c);c++;}}return c;},o=new THREE.Object3D();
  {const n=low?40:90,im=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),M(rock.getHex(),'rock'),n);const c=ring(n,(x,z,i)=>{const sz=1.5+R()*R()*8;o.position.set(x,terH(x,z)+sz*.3,z);o.rotation.set(R()*3,R()*6,R()*3);o.scale.set(sz*(1+R()*.6),sz*(.5+R()*.5),sz*(1+R()*.6));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.count=c;world.add(im);}

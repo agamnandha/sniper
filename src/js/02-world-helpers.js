@@ -1,5 +1,5 @@
 // ---------- world helpers ----------
-function box(x,y,z,w,h,d,c,o={}){const t=o.t||TEX[c],geo=BX(w,h,d);if(t)uvBox(geo,w,h,d,TILE[t]);const m=new THREE.Mesh(geo,M(c,t));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;world.add(m);
+function box(x,y,z,w,h,d,c,o={}){const t=o.t||TEX[c],geo=BX(w,h,d);if(t)uvBox(geo,w,h,d,TILE[t]);const m=new THREE.Mesh(geo,M(c,t));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;world.add(m);if(t)m.userData.mt=t;
  if(o.solid!==false){solids.push(m);if(o.col!==false)boxes.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,top:y+h/2,bot:y-h/2,nav:!!o.nav,m});}else if(h<.2&&y<.3)SLABS.push([x-w/2,x+w/2,z-d/2,z+d/2]);return m;}
 let SLABS=[],TER=null,HASW=false;
 function addNode(x,z,y=0){manual.push({x,y,z});}
@@ -43,7 +43,7 @@ function palm(x,z,h){const g=new THREE.Group(),tr=new THREE.Mesh(new THREE.Cylin
 function cactus(x,z,h){const c=0x5c7a4a,m=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,h,7),M(c));m.position.set(x,h/2,z);m.castShadow=true;world.add(m);solids.push(m);
  for(const sg of[-1,1])if(Math.random()<.8){const ay=h*(.4+Math.random()*.2),a=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.7,6),M(c));a.rotation.z=Math.PI/2;a.position.set(x+sg*.45,ay,z);world.add(a);const b=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,h*.35,6),M(c));b.position.set(x+sg*.75,ay+h*.17,z);b.castShadow=true;world.add(b);}
  boxes.push({x0:x-.3,x1:x+.3,z0:z-.3,z1:z+.3,top:h,bot:0});}
-function barrel(x,z,c){const b=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.1,10),M(c));b.position.set(x,.55,z);b.castShadow=true;world.add(b);solids.push(b);const r=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.06,10),M(0x22221e));r.position.set(x,.8,z);world.add(r);boxes.push({x0:x-.42,x1:x+.42,z0:z-.42,z1:z+.42,top:1.1,bot:0});}
+function barrel(x,z,c){const b=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.1,10),M(c));b.position.set(x,.55,z);b.castShadow=true;world.add(b);solids.push(b);const r=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.1,10),M(0xb3302a));r.position.set(x,.8,z);world.add(r);const bx={x0:x-.42,x1:x+.42,z0:z-.42,z1:z+.42,top:1.1,bot:0};boxes.push(bx);const d={x,z,m:b,r,bx,dead:false,fuse:0,smoke:0};b.userData.fuel=d;drums.push(d);}
 function birds(n){for(let i=0;i<n;i++){const g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color:0x2a2622}),wings=[-1,1].map(sg=>{const pv=new THREE.Group(),w=new THREE.Mesh(BX(1.1,.04,.4),mat);w.position.x=sg*.55;pv.add(w);g.add(pv);return pv;});
  world.add(g);const R=40+Math.random()*70,sp=(.12+Math.random()*.12)*(i%2?1:-1),H=38+Math.random()*30,cx=(Math.random()-.5)*60,cz=(Math.random()-.5)*60;let a=Math.random()*6.28,t=Math.random()*5;
  anims.push(dt=>{a+=sp*dt;t+=dt;g.position.set(cx+Math.cos(a)*R,H+Math.sin(t*.5)*3,cz+Math.sin(a)*R);g.rotation.y=-a+(sp>0?0:Math.PI);const f=Math.sin(t*7)*.55;wings[0].rotation.z=-f;wings[1].rotation.z=f;});}}
@@ -71,7 +71,7 @@ function grass(x,z,r,col,y0=0){const P_=[],U=[],N=[],n=Math.floor(r*r*5);for(let
 function terrain(col,mesa){const g=new THREE.PlaneGeometry(1000,1000,100,100),gp=g.attributes.position;
  for(let i=0;i<gp.count;i++){const x=gp.getX(i),y=gp.getY(i),r=Math.hypot(x,y);if(r>200)gp.setZ(i,(r-200)*.09*(1.2+Math.sin(x*.03)*Math.cos(y*.035)));}
  g.computeVertexNormals();{const ca=new Float32Array(gp.count*3);for(let i=0;i<gp.count;i++){const x=gp.getX(i),y=gp.getY(i),q=Math.sin(x*.021+1.3)*Math.cos(y*.017)+.5*Math.sin(x*.053+y*.047)+.25*Math.sin(x*.11-y*.09),v=1+q*.075;ca[i*3]=v*(1+q*.02);ca[i*3+1]=v;ca[i*3+2]=v*(1-q*.035);}g.setAttribute('color',new THREE.BufferAttribute(ca,3));}
- const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,map:tex('sand'),bumpMap:tex('sand'),bumpScale:.02,roughness:.96,metalness:0,vertexColors:true}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;world.add(m);TER={g,col,mesa};
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,map:tex('sand'),bumpMap:tex('sand'),bumpScale:.02,roughness:.96,metalness:0,vertexColors:true}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;world.add(m);TER={g,col,mesa,m};
  {const n=560,im=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16,0),M(col),n),d=new THREE.Object3D();for(let i=0;i<n;i++){d.position.set((Math.random()*2-1)*172,.04,(Math.random()*2-1)*172);d.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);d.scale.set(.6+Math.random()*1.8,.4+Math.random()*.6,.6+Math.random()*1.8);d.updateMatrix();im.setMatrixAt(i,d.matrix);}im.receiveShadow=true;world.add(im);}
  if(mesa)for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=280+rnd()*110,h=25+rnd()*45,rt=12+rnd()*25;const q=new THREE.Mesh(new THREE.CylinderGeometry(rt,rt*1.3,h,7),M(mesa));q.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);world.add(q);}}
 // The flare sits on open ground between the start and the objective, not back at the start.

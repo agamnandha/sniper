@@ -24,7 +24,7 @@ function load(i){MI=i;MS=MISSIONS[i];DF=dailyOn?dailyDF():DIFFS[diff];
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
  [...fx,...bullets,...grenades].forEach(f=>drop(f.m));bullets.forEach(b=>b.ball&&drop(b.ball));kc=null;SLO=0;KS.n=0;SQ.gcd=4;SQ.t=0;
  stones.forEach(q=>drop(q.m));stones=[];friends=[];civs=[];WIND=0;WON=false;anims=[];fires=[];hides=[];hemi.intensity=1;
- world=new THREE.Group();scene.add(world);solids=[];boxes=[];manual=[];nodes=[];lamps=[];crates=[];charges=[];vehicles=[];enemies=[];hostages=[];fx=[];bullets=[];grenades=[];seed=11+i*7;WZ=null;SLABS=[];TER=null;HASW=false;
+ world=new THREE.Group();scene.add(world);solids=[];boxes=[];manual=[];nodes=[];lamps=[];crates=[];charges=[];vehicles=[];rides=[];drums=[];enemies=[];hostages=[];fx=[];bullets=[];grenades=[];seed=11+i*7;WZ=null;SLABS=[];TER=null;HASW=false;
  const e=MS.env;scene.background.set(e.sky);scene.fog.color.set(e.sky);scene.fog.near=e.fog[0];scene.fog.far=e.fog[1];hemi.color.set(e.hemi[0]);hemi.groundColor.set(e.hemi[1]);hemi.intensity=e.hemi[2];sun.color.set(e.sun[0]);sun.intensity=e.sun[1];sun.position.set(e.sun[2],e.sun[3],e.sun[4]);
  sky.material.uniforms.top.value.set(e.top);sky.material.uniforms.hor.value.set(e.sky);sky.material.uniforms.sd.value.copy(sun.position).normalize();sky.material.uniforms.sc.value.set(e.sun[0]);sky.material.uniforms.md.value.set(e.top).lerp(new THREE.Color(0xffffff),MS.night?0:.3).lerp(new THREE.Color(e.sky),.07);sky.material.uniforms.gl.value=MS.night?.3:Math.min(1,e.sun[1]*1.15);sunOff.copy(sun.position).normalize().multiplyScalar(210);if(POST)POST.k=MS.snow?.14:MS.night?.85:.5;vmH.color.set(e.hemi[0]);vmH.groundColor.set(e.hemi[1]);vmH.intensity=e.hemi[2]*1.25+(MS.night?.25:0);vmD.color.set(e.sun[0]);vmD.intensity=e.sun[1]*1.1;cv.style.filter=GF===2?(MS.grade||'saturate(1.14) contrast(1.05)'):'none';{const d=sun.position.clone().normalize().multiplyScalar(800),n=!!MS.night;sunGlow.position.copy(d);sunDisc.position.copy(d);sunDisc.material.map=n?moonTex:sunTex;sunDisc.scale.setScalar(n?58:50);
   skyline.material.color.set(e.sky).lerp(new THREE.Color(e.top),.38).multiplyScalar(MS.night?.75:.9);sunGlow.material.color.set(e.sun[0]);sunGlow.material.opacity=n?.3:.85;sunGlow.scale.setScalar(n?230:360);stars.visible=n;clouds.forEach(c=>{c.visible=!!e.cloud;if(e.cloud){c.material.color.set(e.cloud);c.material.opacity=.6;}});dust.material.color.set(e.dust);dustOp=MS.snow?.85:n?.16:.32;dust.material.size=MS.snow?.2:.16;}
@@ -39,19 +39,19 @@ function load(i){MI=i;MS=MISSIONS[i];DF=dailyOn?dailyDF():DIFFS[diff];
  (CFG.charges||[]).forEach(([x,z,my,mz])=>{const m=new THREE.Mesh(BX(.35,.25,.2),new THREE.MeshBasicMaterial({color:0xff4030}));m.position.set(x+.6,my||2.35,z+(mz||0));m.visible=false;world.add(m);charges.push({x,y:0,z,done:false,prog:0,m});});(CFG.charges||[]).forEach((c,q)=>{if(c[4])charges[q].y=c[4];});
  convoy=CFG.convoy?{t:CFG.convoy,halted:false}:null;sail=CFG.sail?{t:CFG.sail,go:false,v:0,sunk:false}:null;buildNav();
  KIT={};GEAR.forEach(g=>KIT[g.k]=!MS.train&&state!=='title'&&kitOn(g.k));setArms();if(KIT.sup){W[0].noise=7;W[0].v*=.91;}if(KIT.scope)W[0].zoom=[...W[0].zoom,W[0].zoom[W[0].zoom.length-1]+4];
- P={x:CFG.start.x,z:CFG.start.z,y:CFG.start.y,vy:0,yaw:0,pitch:-.06,crouch:false,hp:DF.hp,max:DF.hp,w:0,am:W.map(w=>w.mag),rs:W.map(w=>Math.round(w.res*DF.ammo)),scd:0,drag:null,safe:true,gren:3,med:DF.med,gcd:0,reload:0,bolt:0,ph:0,amp:0,crk:0,scoped:false,zi:0,breath:1,fPrev:false,moving:0,vx:0,vz:0,slide:0,slcd:0,slReq:false,slK:0,roll:0,fovK:0,rec:0,shk:0,land:0,swT:0,grT:0};
+ P={x:CFG.start.x,z:CFG.start.z,y:CFG.start.y,vy:0,yaw:CFG.yaw||0,pitch:-.06,crouch:false,hp:DF.hp,max:DF.hp,w:0,am:W.map(w=>w.mag),rs:W.map(w=>Math.round(w.res*DF.ammo)),scd:0,drag:null,safe:true,gren:3,med:DF.med,gcd:0,reload:0,bolt:0,ph:0,amp:0,crk:0,scoped:false,zi:0,breath:1,fPrev:false,moving:0,vx:0,vz:0,slide:0,slcd:0,slReq:false,slK:0,roll:0,fovK:0,rec:0,shk:0,land:0,swT:0,grT:0};
  if(KIT.vest)P.hp=P.max=Math.round(DF.hp*1.25);if(KIT.pack){P.med++;P.gren++;P.rs=P.rs.map((v,i)=>v+W[i].mag);}
- stats={shots:0,hits:0,hs:0,kills:0,t:0,alarm:false,hurt:0};if(CFG.ammo)P.rs[0]+=CFG.ammo;if(CFG.w!==undefined)P.w=CFG.w;if(CFG.carb)P.rs[1]+=Math.min(Math.round(CFG.carb*1.5),W[1].mag*8);if(CFG.med)P.med=Math.max(P.med,CFG.med);reinfT=0;freed=0;planted=0;objKey=markKey='';
- CFG.spawns.forEach((s,k)=>spawn(s,k));DOGS.forEach(sp=>{const L=enemies[CFG.spawns.indexOf(sp)],[x,z]=freeSpot(L.x+1.5,L.z+1.5);spawnDog(x,z,L);});if(MS.train){for(const k of[2,3,4])enemies[k].hd=1;for(let k=0;k<6;k++)enemies[k].dum=true;}CFG.host.forEach(addHostage);$('msg').textContent='';if(state==='menu')drawSketch();}
+ gearReset();stats={shots:0,hits:0,hs:0,kills:0,t:0,alarm:false,hurt:0};if(CFG.ammo)P.rs[0]+=CFG.ammo;if(CFG.w!==undefined)P.w=CFG.w;if(CFG.carb)P.rs[1]+=Math.min(Math.round(CFG.carb*1.5),W[1].mag*8);if(CFG.med)P.med=Math.max(P.med,CFG.med);reinfT=0;freed=0;planted=0;objKey=markKey='';
+ CFG.spawns.forEach((s,k)=>spawn(s,k));DOGS.forEach(sp=>{const L=enemies[CFG.spawns.indexOf(sp)],[x,z]=freeSpot(L.x+1.5,L.z+1.5);spawnDog(x,z,L);});if(MS.train){for(const k of[2,3,4])enemies[k].hd=1;for(let k=0;k<6;k++)enemies[k].dum=true;}CFG.host.forEach(addHostage);runPerks();$('msg').textContent='';if(state==='menu')drawSketch();}
 
-function finish(win,why){if(state!=='play')return;state='end';kc=null;stopAmb();if(win){tone(660,.08,.25,'sine');tone(880,.08,.3,'sine',0,.18);tone(1100,.08,.5,'sine',0,.36);}else tone(200,.1,.7,'sawtooth',90);try{document.exitPointerLock();}catch(e){}
+function finish(win,why){if(NV||thOn||DR.on){NV=0;TH=0;DR.on=false;if(thOn)thermalSet(false);visFx();}if(state!=='play')return;state='end';kc=null;stopAmb();if(win){tone(660,.08,.25,'sine');tone(880,.08,.3,'sine',0,.18);tone(1100,.08,.5,'sine',0,.36);}else tone(200,.1,.7,'sawtooth',90);try{document.exitPointerLock();}catch(e){}
  P.scoped=false;mDown=false;tcReset();const c0=career(),r0=rankOf(c0),EN=!!MS.endless,wv=EN?Math.max(0,CFG.st.w-1):0;$('etitle').textContent=EN?'Holdout over':win?'Mission complete':'Mission failed';$('etag').textContent=MS.name+' · '+(EN?DIFFS[diff].n:DF.n);$('ereason').textContent=EN?`You outlasted ${wv} wave${wv===1?'':'s'} and dropped ${stats.kills}.`:why;
  const acc=stats.shots?Math.round(stats.hits/stats.shots*100):0,fm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
  const c=[[win,'Mission completed'],[win&&(CFG.star2?CFG.star2[1]():!stats.alarm),CFG.star2?CFG.star2[0]:'Alarm never sounded'],CFG.star3?[win&&CFG.star3[1](),CFG.star3[0]]:[win&&stats.t<=MS.par,'Finished inside '+fm(MS.par)]],st=c.filter(q=>q[0]).length;
  $('stars').textContent=win?'★'.repeat(st)+'☆'.repeat(3-st):'';
  {const mul=dailyOn?1.5:[1,1.5,2][diff],R=[];if(EN)R.push(['Waves outlasted',wv,wv*250],['Kills',stats.kills,stats.kills*30],['Headshots',stats.hs,stats.hs*40]);
   else{if(win)R.push(['Mission complete','',1000]);R.push(['Time',fm(stats.t),win?Math.round(600*Math.max(0,Math.min(1,1.5-stats.t/MS.par))):0],['Accuracy',acc+'%',stats.shots>=3?acc*4:0],['Headshots',stats.hs,stats.hs*60]);if(win)R.push([stats.alarm?'Alarm sounded':'No alarm','',stats.alarm?0:300]);R.push(['Hits taken',stats.hurt,-Math.min(300,stats.hurt*25)]);}
-  const sub=Math.max(0,R.reduce((a,r)=>a+r[2],0)),tot=Math.round(sub*mul),k=scoreKey(),old=scores[k]||0,ok=win||EN,nb=ok&&tot>old;if(nb){scores[k]=tot;if(EN)scores['w'+diff]=Math.max(scores['w'+diff]||0,wv);try{localStorage.setItem('dustline-score1',JSON.stringify(scores));}catch(e){}}
+  const sub=Math.max(0,R.reduce((a,r)=>a+r[2],0)),tot=Math.round(sub*mul),k=scoreKey(),old=scores[k]||0,ok=win||EN,nb=ok&&tot>old;if(RUN)RUN.last=tot;if(nb){scores[k]=tot;if(EN)scores['w'+diff]=Math.max(scores['w'+diff]||0,wv);try{localStorage.setItem('dustline-score1',JSON.stringify(scores));}catch(e){}}
   const rank=!win?'':sub>=2300?'S':sub>=1800?'A':sub>=1300?'B':'C';
   $('escore').innerHTML=R.map(([a,b,p])=>`<div><span>${a}</span><em>${b}</em><b>${p>0?'+':''}${fmN(p)}</b></div>`).join('')+`<div class="tot"><span>${ok?'Score':'Score (not saved)'} · ${dailyOn?'Daily':DIFFS[diff].n} ×${mul}${rank?' · Rank '+rank:''}</span><em></em><b>${fmN(tot)}</b></div><div class="bst">${nb?'New best':'Best '+fmN(Math.max(old,ok?tot:0))}</div>`;}$('crit').innerHTML=win?c.map(([y,t])=>`<div class="${y?'y':''}">${y?'Yes':'No'}: ${t}</div>`).join(''):'';
  if(win&&st>(best[MI]||0)){best[MI]=st;try{localStorage.setItem('dustline-stars',JSON.stringify(best));}catch(e){}}
@@ -60,5 +60,28 @@ function finish(win,why){if(state!=='play')return;state='end';kc=null;stopAmb();
  LIFE.kills+=stats.kills;LIFE.hs+=stats.hs;LIFE.shots+=stats.shots;LIFE.hits+=stats.hits;LIFE.long=Math.max(LIFE.long,Math.round(stats.long||0));LIFE.time+=stats.t;LIFE.td+=stats.td||0;LIFE.host+=freed;if(win)LIFE.done++;else if(!EN)LIFE.fail++;
  const nm=MEDALS.filter(q=>{if(LIFE.medals[q[0]])return false;let ok=false;try{ok=!!q[3](win);}catch(e){}if(ok)LIFE.medals[q[0]]=1;return ok;}).map(q=>q[1]);saveLife();
  {const c1=career(),r1=rankOf(c1),un=GEAR.filter(g=>g.r>r0&&g.r<=r1).map(g=>g.n);$('eafter').textContent=win&&!dailyOn&&MS.after?MS.after:'';$('ecareer').innerHTML=`Career ${fmN(c1)}${c1>c0?' (+'+fmN(c1-c0)+')':''} · ${RANKS[r1][0]}`+(r1>r0?`<br><b>Promoted to ${RANKS[r1][0]}${un.length?'. Unlocked: '+un.join(', '):''}</b>`:'')+(nm.length?`<br><b>Medal${nm.length>1?'s':''} earned: ${nm.join(', ')}</b>`:'');}
- $('end').hidden=false;}
+ runAfter(win);$('end').hidden=false;}
 
+// ---------- run mode ----------
+// Five contracts picked at random and played back to back on one life. After each one the player picks one of three
+// upgrades, which last for the rest of the run. Only the best run score is kept.
+let RUN=null,runBest=0;try{runBest=+localStorage.getItem('dustline-run1')||0;}catch(e){}
+const PERKS=[{k:'hp',n:'Field dressing',d:'A quarter more health',f:()=>{P.max=Math.round(P.max*1.25);P.hp=P.max;}},
+ {k:'ammo',n:'Deep pockets',d:'Half as much reserve ammunition again',f:()=>{P.rs=P.rs.map(v=>Math.round(v*1.5));}},
+ {k:'med',n:'Medic bag',d:'Two more medkits on every contract',f:()=>{P.med+=2;}},
+ {k:'gren',n:'Bandolier',d:'Two more grenades and two more tripwires',f:()=>{P.gren+=2;P.trip+=2;}},
+ {k:'heal',n:'Second wind',d:'Every kill gives back a little health',f:()=>{CFG.heal=(CFG.heal||0)+5;}},
+ {k:'rel',n:'Drilled hands',d:'Reloads are a third quicker',f:()=>{W.forEach(w=>w.rel*=.67);}},
+ {k:'aim',n:'Steady nerve',d:'Tighter fire from every gun',f:()=>{W.forEach(w=>{w.spread*=.7;w.ss*=.7;});}},
+ {k:'drone',n:'Spare cells',d:'The drone flies twice as long',f:()=>{DR.bat*=2;}},
+ {k:'quiet',n:'Soft soles',d:'Guards are slower to notice you',f:()=>{P.sneak=.7;}}];
+function runStart(){const pool=ORDER.filter(i=>isOpen(i));if(pool.length<2){say('Open at least two contracts first',2);return;}for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
+ dailyOn=false;RUN={list:pool.slice(0,5),i:0,perks:[],score:0,last:0};load(RUN.list[0]);play();say(`Run: contract 1 of ${RUN.list.length}. ${MS.name}`,4);}
+function runPerks(){if(RUN)RUN.perks.forEach(k=>{const p=PERKS.find(q=>q.k===k);if(p)p.f();});}
+function runSave(v){if(v>runBest){runBest=v;try{localStorage.setItem('dustline-run1',String(v));}catch(e){}return true;}return false;}
+function runAfter(win){const el=$('erun');$('again').hidden=!!RUN;if(!RUN){el.innerHTML='';return;}$('next').hidden=true;const n=RUN.list.length;
+ if(!win){const nb=runSave(RUN.score);el.innerHTML=`<h3>Run over</h3><p>You went down on contract ${RUN.i+1} of ${n}. Run score ${fmN(RUN.score)}.${nb?' That is a new best.':runBest?' Best '+fmN(runBest)+'.':''}</p>`;RUN=null;return;}
+ RUN.score+=RUN.last;RUN.i++;
+ if(RUN.i>=n){RUN.score+=2000;const nb=runSave(RUN.score);el.innerHTML=`<h3>Run complete</h3><p>All ${n} contracts on one life. Run score ${fmN(RUN.score)}, with 2,000 for finishing.${nb?' That is a new best.':' Best '+fmN(runBest)+'.'}</p>`;RUN=null;return;}
+ const left=PERKS.filter(p=>!RUN.perks.includes(p.k));for(let i=left.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[left[i],left[j]]=[left[j],left[i]];}
+ el.innerHTML=`<h3>Run: ${RUN.i} of ${n} done · score ${fmN(RUN.score)}</h3><p>Pick one upgrade for the rest of the run. Next: ${MISSIONS[RUN.list[RUN.i]].name}.</p><div class="rp">`+left.slice(0,3).map(p=>`<button class="ka" data-p="${p.k}"><b>${p.n}</b><span>${p.d}</span></button>`).join('')+'</div>';}

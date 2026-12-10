@@ -23,7 +23,8 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | `test_smoke.py` | Every contract starts on every difficulty with no errors and nobody spawned inside a wall |
 | `test_regression.py` | Guard behaviour on the ten original contracts against a recorded baseline |
 | `test_movement.py` | Mantling limits and roof-to-roof leaps |
-| `test_contracts.py` | Gauntlet and Roofline from start to finish |
+| `test_contracts.py` | Gauntlet, Roofline, Border Run and Cut Off from start to finish, including driving |
+| `test_systems.py` | Destruction and penetration, gadgets, the weapon workshop and run mode |
 | `test_weapons.py` | Every weapon in the loadout loads and kills |
 
 `make_test_page.py` writes `tests/_page/index.html`: the game plus a hook, `window.__d`, that exposes its internals to the tests.

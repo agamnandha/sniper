@@ -154,3 +154,6 @@ body.mob #ammo{top:8px;bottom:auto;right:138px}body.mob #ammo .n{font-size:30px}
 body.mob #hint{bottom:42px;font-size:16px}body.mob #msg{top:96px;font-size:16px;white-space:normal;width:56vw}
 body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18px}
 @media(max-width:600px){.keys,#mlist{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#obj{font-size:15px}#map,#mapl{display:none}}
+#inv .gad{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;pointer-events:auto}#inv .gad button{font:inherit;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:3px;cursor:pointer}
+#kit .kh2{margin-top:16px}.kt em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.75}.kt.lk{opacity:.42;cursor:default}
+#erun h3{font:600 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sand);margin:16px 0 4px}#erun p{margin:0 0 8px}#erun .rp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}

@@ -21,7 +21,7 @@ function updPlayer(dt){
  if(P.reload>0){P.reload-=dt;if(P.reload<=0){const n=Math.min(w.mag-P.am[P.w],P.rs[P.w]);P.am[P.w]+=n;P.rs[P.w]-=n;}}
  if(mDown&&w.auto&&(locked||fallback||MOB||PAD.on))fire();
  const wade=CFG.wade&&P.y<.5&&Math.abs(P.z)<CFG.wade?.6:1,grd=P.vy===0,sprint=(keys.ShiftLeft||TJ.run)&&!P.scoped&&!P.crouch&&!P.drag,sp=(P.drag?2.3:P.scoped?2:P.crouch?2.6:sprint?8.5:5)*wade*(W[P.w].mv||1);
- let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);mx+=TJ.x;mz+=TJ.y;if(P.mt){mx=mz=0;P.slReq=false;}
+ let mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);mx+=TJ.x;mz+=TJ.y;if(DR.on){droneStep(dt,mx,mz);mx=mz=0;P.slReq=false;}if(P.car){driveStep(dt,mx,mz);mx=mz=0;P.slReq=false;P.vx=P.vz=0;}if(P.mt||CFG.lockMove){mx=mz=0;P.slReq=false;}
  const l=Math.hypot(mx,mz),c=Math.cos(P.yaw),sn=Math.sin(P.yaw);let hs=Math.hypot(P.vx,P.vz);if(P.slcd>0)P.slcd-=dt;
  if(P.slReq){P.slReq=false;if(grd&&!P.slide&&!P.drag&&!P.scoped&&wade===1&&hs>5.6&&P.slcd<=0){const v0=Math.min(13.5,Math.max(hs*1.35,11));P.vx*=v0/hs;P.vz*=v0/hs;P.slide=1.15;P.crouch=false;P.shk=Math.max(P.shk,.3);nz(.16,900,.7,'bandpass',0,.8);nz(.1,300,.5);enemies.forEach(e=>hear(e,Ppos(),.35,11));}else if(grd&&!P.slide)P.crouch=!P.crouch;}
  if(P.slide>0){P.slide-=dt;hs=Math.hypot(P.vx,P.vz);const nh=Math.max(0,hs-(grd?7.2:1)*dt);if(l&&hs>.1){P.vx+=(mx*c+mz*sn)/l*6*dt;P.vz+=(-mx*sn+mz*c)/l*6*dt;hs=Math.hypot(P.vx,P.vz);}if(hs>0){P.vx*=nh/hs;P.vz*=nh/hs;}
@@ -31,8 +31,8 @@ function updPlayer(dt){
  if(P.mq>tNow&&!P.mt&&P.vy!==0&&mantle())P.mq=0;
  if(P.mt)mantleStep(dt);else if(dt>0){const ox=P.x,oz=P.z;moveEnt(P,P.vx*dt,P.vz*dt,.4);if(Math.abs(P.x-ox)<Math.abs(P.vx*dt)*.5)P.vx=0;if(Math.abs(P.z-oz)<Math.abs(P.vz*dt)*.5)P.vz=0;}
  hs=Math.hypot(P.vx,P.vz);P.moving=hs>.3?hs:0;
- P.slK+=((P.slide>0?1:0)-P.slK)*Math.min(1,dt*13);P.roll+=((P.slide>0?.11:P.mt?.07:0)-(l&&hs>1?mx/Math.max(1,l):0)*.02-P.roll)*Math.min(1,dt*9);P.fovK+=((P.slide>0?11:sprint&&hs>6?5:0)-P.fovK)*Math.min(1,dt*7);P.rec=Math.max(0,P.rec-dt*7);P.kp=Math.max(0,(P.kp||0)-dt*5.5);P.shk=Math.max(0,P.shk-dt*2.6);P.land=Math.max(0,P.land-dt*4.5);P.swT=Math.max(0,P.swT-dt);
- P.ph+=P.moving*dt*4.2/(1+P.moving*.12);P.amp+=((P.moving?Math.min(.85,.3+P.moving*.09)*(P.crouch?.6:1):0)-P.amp)*Math.min(1,dt*10);P.crk+=((P.slide>0?1.35:P.crouch?1:P.mt?.75:0)-P.crk)*Math.min(1,dt*(P.slide>0?16:10));
+ P.slK+=((P.slide>0?1:0)-P.slK)*Math.min(1,dt*13);P.roll+=((P.slide>0?.11:P.mt?.07:0)-(l&&hs>1?mx/Math.max(1,l):0)*.02-P.roll)*Math.min(1,dt*9);P.fovK+=((P.car?Math.abs(P.car.v)*.3:P.slide>0?11:sprint&&hs>6?5:0)-P.fovK)*Math.min(1,dt*7);P.rec=Math.max(0,P.rec-dt*7);P.kp=Math.max(0,(P.kp||0)-dt*5.5);P.shk=Math.max(0,P.shk-dt*2.6);P.land=Math.max(0,P.land-dt*4.5);P.swT=Math.max(0,P.swT-dt);
+ P.ph+=P.moving*dt*4.2/(1+P.moving*.12);P.amp+=((P.moving?Math.min(.85,.3+P.moving*.09)*(P.crouch?.6:1):0)-P.amp)*Math.min(1,dt*10);P.crk+=((P.car?.25:P.slide>0?1.35:P.crouch?1:P.mt?.75:0)-P.crk)*Math.min(1,dt*(P.slide>0?16:10));
  const fl=floorAt(P.x,P.z,P.y);if(!P.mt){P.vy-=20*dt;P.y+=P.vy*dt;if(P.y<=fl){if(P.vy<-5){P.land=Math.min(1,-P.vy/11);nz(.07,220,.12);}P.y=fl;P.vy=0;P.gy=fl;}}
  if(WZ!==null&&P.z<WZ&&P.y<.6&&P.vy===0)for(let k=0;k<60;k++){const x=P.x+(k%2?1:-1)*Math.ceil(k/2)*.8;if(!blocked(x,WZ+.7,0,.4)){puff(new V3(P.x,.3,P.z),0xcfe0ea,.8,.8,new V3(0,2,0),.5);P.x=x;P.z=WZ+.7;P.y=0;P.vx=P.vz=0;P.slide=0;P.drag=null;nz(.2,500,.4);enemies.forEach(e=>hear(e,Ppos(),.4,16));say('You hauled yourself out of the water',2.5);break;}}
  const stp=Math.floor(P.ph/Math.PI);if(stp!==P.st){P.st=stp;if(P.moving&&P.vy===0){foot(.05*(P.crouch?.35:P.moving>6?1.5:1),surfAt(P));if(P.moving>6){enemies.forEach(e=>hear(e,Ppos(),.3,9));puff(new V3(P.x,P.y+.12,P.z),MS.env.dust,.22,.8,new V3(0,.3,0),.3);}}}
@@ -41,10 +41,12 @@ function updPlayer(dt){
  for(const h of hostages){if(h.freed)continue;if(near(h,3)){hint='Hold F to cut the hostage free';if(f){h.prog+=dt/1.6;prog=h.prog;if(h.prog>=1)freeHost(h);}else h.prog=0;}else h.prog=0;}
  for(const c of charges){if(c.done)continue;if(near(c,3)){hint=CFG.chargeHint||'Hold F to plant a charge';if(f){c.prog+=dt/2;prog=c.prog;if(c.prog>=1){c.done=true;planted++;c.m.visible=!CFG.docs;tick(900,.05,.1);say(`${CFG.chargeSay||'Charge set'} (${planted}/${charges.length})`);if(CFG.docs){flash.position.set(c.x,1.6,c.z);flash.intensity=2.5;}}}else c.prog=0;}else c.prog=0;}
  for(const c of crates)if(!c.used&&near(c,2.6)){hint='Press F for supplies';if(f&&!P.fPrev){c.used=true;c.lid.visible=false;W.forEach((q,i)=>P.rs[i]+=q.mag*2);P.gren=Math.min(4,P.gren+1);P.med=Math.min(3,P.med+1);tick(600,.05,.1);say('Ammunition, a grenade and a medkit');}}
+ if(P.car){if(Math.abs(P.car.v)<3&&!hint){hint='Press F to get out';if(f&&!P.fPrev)rideOut();}}else if(!hint&&!P.drag)for(const r of rides)if(near(r,3.2)){hint=`Press F to drive the ${r.name}`;if(f&&!P.fPrev)rideIn(r);break;}
  if(P.drag){const b=P.drag;b.x=P.x+Math.sin(P.yaw)*1.1;b.z=P.z+Math.cos(P.yaw)*1.1;b.y=P.y;b.g.position.set(b.x,b.y+.2,b.z);}
  if(!hint&&P.vy!==0&&!P.mt&&ledge())hint=MOB?'Tap JUMP again to climb':'Jump again to climb';
  if(!hint){if(P.drag)hint='Press E to drop the body';else if(nearEnemy())hint=CFG.noKill?'Press E to knock him out':'Press E for a silent takedown';else if(nearBody())hint='Press E to drag the body';}
  if(allDone()&&(CFG.noExfil||(Math.hypot(EX.x-P.x,EX.z-P.z)<6&&Math.abs(EX.y-P.y)<3)))finish(true,CFG.win);
+ if(DR.on)hint=`Drone battery ${Math.ceil(DR.bat)} s. Press F to bring it back`;
  P.fPrev=f;P.hintF=/\bF\b/.test(hint);P.hintE=/\bE\b/.test(hint);P.hintT=hint;$('hint').firstElementChild.textContent=tk(hint);const hb=$('hint').querySelector('.bar');hb.style.display=prog>=0?'block':'none';if(prog>=0)hb.firstElementChild.style.width=prog*100+'%';}
 function zoomOf(){const z=W[P.w].zoom;return z?z[Math.min(P.zi,z.length-1)]:1;}
 function updCamera(){if(state==='title'){pm.g.visible=false;const a=tNow*.045+.6;camera.position.set(Math.cos(a)*58,13+Math.sin(tNow*.11)*2,Math.sin(a)*58);camera.lookAt(0,3.5,0);if(camera.fov!==52){camera.fov=52;camera.updateProjectionMatrix();}return;}
@@ -53,10 +55,10 @@ function updCamera(){if(state==='title'){pm.g.visible=false;const a=tNow*.045+.6
  if(kc){pm.g.visible=true;if(kc.phase==='fly'){const b=kc.b,d=b.v.clone().normalize(),r=new V3(-d.z,0,d.x).normalize();camera.position.copy(b.p).addScaledVector(d,-2.6).addScaledVector(r,.35);camera.position.y+=.22;camera.lookAt(b.p.clone().addScaledVector(d,12));if(b.ball)b.ball.position.copy(b.p);}
   else{camera.position.copy(kc.cam);camera.lookAt(kc.look);}if(camera.fov!==50){camera.fov=50;camera.updateProjectionMatrix();}return;}
  const fx_=-Math.sin(P.yaw)*Math.cos(P.pitch),fy=Math.sin(P.pitch),fz=-Math.cos(P.yaw)*Math.cos(P.pitch);let sx=0,sy=0,fov=baseFov();camK=Math.min(1.75,.7002/Math.tan(fov*Math.PI/360));
- if(P.scoped){const steady=keys.ShiftLeft&&P.breath>0?.1:1,k=.0024*steady*(P.crouch?.5:1)*(P.moving>1?2.2:1)*(KIT.scope&&P.w===0?.7:1);sx=Math.sin(tNow*.9)*k+Math.sin(tNow*2.3)*k*.18;sy=Math.sin(tNow*1.3)*k*.8;
+ if(P.scoped){const steady=keys.ShiftLeft&&P.breath>0?.1:1,k=.0024*steady*(P.crouch?.5:1)*(P.moving>1?2.2:1)*(KIT.scope&&P.w===0?.7:1)*(braced(W[P.w])?.35:1);sx=Math.sin(tNow*.9)*k+Math.sin(tNow*2.3)*k*.18;sy=Math.sin(tNow*1.3)*k*.8;
   camera.position.set(P.x+fx_*.3,P.y+ch,P.z+fz*.3);fov=70/zoomOf()*(1-.05*(P.kp||0));}
  else if(fp){const bob=P.amp*(P.vy===0?1:0),bxo=Math.cos(P.ph)*.03*bob;camera.position.set(P.x+Math.cos(P.yaw)*bxo,P.y+ch+.03-Math.abs(Math.sin(P.ph))*.05*bob-P.land*.17,P.z-Math.sin(P.yaw)*bxo);fov+=8+P.fovK-3.5*(P.kp||0);}
- else{fov+=P.fovK*.7-3*(P.kp||0);const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),head=new V3(P.x,P.y+ch,P.z),want=new V3(P.x+(rx*1.05-fx_*3.2)*camK,P.y+ch+(.35-fy*3.2)*camK,P.z+(rz*1.05-fz*3.2)*camK);
+ else{fov+=P.fovK*.7-3*(P.kp||0);const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),head=new V3(P.x,P.y+ch,P.z),cd_=P.car?6.2:3.2,want=new V3(P.x+(rx*(P.car?0:1.05)-fx_*cd_)*camK,P.y+ch+((P.car?1.5:.35)-fy*cd_)*camK,P.z+(rz*(P.car?0:1.05)-fz*cd_)*camK);
   const d=want.clone().sub(head),L=d.length();d.divideScalar(L);rc.set(head,d);rc.near=0;rc.far=L+.2;const h=rc.intersectObjects(solids,false)[0];
   if(h)want.copy(head).addScaledVector(d,Math.max(.35,h.distance-.25));if(want.y<.3)want.y=.3;camera.position.copy(want);}
  if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}

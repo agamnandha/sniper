@@ -6,7 +6,7 @@ function markers(){const m=[];hostages.forEach(h=>{if(!h.freed)m.push([h.x,h.z,E
  if(convoy&&!convoy.halted&&convoy.t<=0)m.push([vehicles[0].x,0,'#f2d04a','t','V']);
  friends.forEach(f=>{if(f.alive)m.push([f.x,f.z,'#6fb7ff','h','TEAM']);});
  enemies.forEach(e=>{if(e.ping>0&&e.alive&&!e.spotted)m.push([e.x,e.z,EC().en,'t','SHOT']);});
- if(CFG.marks)m.push(...CFG.marks());
+ rides.forEach(r=>{if(P.car!==r)m.push([r.x,r.z,'#e8d9a8','t','RIDE']);});if(CFG.marks)m.push(...CFG.marks());
  if(allDone()&&!CFG.noExfil)m.push([EX.x,EX.z,'#ffffff','x','EXIT']);return m;}
 function mapLabel(){const E=EC();$('mapl').innerHTML=tk(`Range ${mapR} m · M to change`)+`<br><b style="color:${E.ho}">■ hostage</b> &nbsp;<b style="color:${E.en}">◆ target</b> &nbsp;<b style="color:${E.en2}">● guard</b><br><b style="color:#c9c1ad">● alarm</b> &nbsp;<b style="color:${E.sup}">● supplies</b> &nbsp;<b style="color:#fff">▲ exit</b>`;}
 function mark(x,px,py,col,k,r){x.fillStyle=col;x.strokeStyle='rgba(0,0,0,.8)';x.lineWidth=2;x.beginPath();
@@ -75,7 +75,7 @@ function hud(dt){
  $('slab').textContent=CFG.slab?CFG.slab():CFG.team?(enemies.some(e=>e.alive&&e.hunt)?'Team under fire':'Team advancing'):CFG.nests?(enemies.some(e=>e.inSight)?'In his sights':'He is hunting you'):cmb.length?'Compromised':live.some(e=>e.state==='search')?'Guards searching':inBush()?'Hidden in the grass':'Undetected';
  const sus=Math.max(0,...live.filter(e=>e.state!=='combat').map(e=>e.sus)),di=$('det').firstElementChild;di.style.width=(cmb.length?100:sus*100)+'%';
  di.style.background=cmb.length?'#e8452c':sus>.5?'#f0a35a':'#e6d3ad';$('warn').textContent=tk(warn);if(MOB)tcUpd();$('spd').style.opacity=(P.slK*.6).toFixed(2);
- $('hp').querySelector('.bar i').style.width=P.hp/P.max*100+'%';$('items').textContent=tk(`Grenades ${P.gren} (G)  ·  Medkits ${P.med} (H)  ·  Stone (T)  ·  Knife (E)`);
+ $('hp').querySelector('.bar i').style.width=P.hp/P.max*100+'%';$('items').textContent=tk(`Grenades ${P.gren} (G)  ·  Medkits ${P.med} (H)  ·  Tripwires ${P.trip||0} (5)  ·  Drone ${Math.ceil(DR.bat)}s (4)  ·  Stone (T)  ·  Knife (E)`);
  const w=W[P.w];$('wname').textContent=w.n;$('ammo').querySelector('.n').textContent=P.am[P.w];$('ammo').querySelector('.r').textContent=' / '+P.rs[P.w];
  $('ast').textContent=P.reload>0?'Reloading':P.bolt>0&&!w.auto?(W[P.w].bolt?'Cycling bolt':'Ready'):P.am[P.w]?'Ready':'Empty, press R';
  $('slots').innerHTML=W.map((q,i)=>i===P.w?`<b>${i+1} ${q.n}</b>`:`${i+1} ${q.n}`).join(' &nbsp; ');
@@ -92,5 +92,5 @@ function hud(dt){
 let invOn=false;
 function showInv(on){const el=$('inv');invOn=!!(on&&P);el.style.display=invOn?'block':'none';if(!invOn)return;
  el.innerHTML='<h3>Inventory and map</h3><div class="invw"><div><table>'+W.map((w,i)=>`<tr><td>${i+1}. ${w.n}${i===P.w?' (in hand)':''}<em>${w.d}</em></td><td>${P.am[i]} / ${P.rs[i]}</td></tr>`).join('')+
-  `<tr><td>Grenades<em>G to throw, 2.6 second fuse</em></td><td>${P.gren}</td></tr><tr><td>Medkits<em>H to restore 50 health</em></td><td>${P.med}</td></tr></table></div><canvas id="big" width="560" height="560"></canvas></div>`;}
+  `<tr><td>Grenades<em>G to throw, 2.6 second fuse</em></td><td>${P.gren}</td></tr><tr><td>Medkits<em>H to restore 50 health</em></td><td>${P.med}</td></tr><tr><td>Tripwire charges<em>5 to set one at your feet. It goes off when a guard walks into it</em></td><td>${P.trip||0}</td></tr><tr><td>Recon drone<em>4 to fly it. Guards you look at are tagged</em></td><td>${Math.ceil(DR.bat)} s</td></tr></table><div class="gad"><button data-g="nv">Night vision (X)</button><button data-g="th">Thermal scope (Z)</button><button data-g="dr">Drone (4)</button><button data-g="tr">Tripwire (5)</button></div></div><canvas id="big" width="560" height="560"></canvas></div>`;el.querySelectorAll('.gad button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;showInv(false);if(g==='nv')toggleNV();else if(g==='th')toggleTH();else if(g==='dr')droneToggle();else placeTrip();});}
 
