@@ -1,7 +1,7 @@
 """Every contract loads and starts on every difficulty with no page errors, nobody spawned inside a wall, and a reachable-looking exit."""
 import sys
 from common import build_page,game,start,quit_contract,check
-ALL=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,10,11]
+ALL=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,19,20,21,22,10,11]
 def main():
     build_page();ok=True
     with game() as (pg,errs):

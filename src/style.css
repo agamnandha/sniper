@@ -157,3 +157,4 @@ body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18p
 #inv .gad{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;pointer-events:auto}#inv .gad button{font:inherit;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:3px;cursor:pointer}
 #kit .kh2{margin-top:16px}.kt em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.75}.kt.lk{opacity:.42;cursor:default}
 #erun h3{font:600 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sand);margin:16px 0 4px}#erun p{margin:0 0 8px}#erun .rp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mh{grid-column:1/-1;font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px}

@@ -24,6 +24,7 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | `test_regression.py` | Guard behaviour on the ten original contracts against a recorded baseline |
 | `test_movement.py` | Mantling limits and roof-to-roof leaps |
 | `test_contracts.py` | Gauntlet, Roofline, Border Run and Cut Off from start to finish, including driving |
+| `test_campaign.py` | Each contract of the second campaign through to a win |
 | `test_systems.py` | Destruction and penetration, gadgets, the weapon workshop and run mode |
 | `test_weapons.py` | Every weapon in the loadout loads and kills |
 

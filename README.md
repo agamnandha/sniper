@@ -10,7 +10,8 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 
 ## What is in it
 
-- Sixteen story contracts: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
+- A second campaign, Cold Front: five contracts in the mountains built around cameras, night vision, fuel dumps, a drive up a mountain road and an avalanche
+- Sixteen contracts in the first campaign: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
 - A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
 - Three difficulties, first and third person views
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
