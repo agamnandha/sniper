@@ -57,11 +57,13 @@ function emk(){const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHei
   x.beginPath();x.moveTo(0,-s*1.6);x.lineTo(s*1.1,s*.7);x.lineTo(0,s*.15);x.lineTo(-s*1.1,s*.7);x.closePath();x.fill();x.stroke();x.restore();
   x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=4;x.fillText(Math.round(d)+' m',ex-Math.sin(a)*s*2.6,ey+Math.cos(a)*s*2.6);x.shadowBlur=0;}
  // objectives: a yellow marker over every place the player still has to go, and an arrow at the screen edge when it is out of view
- const G=[];for(const o of hostages)if(!o.freed)G.push([o.x,o.y+1.85,o.z,'FREE']);
+ // They hold back at first so the player finds the way in: shown once no guard is left standing, or ninety seconds in. Settings can show them from the start or hide them.
+ const G=[],gm=SET.mk||0,gOn=gm===1||MS.train||(gm===0&&(stats.t>=90||!enemies.some(e=>e.alive&&!e.dog&&!e.civ&&!e.dum&&!e.script)));
+ if(gOn){for(const o of hostages)if(!o.freed)G.push([o.x,o.y+1.85,o.z,'FREE']);
  for(const c of charges)if(!c.done)G.push([c.m.position.x,c.m.position.y+.55,c.m.position.z,CFG.docs?'TAKE':'PLANT']);
  if(convoy&&!convoy.halted&&convoy.t<=0&&vehicles[0])G.push([vehicles[0].x,3.3,vehicles[0].z,'STOP']);
  if(CFG.marks)for(const m of CFG.marks())if(m[2]!=='#e8452c')G.push([m[0],floorAt(m[0],m[1],P.y+1)+2.3,m[1],m[4]||'GO']);
- if(allDone()&&!CFG.noExfil)G.push([EX.x,EX.y+2.4,EX.z,/oard/.test(CFG.exLabel||'')?'BOARD':'EXIT']);
+ if(allDone()&&!CFG.noExfil)G.push([EX.x,EX.y+2.4,EX.z,/oard/.test(CFG.exLabel||'')?'BOARD':'EXIT']);}
  for(const q of grenades)if(q.en)G.push([q.p.x,q.p.y+.6,q.p.z,'GRENADE',0,'#ff3b2b']);
  const gs=s*1.45,bob=Math.sin(performance.now()/240)*gs*.22,GY='#f2d04a';x.font=`700 ${Math.round(s*1.6)}px "Barlow Condensed",system-ui,sans-serif`;x.lineWidth=2;x.strokeStyle='rgba(0,0,0,.85)';
  G.forEach(g=>{g[4]=Math.hypot(g[0]-P.x,g[2]-P.z);});G.sort((a,b)=>a[4]-b[4]);

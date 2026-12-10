@@ -53,12 +53,12 @@ function updCamera(){if(state==='title'){pm.g.visible=false;const a=tNow*.045+.6
  if(kc){pm.g.visible=true;if(kc.phase==='fly'){const b=kc.b,d=b.v.clone().normalize(),r=new V3(-d.z,0,d.x).normalize();camera.position.copy(b.p).addScaledVector(d,-2.6).addScaledVector(r,.35);camera.position.y+=.22;camera.lookAt(b.p.clone().addScaledVector(d,12));if(b.ball)b.ball.position.copy(b.p);}
   else{camera.position.copy(kc.cam);camera.lookAt(kc.look);}if(camera.fov!==50){camera.fov=50;camera.updateProjectionMatrix();}return;}
  const fx_=-Math.sin(P.yaw)*Math.cos(P.pitch),fy=Math.sin(P.pitch),fz=-Math.cos(P.yaw)*Math.cos(P.pitch);let sx=0,sy=0,fov=baseFov();camK=Math.min(1.75,.7002/Math.tan(fov*Math.PI/360));
- if(P.scoped){const steady=keys.ShiftLeft&&P.breath>0?.12:1,k=.0055*steady*(P.crouch?.55:1)*(P.moving?2:1)*(KIT.scope&&P.w===0?.7:1);sx=Math.sin(tNow*.9)*k+Math.sin(tNow*2.3)*k*.3;sy=Math.sin(tNow*1.3)*k*.8;
+ if(P.scoped){const steady=keys.ShiftLeft&&P.breath>0?.1:1,k=.0024*steady*(P.crouch?.5:1)*(P.moving>1?2.2:1)*(KIT.scope&&P.w===0?.7:1);sx=Math.sin(tNow*.9)*k+Math.sin(tNow*2.3)*k*.18;sy=Math.sin(tNow*1.3)*k*.8;
   camera.position.set(P.x+fx_*.3,P.y+ch,P.z+fz*.3);fov=70/zoomOf()*(1-.05*(P.kp||0));}
  else if(fp){const bob=P.amp*(P.vy===0?1:0),bxo=Math.cos(P.ph)*.03*bob;camera.position.set(P.x+Math.cos(P.yaw)*bxo,P.y+ch+.03-Math.abs(Math.sin(P.ph))*.05*bob-P.land*.17,P.z-Math.sin(P.yaw)*bxo);fov+=8+P.fovK-3.5*(P.kp||0);}
  else{fov+=P.fovK*.7-3*(P.kp||0);const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),head=new V3(P.x,P.y+ch,P.z),want=new V3(P.x+(rx*1.05-fx_*3.2)*camK,P.y+ch+(.35-fy*3.2)*camK,P.z+(rz*1.05-fz*3.2)*camK);
   const d=want.clone().sub(head),L=d.length();d.divideScalar(L);rc.set(head,d);rc.near=0;rc.far=L+.2;const h=rc.intersectObjects(solids,false)[0];
   if(h)want.copy(head).addScaledVector(d,Math.max(.35,h.distance-.25));if(want.y<.3)want.y=.3;camera.position.copy(want);}
  if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
- const sk=P.shk*.014;camera.rotation.set(P.pitch+sy+(Math.random()-.5)*sk+(P.scoped?0:P.rec*.01),P.yaw+sx+(Math.random()-.5)*sk,P.scoped?0:P.roll+(Math.random()-.5)*sk);}
+ const sk=P.shk*.014*(P.scoped?Math.min(1,2/zoomOf()):1);camera.rotation.set(P.pitch+sy+(Math.random()-.5)*sk+(P.scoped?0:P.rec*.01),P.yaw+sx+(Math.random()-.5)*sk,P.scoped?0:P.roll+(Math.random()-.5)*sk);}
 

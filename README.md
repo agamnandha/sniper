@@ -81,7 +81,7 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 | `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
 | `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles |
-| `11-audio`, `12-music` | sound effects (generated in code) and the music |
+| `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
 | `16-weapons`, `17-player` | weapon table and loadout, firing, movement and mantling |
 | `18-hud` | objectives, minimap, markers |
@@ -92,4 +92,4 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 
 - [Three.js](https://threejs.org/) r128 (MIT licence), loaded from cdnjs
 - Saira Stencil One and Barlow Condensed from Google Fonts (SIL Open Font Licence)
-- All sound, music and textures in this repository are generated in code. No recorded audio or image files are used.
+- Gun sounds, music and textures are generated in code. The four headshot sounds are short recordings embedded in `src/js/11-audio.js`. No image files are used.
