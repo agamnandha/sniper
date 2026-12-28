@@ -1,5 +1,5 @@
 // ---------- vehicles ----------
-function mkVehicle(kind,x,col,z=0,stat=false){const g=new THREE.Group(),truck=kind==='truck',len=truck?6.4:4.2,v={g,x,z,hp:100,len,h:truck?2.3:1.2,dead:false,kind,sm:0};
+function mkVehicle(kind,x,col,z=0,stat=false){const g=VIS.tag(new THREE.Group()),truck=kind==='truck',len=truck?6.4:4.2,v={g,x,z,hp:100,len,h:truck?2.3:1.2,dead:false,kind,sm:0};
  const add=(w,h,d,c,px,py,pz,solid)=>{const m=new THREE.Mesh(BX(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);if(solid){if(!stat)m.userData.veh=v;solids.push(m);}};
  add(len,.6,2,col,0,.7,0,true);add(1.3,.35,1.8,col,len/2-.65,1.17,0,true);
  if(truck){add(1.5,1.3,2,col,len/2-2,1.65,0,true);for(const s of[-1,1])add(len-2.8,.5,.1,col,-1.4,1.25,s*.95,true);add(.1,.5,2,col,-len/2+.05,1.25,0,true);}
@@ -18,7 +18,7 @@ function halt(){if(!convoy||convoy.halted)return;convoy.halted=true;
 // A jeep and a motorbike. The front is local -z. Parked, a ride is an obstacle; driven, the player sits at its centre and
 // steers with the movement keys while the mouse still looks and aims.
 let rides=[];
-function mkRide(kind,x,z,yaw=0){const g=new THREE.Group(),bike=kind==='bike',r={k:kind,g,x,z,yaw,v:0,wh:[],st:0,len:bike?2:4.2,wid:bike?.7:2,max:bike?25:18,acc:bike?13:9,grip:bike?2.5:1.9,box:null,et:0,name:bike?'motorbike':'jeep'};
+function mkRide(kind,x,z,yaw=0){const g=VIS.tag(new THREE.Group()),bike=kind==='bike',r={k:kind,g,x,z,yaw,v:0,wh:[],st:0,len:bike?2:4.2,wid:bike?.7:2,max:bike?25:18,acc:bike?13:9,grip:bike?2.5:1.9,box:null,et:0,name:bike?'motorbike':'jeep'};
  const add=(w,h,d,c,px,py,pz)=>{const m=new THREE.Mesh(BX(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);return m;},wheel=(rad,th,px,pz)=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,th,10),M(0x1d1d1b));w.rotation.z=Math.PI/2;w.position.set(px,rad,pz);w.castShadow=true;g.add(w);r.wh.push(w);};
  if(bike){add(.26,.5,1.5,0x3a3a36,0,.72,0);add(.7,.08,.08,0x2a2a26,0,1.12,-.62);add(.3,.2,.55,0x4a5a3a,0,1,-.15);add(.28,.1,.6,0x2a2622,0,1.02,.4);wheel(.38,.14,0,-.72);wheel(.38,.14,0,.72);}
  else{const c=0x5d6448;add(2,.6,4.2,c,0,.75,0);add(2,.35,1.3,c,0,1.17,-1.45);add(.08,.5,.08,0x2a2a26,-.92,1.55,-.8);add(.08,.5,.08,0x2a2a26,.92,1.55,-.8);add(1.9,.06,.08,0x2a2a26,0,1.8,-.8);add(.1,.5,2,c,-.95,1.25,1.05);add(.1,.5,2,c,.95,1.25,1.05);add(2,.5,.1,c,0,1.25,2.05);add(.6,.5,.6,0x3a3a36,0,1.2,1.5);for(const a of[-1,1])for(const b of[-1.4,1.4])wheel(.42,.3,a,b);}

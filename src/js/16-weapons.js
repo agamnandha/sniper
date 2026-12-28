@@ -126,7 +126,7 @@ function updBoom(dt){for(const d of drums){if(d.dead){if(d.smoke>tNow&&Math.rand
 // and security cameras that raise the alarm unless they are avoided or shot out.
 let DR={on:false,p:null,bat:0,tag:0},NV=0,TH=0,thOn=false,thT=0,trips=[],cams=[];const thMat=new THREE.MeshBasicMaterial({color:0xfff4d8,fog:false});
 function gearReset(){if(thOn)thermalSet(false);DR={on:false,p:new V3(),bat:22,tag:0,hp:0};NV=0;TH=0;thOn=false;trips=[];P.trip=MS.train||CFG.lockMove?0:2;visFx();}
-function visFx(){hemi.intensity=MS.env.hemi[2]*(NV?(MS.night?3.2:1.25):1);if(NV)cv.style.filter='grayscale(1) brightness(1.3) contrast(1.15) sepia(1) hue-rotate(62deg) saturate(2.3)';else if(thOn)cv.style.filter='grayscale(1) brightness(.68) contrast(1.55)';else cv.style.filter=GF===2&&MS?(MS.grade||'saturate(1.14) contrast(1.05)'):'none';}
+function visFx(){hemi.intensity=MS.env.hemi[2]*(NV?(MS.night?3.2:1.25):1);if(NV)cv.style.filter='grayscale(1) brightness(1.3) contrast(1.15) sepia(1) hue-rotate(62deg) saturate(2.3)';else if(thOn)cv.style.filter='grayscale(1) brightness(.68) contrast(1.55)';else cv.style.filter=baseFilter();}
 function thermalSet(on){thOn=on;enemies.forEach(e=>{const hot=on&&e.alive&&!e.hidden;e.g.traverse(o=>{if(!o.isMesh||o.isSprite)return;if(hot){if(o.material!==thMat){o.userData.om=o.material;o.material=thMat;}}else if(o.userData.om){o.material=o.userData.om;o.userData.om=null;}});});}
 function toggleNV(){if(state!=='play')return;NV=NV?0:1;if(NV&&thOn)thermalSet(false);tick(NV?900:500,.04,.07);say(NV?'Night vision on':'Night vision off',1.2);visFx();}
 function toggleTH(){if(state!=='play')return;TH=TH?0:1;tick(TH?1100:600,.04,.07);say(TH?'Thermal scope on. Guards glow through the scope':'Thermal scope off',1.8);}

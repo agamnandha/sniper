@@ -32,14 +32,6 @@ function updVM(dt){const g=VM.root,sl=P.slK,air=P.vy!==0,w=W[P.w];
   if(lh)lh.position.y=lh.userData.y-(rp<0?0:Math.sin(Math.PI*Math.min(1,rp/.85)))*(P.w===0?.06:.17);VM.sup.visible=!!KIT.sup;VM.bolt.position.z=.03+bt*.075;VM.bolt.position.y=.02+bt*.02;}
  VM.guns.forEach((q,i)=>q.visible=i===P.w);VM.fl=Math.max(0,VM.fl-dt*13);VM.flash.material.opacity=VM.fl;VM.flash.position.set(0,.012,VM.MZ[P.w]-.05);
  vmD.position.copy(sunOff).normalize().applyQuaternion(camera.quaternion.clone().invert());}
-const POST=(()=>{try{if(!renderer.capabilities.isWebGL2||!THREE.WebGLMultisampleRenderTarget)return null;let A,B,C,ok=true;const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),sc=new THREE.Scene(),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));quad.frustumCulled=false;sc.add(quad);
- const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.0,1.0);}',mk=f=>new THREE.ShaderMaterial({uniforms:{t:{value:null},b:{value:null},d:{value:new THREE.Vector2()},k:{value:.5}},vertexShader:vs,fragmentShader:f,depthTest:false,depthWrite:false}),
-  bright=mk('uniform sampler2D t;varying vec2 v;void main(){vec3 c=texture2D(t,v).rgb;float l=dot(c,vec3(0.299,0.587,0.114));gl_FragColor=vec4(c*smoothstep(0.86,1.0,l),1.0);}'),
-  blur=mk('uniform sampler2D t;uniform vec2 d;varying vec2 v;void main(){vec3 c=texture2D(t,v).rgb*0.227;c+=(texture2D(t,v+d*1.385).rgb+texture2D(t,v-d*1.385).rgb)*0.316;c+=(texture2D(t,v+d*3.231).rgb+texture2D(t,v-d*3.231).rgb)*0.0703;gl_FragColor=vec4(c,1.0);}'),
-  comp=mk('uniform sampler2D t;uniform sampler2D b;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb+texture2D(b,v).rgb*k,1.0);}'),lin={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false};
- const size=()=>{const z=renderer.getDrawingBufferSize(new THREE.Vector2());[A,B,C].forEach(r=>r&&r.dispose());A=new THREE.WebGLMultisampleRenderTarget(z.x,z.y);A.samples=4;B=new THREE.WebGLRenderTarget(z.x>>2,z.y>>2,lin);C=new THREE.WebGLRenderTarget(z.x>>2,z.y>>2,lin);},pass=(m,src,dst,dx,dy)=>{quad.material=m;m.uniforms.t.value=src.texture;m.uniforms.d.value.set(dx,dy);renderer.setRenderTarget(dst);renderer.render(sc,cam);};
- return{size,get ok(){return ok;},k:.5,render(fp){try{if(!A)size();renderer.setRenderTarget(A);renderer.autoClear=true;renderer.render(scene,camera);if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}
-   pass(bright,A,B,0,0);for(const m of[1,2.2]){pass(blur,B,C,m/B.width,0);pass(blur,C,B,0,m/B.height);}quad.material=comp;comp.uniforms.t.value=A.texture;comp.uniforms.b.value=B.texture;comp.uniforms.k.value=this.k;renderer.setRenderTarget(null);renderer.render(sc,cam);}catch(e){ok=false;renderer.setRenderTarget(null);}}};}catch(e){return null;}})();
 const emkC=$('emk'),emkX=emkC.getContext('2d'),emkV=new V3();
 const EC=()=>SET.cb?{en:'#ffd21e',en2:'#cdb24e',ho:'#4aa3ff',sup:'#ffffff'}:{en:'#ff3b2b',en2:'#e07a6c',ho:'#f08a3c',sup:'#8fb36a'},applyCB=()=>{document.documentElement.style.setProperty('--en',SET.cb?'#ffd21e':'#ff4a30d9');if(typeof mapLabel==='function'&&P)mapLabel();};
 function emk(){const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight,cw=Math.round(w*dpr),chh=Math.round(h*dpr);if(emkC.width!==cw||emkC.height!==chh){emkC.width=cw;emkC.height=chh;}
@@ -74,7 +66,6 @@ function emk(){const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHei
   else if(!P.scoped){const a=Math.atan2(cx,-cz),ex=w/2+Math.sin(a)*rx*1.16,ey=h/2-Math.cos(a)*ry*1.16;x.save();x.translate(ex,ey);x.rotate(a);x.beginPath();x.moveTo(0,-gs*1.7);x.lineTo(gs*1.15,gs*.6);x.lineTo(-gs*1.15,gs*.6);x.closePath();x.fill();x.stroke();x.restore();
    const tx=ex-Math.sin(a)*gs*3,ty=ey+Math.cos(a)*gs*2.4;x.lineWidth=3;x.strokeText(txt,tx,ty);x.lineWidth=2;x.fillText(txt,tx,ty);}}
  x.globalAlpha=1;}
-function drawFrame(){const fp=FP()&&!P.scoped;if(POST&&POST.ok&&GF===2){POST.render(fp);return;}renderer.autoClear=true;renderer.render(scene,camera);if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}}
 // Mantling. A second press of jump near a ledge too high to step onto pulls the player up and over it.
 // Player only: it reads the collision boxes and changes nothing the guards use.
 function ledge(){if(!P||P.mt||P.drag)return null;const fx_=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),base=Math.min(P.gy===undefined?P.y:P.gy,P.y);

@@ -284,7 +284,7 @@ function buildDust(){KEYP=[];terrain(0xc79a66,0xb5824e);mist(-80,80,-70,70,8,0xe
   spawns:[{x:-52,z:10,y:8.2,yaw:Math.PI,range:95,gun:0},{x:-33,z:-24,yaw:Math.PI,range:45,hg:1},{x:30,z:-30,yaw:Math.PI,range:45,hg:1},{x:8,z:33,yaw:0,range:45,hg:1},{x:0,z:-6,yaw:Math.PI,type:'heavy'},
    {path:[[-22,-20],[16,-20],[16,12],[-22,12]]},{path:[[-48,34],[-48,-52]]},{path:[[-24,-53],[22,-53]]},{path:[[49,34],[50,-48]]},{path:[[-10,48],[40,47]]},{path:[[-28,-36],[22,-34.5]],range:50},{x:14,z:40,yaw:0,range:60}],
   host:[{x:-38,z:-24.5},{x:34,z:-31},{x:4,z:32}],crates:[[-12,2,0],[36,124,0]],reinf:[0,-130]};}
-function mkHeli(){const g=new THREE.Group(),c=0x444c36,add=(w,h,d,col,x,y,z,par)=>{const m=new THREE.Mesh(BX(w,h,d),M(col));m.position.set(x,y,z);m.castShadow=true;(par||g).add(m);return m;};g.rotation.order='YXZ';
+function mkHeli(){const g=VIS.tag(new THREE.Group()),c=0x444c36,add=(w,h,d,col,x,y,z,par)=>{const m=new THREE.Mesh(BX(w,h,d),M(col));m.position.set(x,y,z);m.castShadow=true;(par||g).add(m);return m;};g.rotation.order='YXZ';
   add(2,1.9,4.6,c,0,1.6,0);add(1.7,1.3,1.5,0x1f2a30,0,1.55,-2.7);add(.5,.5,5,c,0,2,4.6);add(.12,1.6,.9,c,0,2.8,6.8);add(1.6,.3,1.6,c,0,2.7,0);add(.1,.9,1.5,0x14181a,1.01,1.7,-.3);add(.1,.9,1.5,0x14181a,-1.01,1.7,-.3);
   for(const s of[-1,1]){add(.12,.12,4.2,0x2a2a28,s,.1,-.2);add(.08,.7,.08,0x2a2a28,s,.45,-1.4);add(.08,.7,.08,0x2a2a28,s,.45,1);}
   const rot=new THREE.Group();rot.position.set(0,3,0);g.add(rot);add(11,.06,.5,0x1d1d1b,0,0,0,rot);add(.5,.06,11,0x1d1d1b,0,0,0,rot);
@@ -408,8 +408,8 @@ function buildRoofs(){KEYP=[];terrain(0x4a4640);mist(-50,50,-90,110,8,0x8a8fa0,.
 const vehSolid=(g,c)=>g.traverse(o=>{if(o.isMesh&&!o.userData.ns){o.userData.veh=c;solids.push(o);}}),vehUnsolid=g=>g.traverse(o=>{const i=solids.indexOf(o);if(i>=0)solids.splice(i,1);});
 const vbx=(g,w,h,d,cc,x,y,z)=>{const m=new THREE.Mesh(BX(w,h,d),M(cc));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m;};
 function vWheels(g,list,r,xs,zs,th=.3){for(const a of xs)for(const z of zs){const w=new THREE.Mesh(new THREE.CylinderGeometry(r,r,th,10),M(0x1d1d1b));w.rotation.z=Math.PI/2;w.position.set(a,r,z);w.userData.ns=1;w.castShadow=true;g.add(w);list.push(w);}}
-function carMesh(g,c,col){vbx(g,2,.6,4.4,col,0,.75,0);vbx(g,2,.35,1.3,col,0,1.15,-1.5);vbx(g,1.8,.22,.06,0x2a2a26,0,1.36,-.8).userData.ns=1;for(const s of[-1,1])vbx(g,.08,.95,.08,0x2a2a26,s*.92,1.5,.5).userData.ns=1;vbx(g,1.9,.08,.08,0x2a2a26,0,1.98,.5).userData.ns=1;vWheels(g,c.wh,.42,[-1,1],[-1.4,1.4]);}
-function bikeMesh(g,c){vbx(g,.26,.5,1.5,0x3a3a36,0,.72,0);vbx(g,.7,.08,.08,0x2a2a26,0,1.12,-.62);vbx(g,.3,.2,.5,0x7a2a22,0,1,-.15);vWheels(g,c.wh,.38,[0],[-.72,.72],.14);}
+function carMesh(g,c,col){VIS.tag(g);vbx(g,2,.6,4.4,col,0,.75,0);vbx(g,2,.35,1.3,col,0,1.15,-1.5);vbx(g,1.8,.22,.06,0x2a2a26,0,1.36,-.8).userData.ns=1;for(const s of[-1,1])vbx(g,.08,.95,.08,0x2a2a26,s*.92,1.5,.5).userData.ns=1;vbx(g,1.9,.08,.08,0x2a2a26,0,1.98,.5).userData.ns=1;vWheels(g,c.wh,.42,[-1,1],[-1.4,1.4]);}
+function bikeMesh(g,c){VIS.tag(g);vbx(g,.26,.5,1.5,0x3a3a36,0,.72,0);vbx(g,.7,.08,.08,0x2a2a26,0,1.12,-.62);vbx(g,.3,.2,.5,0x7a2a22,0,1,-.15);vWheels(g,c.wh,.38,[0],[-.72,.72],.14);}
 function vehCrew(c,lo,o,shoots,i){const e=spawn(Object.assign({x:c.x+lo[0],z:c.z+lo[2],y:c.ry+lo[1]},o),i);e.ride=c;e.lo=lo;e.off={x:lo[0],y:lo[1],z:lo[2]};e.rideYaw=0;e.spotted=true;e.wave=true;e.static=true;e.acc=o.acc||.4;e.sh=shoots;e.ft=2.5+Math.random()*2;c.crew.push(e);return e;}
 // Border Run: the player rides in the back of a truck a partner is driving. The truck stays at the origin and the road,
 // the ground and the roadside move past it, so everything that chases it works in the truck's own frame.

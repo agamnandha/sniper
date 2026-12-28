@@ -22,12 +22,7 @@ function backdrop(){if(!TER)return;const col=TER.col,env=MS.env,sky=env.sky,snow
  const sb=boxes.find(b=>S.x>b.x0&&S.x<b.x1&&S.z>b.z0&&S.z<b.z1&&Math.abs(b.top-S.y)<.2&&b.bot===0&&b.top>=2&&b.x1-b.x0>=16&&b.z1-b.z0>=16);if(sb)hillOver(sb,col,R);
  // far side of the map from where the player starts: that is the view
  const fs=S.z>=0?-1:1,rock=mixC(col,0x4a4238,.36),far=mixC(col,sky,.5),low=GF<1;
- {const NA=168,NR=9,r0=285,r1=600,pos=new Float32Array((NA+1)*(NR+1)*3),ca=new Float32Array((NA+1)*(NR+1)*3),idx=[],ph=[R()*6,R()*6,R()*6,R()*6];
-  for(let j=0;j<=NR;j++)for(let i=0;i<=NA;i++){const a=i/NA*6.2832,t=j/NR,r=r0+(r1-r0)*t,x=Math.cos(a)*r,z=Math.sin(a)*r,rg=(1-Math.abs(Math.sin(a*2.5+ph[0])))*.5+(1-Math.abs(Math.sin(a*5.5+ph[1]+t*2)))*.3+(1-Math.abs(Math.sin(a*12+ph[2]-t*3)))*.2,dirk=.5+.5*Math.sin(a+ph[3]),e=Math.pow(Math.sin(Math.PI*Math.min(1,t*1.12)),.8),
-    y=j===0?terH(x,z)-1:terH(x,z)*(1-e)+(40+(snow?200:165)*Math.pow(rg,1.5)*(.45+.55*dirk))*e+Math.sin(a*41+t*9)*5*e,k=(j*(NA+1)+i)*3,hk=Math.min(1,y/190),c=mixC(col,0x6a5a4a,.3).lerp(far,.3+.4*t).multiplyScalar(.82+.3*hk);if(snow||hk>.7)c.lerp(new THREE.Color(0xf2f4f6),snow?.55+.4*hk:(hk-.7)*2.4);
-   pos[k]=x;pos[k+1]=y;pos[k+2]=z;ca[k]=c.r;ca[k+1]=c.g;ca[k+2]=c.b;if(i<NA&&j<NR){const A=j*(NA+1)+i,B=A+1,C=A+NA+1,D=C+1;idx.push(A,C,B,B,C,D);}}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(ca,3));g.setIndex(idx);g.computeVertexNormals();
-  world.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1,metalness:0,fog:false,emissive:new THREE.Color(sky).multiplyScalar(.3)})));}
+ VIS.mountains(col,snow);
  if(MS.moving)return;
  // boulders and trees in the belt just outside the playable square
  const out=(x,z)=>Math.abs(x)>BOUND+6||Math.abs(z)>BOUND+6,ring=(n,f)=>{let c=0;for(let i=0;i<n*4&&c<n;i++){const a=R()*6.2832,r=186+R()*88,x=Math.cos(a)*r,z=Math.sin(a)*r;if(out(x,z)){f(x,z,c);c++;}}return c;},o=new THREE.Object3D();
@@ -46,7 +41,7 @@ function backdrop(){if(!TER)return;const col=TER.col,env=MS.env,sky=env.sky,snow
  // a lake, where the map has no water of its own
  if(!HASW){const LX=-vs*(222+R()*8),LZ=fs*(10+R()*50),lr=24+R()*8,g=TER.g,gp=g.attributes.position;
   for(let i=0;i<gp.count;i++){const x=gp.getX(i),z=-gp.getY(i),d=Math.hypot((x-LX)/.8,(z-LZ)/1.5);if(d<lr+3&&Math.abs(x)>BOUND+8)gp.setZ(i,-2.2);}gp.needsUpdate=true;g.computeVertexNormals();
-  const wc=snow?0xd4e2ea:mixC(0x2f6078,sky,.35).getHex(),wm=new THREE.Mesh(new THREE.CircleGeometry(lr+13,28),new THREE.MeshStandardMaterial({color:wc,roughness:snow?.5:.18,metalness:snow?.05:.35,fog:true}));wm.rotation.x=-Math.PI/2;wm.position.set(LX,-.45,LZ);wm.scale.set(.8,1.5,1);world.add(wm);
+  const wc=snow?0xd4e2ea:mixC(0x2f6078,sky,.35).getHex(),wm=new THREE.Mesh(new THREE.CircleGeometry(lr+13,28),snow?new THREE.MeshStandardMaterial({color:wc,roughness:.5,metalness:.05,fog:true}):VIS.waterMat(wc,1,.16));wm.rotation.x=-Math.PI/2;wm.position.set(LX,-.45,LZ);wm.scale.set(.8,1.5,1);world.add(wm);
   for(let i=0;i<(low?10:22);i++){const a=R()*6.2832,r=lr+6+R()*8,x=LX+Math.cos(a)*r*.8,z=LZ+Math.sin(a)*r*1.5;if(!out(x,z))continue;if(snow)pine(x,z,5+R()*3);else if(R()<.6)palm(x,z,4.5+R()*3);else{const rd=new THREE.Mesh(new THREE.ConeGeometry(.5,1.6,5),M(0x7f8f4a));rd.position.set(x,.5,z);world.add(rd);}}}
  // dry grass and stones across the open ground, kept off roads, pads and anything built
  if(!low){const n=800,gc=mixC(snow?0xc9d2d8:0x857f48,col,.5).getHex(),im=new THREE.InstancedMesh(new THREE.ConeGeometry(.2,.3,5),M(gc),n);let c=0;
