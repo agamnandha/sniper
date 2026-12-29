@@ -22,10 +22,11 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | --- | --- |
 | `test_smoke.py` | Every contract starts on every difficulty with no errors and nobody spawned inside a wall |
 | `test_regression.py` | Guard behaviour on the ten original contracts against a recorded baseline |
+| `test_mouse_lock.py` | With a stand-in that follows Chrome's rule (no new lock for 1.25 s after Esc), play never continues with a loose cursor; a browser that never locks still plays |
 | `test_movement.py` | Mantling limits and roof-to-roof leaps |
 | `test_contracts.py` | Gauntlet, Roofline, Border Run and Cut Off from start to finish, including driving |
 | `test_campaign.py` | Each contract of the second campaign through to a win |
-| `test_visuals.py` | The film pass, clouds, mountains, water and metal are wired up at each graphics level and no shader fails |
+| `test_visuals.py` | The film pass, clouds, mountains, water, the surface layers, the scene cube map and the rebuilt guards are wired up at each graphics level and no shader fails |
 | `test_systems.py` | Destruction and penetration, gadgets, the weapon workshop and run mode |
 | `test_weapons.py` | Every weapon in the loadout loads and kills |
 
