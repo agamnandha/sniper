@@ -1,7 +1,7 @@
 """Loadout: each weapon can be picked on the contract screen, loads with its own magazine, and kills a guard at ten metres."""
 import sys
 from common import build_page,game,quit_contract,check
-AIM="""(w)=>{const d=__d,P=d.P;d.SET.view=1;P.hp=1e9;d.CFG.st.bz=178;d.CFG.st.t=3;const e=d.en.filter(e=>e.alive&&e.y<1&&!e.heavy).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];
+AIM="""(w)=>{const d=__d,P=d.P;P.hp=1e9;d.CFG.st.bz=178;d.CFG.st.t=3;const e=d.en.filter(e=>e.alive&&e.y<1&&!e.heavy).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];
   for(let r=8;r<20;r++){let ok=false;for(let a=0;a<6.3;a+=.4){const x=e.x+Math.cos(a)*r,z=e.z+Math.sin(a)*r;if(!d.blocked(x,z,0,.6)&&d.floorAt(x,z,0)===0){P.x=x;P.z=z;P.y=0;ok=true;break;}}if(ok)break;}
   P.vx=P.vz=0;const dx=e.x-P.x,dz=e.z-P.z,L=Math.hypot(dx,dz);P.yaw=Math.atan2(-dx,-dz);P.pitch=Math.atan2(e.y+1.15-(P.y+1.62),L);P.w=w;P.bolt=0;P.reload=0;e.static=true;e.state='patrol';return [d.W[w].n,P.am[w]]}"""
 def main():

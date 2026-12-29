@@ -1,15 +1,5 @@
 // ---------- first-person viewmodel ----------
 const vmS=new THREE.Scene(),vmC=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.02,10),vmH=new THREE.HemisphereLight(0xffffff,0x555555,.8),vmD=new THREE.DirectionalLight(0xffffff,.8);vmS.add(vmH,vmD);
-const BVC={};
-function BV(w,h,d,r){r=Math.min(r===undefined?.005:r,w*.36,h*.36,d*.36);const key=[w,h,d,r].map(v=>v.toFixed(4)).join();if(BVC[key])return BVC[key];
- const X=w/2,Y=h/2,Z=d/2,pos=[],uv=[],S=[-1,1],Q=(sx,sy,sz,k)=>k===0?[sx*X,sy*(Y-r),sz*(Z-r)]:k===1?[sx*(X-r),sy*Y,sz*(Z-r)]:[sx*(X-r),sy*(Y-r),sz*Z],
-  tri=(a,b,c)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);
-   for(const p of nx*(a[0]+b[0]+c[0])+ny*(a[1]+b[1]+c[1])+nz*(a[2]+b[2]+c[2])<0?[a,c,b]:[a,b,c]){pos.push(p[0],p[1],p[2]);if(ax>=ay&&ax>=az)uv.push(p[2]/d+.5,p[1]/h+.5);else if(ay>=az)uv.push(p[0]/w+.5,p[2]/d+.5);else uv.push(p[0]/w+.5,p[1]/h+.5);}},
-  quad=(a,b,c,e)=>{tri(a,b,c);tri(a,c,e);};
- for(const s of S){quad(Q(s,-1,-1,0),Q(s,1,-1,0),Q(s,1,1,0),Q(s,-1,1,0));quad(Q(-1,s,-1,1),Q(1,s,-1,1),Q(1,s,1,1),Q(-1,s,1,1));quad(Q(-1,-1,s,2),Q(1,-1,s,2),Q(1,1,s,2),Q(-1,1,s,2));}
- for(const a of S)for(const b of S){quad(Q(a,b,-1,0),Q(a,b,1,0),Q(a,b,1,1),Q(a,b,-1,1));quad(Q(a,-1,b,0),Q(a,1,b,0),Q(a,1,b,2),Q(a,-1,b,2));quad(Q(-1,a,b,1),Q(1,a,b,1),Q(1,a,b,2),Q(-1,a,b,2));}
- for(const a of S)for(const b of S)for(const c of S)tri(Q(a,b,c,0),Q(a,b,c,1),Q(a,b,c,2));
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();return BVC[key]=g;}
 const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],MZ=[-1.02,-.68,-.4];let bolt=null,sup=null;vmS.add(root);
  const bx=(p,w,h,d,c,x,y,z,r)=>{const m=new THREE.Mesh(BV(w,h,d,r),M(c));m.position.set(x,y,z);p.add(m);return m;},
   cy=(p,r,l,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),M(c));m.rotation.x=Math.PI/2;m.position.set(x,y,z);p.add(m);return m;},
@@ -69,7 +59,7 @@ const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],MZ=[-1
  [...mags,...la].forEach(m=>{if(m)m.userData.y=m.position.y;});
  const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd9a0,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));flash.scale.setScalar(.34);root.add(flash);
  root.scale.setScalar(.74);return{root,guns,arms,flash,MZ,mags,la,bolt,sup,arm:arm_,ly:0,lp:0,sx:0,sy:0,fl:0};})();
-const FP=()=>SET.view===1&&state==='play'&&!kc&&!DR.on;
+const FP=()=>state!=='title'&&!kc&&!DR.on;
 function vmMuzzle(){VM.root.updateMatrixWorld(true);return camera.localToWorld(VM.root.localToWorld(new V3(0,.012,VM.MZ[P.w])));}
 function updVM(dt){const g=VM.root,sl=P.slK,air=P.vy!==0,w=W[P.w];
  let dy=P.yaw-VM.ly,dp=P.pitch-VM.lp;VM.ly=P.yaw;VM.lp=P.pitch;dy=Math.max(-.1,Math.min(.1,dy));dp=Math.max(-.1,Math.min(.1,dp));
@@ -134,5 +124,4 @@ function mantleStep(dt){const m=P.mt;m.t+=dt;const k=Math.min(1,m.t/m.d),e=q=>q*
  if(k>=1){P.mt=null;P.y=P.gy=m.y1;P.vx=m.fx*3.4;P.vz=m.fz*3.4;P.land=.3;foot(.07,surfAt(P));}}
 function jump(){if(P.mt||CFG.lockMove||P.car||DR.on)return;const g=P.y<=floorAt(P.x,P.z,P.y)+.01;if((!g||tNow-(P.jT||-9)<.5)&&mantle())return;if(!g)P.mq=tNow+.55;
  if(g){P.jT=tNow;P.vy=6.5;P.crouch=false;if(P.slide>0){P.slide=0;P.slcd=.12;}nz(.05,400,.08);}}
-function setView(v){SET.view=v;saveSet();document.querySelectorAll('#vlist button,#sview button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));}
 

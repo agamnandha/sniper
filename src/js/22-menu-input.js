@@ -31,7 +31,7 @@ addEventListener('keydown',e=>{if(bindWait){e.preventDefault();e.stopPropagation
  if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();const c=kmap(e.code);keys[c]=true;if(e.code==='ShiftRight'&&!REV.ShiftRight)keys.ShiftLeft=true;
  if(state!=='play'||e.repeat||kc)return;if(DR.on){if(c==='Digit4'||c==='KeyF')droneBack('Drone recalled');return;}if(CFG.onKey)CFG.onKey(c);
  if(c==='KeyR')reload();else if(c==='KeyT')throwS();else if(c==='KeyE')useE();else if(c==='KeyQ'){if(P.drag);else if(W[P.w].zoom)P.scoped=!P.scoped;else say('The pistol has no scope',1.5);}
- else if(c==='KeyC')P.slReq=true;else if(c==='KeyV')setView(SET.view?0:1);else if(c==='KeyG')throwG();
+ else if(c==='KeyC')P.slReq=true;else if(c==='KeyG')throwG();
  else if(c==='KeyH')useMed();else if(c==='KeyX')toggleNV();else if(c==='KeyZ')toggleTH();else if(c==='Digit4')droneToggle();else if(c==='Digit5')placeTrip();
  else if(c==='KeyM'){mapR=mapR===120?60:mapR===60?200:120;mapLabel();}
  else if(c==='Digit1')swap(0);else if(c==='Digit2')swap(1);else if(c==='Digit3')swap(2);else if(c==='Tab')showInv(true);

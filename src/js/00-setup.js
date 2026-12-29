@@ -1,7 +1,18 @@
 
 {
 const $=id=>document.getElementById(id);
-const V3=THREE.Vector3,BX=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const V3=THREE.Vector3,BX=(w,h,d)=>{const g=new THREE.BoxGeometry(w,h,d),u=g.attributes.uv.array,a=new Float32Array(96);for(let i=0;i<24;i++){const f=i>>2;a[i*4]=u[i*2];a[i*4+1]=u[i*2+1];a[i*4+2]=f<2?d:w;a[i*4+3]=f===2||f===3?d:h;}g.setAttribute('fe',new THREE.BufferAttribute(a,4));return g;};
+// a box with every edge and corner cut back, so each edge has its own face to catch the light
+const BVC={};
+function BV(w,h,d,r){r=Math.min(r===undefined?.005:r,w*.36,h*.36,d*.36);const key=[w,h,d,r].map(v=>v.toFixed(4)).join();if(BVC[key])return BVC[key];
+ const X=w/2,Y=h/2,Z=d/2,pos=[],uv=[],fe=[],S=[-1,1],Q=(sx,sy,sz,k)=>k===0?[sx*X,sy*(Y-r),sz*(Z-r)]:k===1?[sx*(X-r),sy*Y,sz*(Z-r)]:[sx*(X-r),sy*(Y-r),sz*Z],
+  tri=(a,b,c)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,ax=Math.abs(nx),ay=Math.abs(ny),az=Math.abs(nz);
+   for(const p of nx*(a[0]+b[0]+c[0])+ny*(a[1]+b[1]+c[1])+nz*(a[2]+b[2]+c[2])<0?[a,c,b]:[a,b,c]){pos.push(p[0],p[1],p[2]);if(ax>=ay&&ax>=az)uv.push(p[2]/d+.5,p[1]/h+.5);else if(ay>=az)uv.push(p[0]/w+.5,p[2]/d+.5);else uv.push(p[0]/w+.5,p[1]/h+.5);const xd=ax>=ay&&ax>=az,n=uv.length;if(E)fe.push(0,0,1,1);else fe.push(uv[n-2],uv[n-1],xd?d:w,!xd&&ay>=az?d:h);}},
+  quad=(a,b,c,e)=>{tri(a,b,c);tri(a,c,e);};
+ let E=0;for(const s of S){quad(Q(s,-1,-1,0),Q(s,1,-1,0),Q(s,1,1,0),Q(s,-1,1,0));quad(Q(-1,s,-1,1),Q(1,s,-1,1),Q(1,s,1,1),Q(-1,s,1,1));quad(Q(-1,-1,s,2),Q(1,-1,s,2),Q(1,1,s,2),Q(-1,1,s,2));}
+ E=1;for(const a of S)for(const b of S){quad(Q(a,b,-1,0),Q(a,b,1,0),Q(a,b,1,1),Q(a,b,-1,1));quad(Q(a,-1,b,0),Q(a,1,b,0),Q(a,1,b,2),Q(a,-1,b,2));quad(Q(-1,a,b,1),Q(1,a,b,1),Q(1,a,b,2),Q(-1,a,b,2));}
+ for(const a of S)for(const b of S)for(const c of S)tri(Q(a,b,c,0),Q(a,b,c,1),Q(a,b,c,2));
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('fe',new THREE.Float32BufferAttribute(fe,4));g.computeVertexNormals();return BVC[key]=g;}
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;

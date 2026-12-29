@@ -13,11 +13,11 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - A second campaign, Cold Front: five contracts in the mountains built around cameras, night vision, fuel dumps, a drive up a mountain road and an avalanche
 - Sixteen contracts in the first campaign: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
 - A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
-- Three difficulties, first and third person views
+- Three difficulties, first person throughout
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
 - A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts
 - Gadgets: a recon drone that tags guards, night vision, a thermal scope and tripwire charges
-- Scenery and light built in code: mountains shaped by simulated erosion, a sea of summed waves, a scattering-style sky with low haze and light shafts, a raymarched cloud layer, worn metal with reflections, and a film pass (motion blur, bloom, filmic highlights, grading). Graphics levels scale it down and Auto steps down by itself if the frame rate drops
+- Scenery and light built in code: mountains shaped by simulated erosion, a sea of summed waves, a scattering-style sky with low haze and light shafts, a raymarched cloud layer, paint that chips to bare steel and rust, plaster broken back to brick, grime, puddles that mirror a cube map captured from each map, and a film pass (motion blur, bloom, filmic highlights, grading). Graphics levels scale it down and Auto steps down by itself if the frame rate drops
 - Movement: sprint, slide, climb walls and low roofs, leap an alley and catch the far edge
 - A jeep and a motorbike you can drive, ram with and shoot from
 - Destruction: rifle rounds go through wood, canvas and thin sheet metal; crates break up; fuel drums burn and explode and set each other off; a knocked-out vehicle blows if it is hit hard again
@@ -53,7 +53,6 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 | Grenade | G |
 | Medkit | H |
 | Throw a stone | T |
-| First / third person | V |
 | Map range | M |
 | Night vision | X |
 | Thermal scope | Z |
@@ -92,7 +91,7 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 | `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
 | `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles (the convoy and the ones you drive) |
-| `07b-visuals` | the look: haze, sky and clouds, mountains, water, metal and reflections, and the film pass |
+| `07b-visuals` | the look: haze, sky and clouds, mountains, water, the surface layers (chipped paint, plaster over brick, grime, puddles), the scene cube map, and the film pass |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
 | `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |

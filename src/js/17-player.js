@@ -57,10 +57,7 @@ function updCamera(){if(state==='title'){pm.g.visible=false;const a=tNow*.045+.6
  const fx_=-Math.sin(P.yaw)*Math.cos(P.pitch),fy=Math.sin(P.pitch),fz=-Math.cos(P.yaw)*Math.cos(P.pitch);let sx=0,sy=0,fov=baseFov();camK=Math.min(1.75,.7002/Math.tan(fov*Math.PI/360));
  if(P.scoped){const steady=keys.ShiftLeft&&P.breath>0?.1:1,k=.0024*steady*(P.crouch?.5:1)*(P.moving>1?2.2:1)*(KIT.scope&&P.w===0?.7:1)*(braced(W[P.w])?.35:1);sx=Math.sin(tNow*.9)*k+Math.sin(tNow*2.3)*k*.18;sy=Math.sin(tNow*1.3)*k*.8;
   camera.position.set(P.x+fx_*.3,P.y+ch,P.z+fz*.3);fov=70/zoomOf()*(1-.05*(P.kp||0));}
- else if(fp){const bob=P.amp*(P.vy===0?1:0),bxo=Math.cos(P.ph)*.03*bob;camera.position.set(P.x+Math.cos(P.yaw)*bxo,P.y+ch+.03-Math.abs(Math.sin(P.ph))*.05*bob-P.land*.17,P.z-Math.sin(P.yaw)*bxo);fov+=8+P.fovK-3.5*(P.kp||0);}
- else{fov+=P.fovK*.7-3*(P.kp||0);const rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw),head=new V3(P.x,P.y+ch,P.z),cd_=P.car?6.2:3.2,want=new V3(P.x+(rx*(P.car?0:1.05)-fx_*cd_)*camK,P.y+ch+((P.car?1.5:.35)-fy*cd_)*camK,P.z+(rz*(P.car?0:1.05)-fz*cd_)*camK);
-  const d=want.clone().sub(head),L=d.length();d.divideScalar(L);rc.set(head,d);rc.near=0;rc.far=L+.2;const h=rc.intersectObjects(solids,false)[0];
-  if(h)want.copy(head).addScaledVector(d,Math.max(.35,h.distance-.25));if(want.y<.3)want.y=.3;camera.position.copy(want);}
+ else{const bob=P.amp*(P.vy===0?1:0),bxo=Math.cos(P.ph)*.03*bob;camera.position.set(P.x+Math.cos(P.yaw)*bxo,P.y+ch+.03-Math.abs(Math.sin(P.ph))*.05*bob-P.land*.17,P.z-Math.sin(P.yaw)*bxo);fov+=8+P.fovK-3.5*(P.kp||0);}
  if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
  const sk=P.shk*.014*(P.scoped?Math.min(1,2/zoomOf()):1);camera.rotation.set(P.pitch+sy+(Math.random()-.5)*sk+(P.scoped?0:P.rec*.01),P.yaw+sx+(Math.random()-.5)*sk,P.scoped?0:P.roll+(Math.random()-.5)*sk);}
 

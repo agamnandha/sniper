@@ -1,7 +1,8 @@
 // ---------- visuals ----------
 // Six upgrades to how the game looks. None of them changes where anything is or how anything plays.
 //  1. Erosion    the mountain ring is a heightmap of ridged, warped noise worn down by simulated rain
-//  2. Materials  triplanar rock, strata and snow on the mountains; worn metal with reflections on vehicles and guns
+//  2. Materials  triplanar rock, strata and snow on the mountains; chipped paint, bare steel and rust on metal; broken
+//                plaster over brick; grime; puddles; and a cube map of each map for the reflections
 //  3. Waves      water is a sum of waves that each travel at their physical speed, with reflection, glitter and foam
 //  4. Air        a scattering-style sky, haze that thins with height and warms toward the sun, and light shafts
 //  5. Clouds     a raymarched cloud layer with self-shadowing and a bright rim toward the sun
@@ -71,7 +72,7 @@ void main(){vec3 n=normalize(d);float h=max(n.y,0.0),mu=dot(n,sd),low=1.0-smooth
  let volOn=false;
  function sync(){const e=MS&&MS.env,want=!!(gl2&&THREE.DataTexture3D&&GF===2&&e&&e.cloud&&U.cov.value>0);if(want&&!U.nz.value){try{U.nz.value=noise3();}catch(err){return;}}
   if(want!==volOn){volOn=want;if(want)SKYM.defines.CLOUDS=1;else delete SKYM.defines.CLOUDS;SKYM.needsUpdate=true;}
-  if(e){clouds.forEach(c=>c.visible=!!e.cloud&&!volOn);sunGlow.visible=false;sunDisc.visible=!!MS.night;}U.hdr.value=POST&&POST.ok&&POST.hdr&&GF===2?7:1.15;}
+  if(e){clouds.forEach(c=>c.visible=!!e.cloud&&!volOn);sunGlow.visible=false;sunDisc.visible=!!MS.night;}U.hdr.value=POST&&POST.ok&&POST.hdr&&GF===2?7:1.15;SURFS.forEach(surfSet);if(world&&(GF>=1)!==(SU.sCubeK.value>.5))capT=2;}
 
  // ---- 2a. reflections: a small blurred copy of the sky that metal picks up ----
  const pm=new THREE.PMREMGenerator(renderer),envS=new THREE.Scene(),METS=[];let ENVRT=null;
@@ -85,15 +86,116 @@ void main(){vec3 n=normalize(d);float h=max(n.y,0.0),mu=dot(n,sd),low=1.0-smooth
    for(let k=0;k<9;k++){x.strokeStyle=rough?`rgba(30,30,30,${.26-k*.028})`:`rgba(255,255,255,${.42-k*.045})`;x.lineWidth=1;x.strokeRect(k+.5,k+.5,255-k*2,255-k*2);}
    for(let i=0;i<60;i++){const e=R()*4|0,t=R()*256,l=3+R()*16,w=2+R()*7;x.fillStyle=rough?'rgba(30,30,30,.4)':'rgba(255,255,255,.35)';if(e<2)x.fillRect(t,e?256-w:0,l,w);else x.fillRect(e===2?0:256-w,t,w,l);}
    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;};return{a:mk(false),r:mk(true)};})();
- const MV=new Map(),lum=c=>c.r*.3+c.g*.59+c.b*.11;
- function metalOf(m,kind){if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;const key=m.uuid+kind;let v=MV.get(key);
-  if(!v){const l=lum(m.color),gun=kind==='gun',dark=l<.1,col=m.color.clone();if(gun)col.multiplyScalar(1.9).addScalar(.035);else if(!m.map)col.multiplyScalar(1.45);
-   v=new THREE.MeshStandardMaterial({color:col,map:m.map||wear.a,bumpMap:m.bumpMap,bumpScale:m.bumpScale,roughnessMap:wear.r,roughness:gun?.8:kind==='sheet'?.8:dark?.6:.7,metalness:gun?.75:kind==='sheet'?.4:dark?.7:.3,flatShading:m.flatShading,envMap:ENVRT?ENVRT.texture:null,envMapIntensity:gun?.45:.85});
-   v.userData.pbr=1;MV.set(key,v);METS.push(v);}return v;}
- const paint=o=>{if(!o.isMesh||!o.material||o.material.userData.pbr)return;if(o.geometry.type==='CylinderGeometry'&&lum(o.material.color)<.15&&!o.userData.fuel)return;o.material=metalOf(o.material,'paint');};
- // anything tagged as metal when it was built, plus corrugated and rusted sheet, is switched to its worn-metal material
- function sweep(){if(!world)return;for(const o of world.children){if(o.userData.vd)continue;if(o.userData.metal){o.userData.vd=1;o.traverse(paint);}else if(o.isMesh&&o.material&&o.material.map&&(o.material.map===TXC.ribs||o.material.map===TXC.rust)){o.userData.vd=1;o.material=metalOf(o.material,'sheet');}}}
- function guns(){vmS.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial||o.material.userData.pbr)return;const h={};o.material.color.getHSL(h);if(h.s<.16&&h.l<.62)o.material=metalOf(o.material,'gun');});}
+ // ---- 2c. surfaces: one layered shader, switched on per material, that wears every kind of surface ----
+ //  paint   noise chips the paint, mostly along edges; bare steel shows first (smooth, mirror-like), rust behind it (rough, dull); thin scratches
+ //  plaster breaks away in patches and at corners to show courses of brick
+ //  grime   dirt in blotches, in streaks down walls and along their feet
+ //  puddles standing water on flat ground that mirrors a cube map captured from the middle of the map
+ const SU={sWet:{value:0},sRain:{value:0},sCubeK:{value:0},sCube:{value:null},sCubeP:{value:new V3()},sHor:U.hor,sTop:U.top,sTm:U.tm,sPudC:{value:new V3(.34,.34,.34)},sDamp:{value:.62},sF0:{value:.04}},SURFS=new Set();
+ const surfP=`varying vec3 vWP;varying vec3 vOP;
+#ifdef FE
+varying vec4 vFE;
+#endif
+uniform float sWet,sRain,sCubeK,sTm,sDamp,sF0;uniform samplerCube sCube;uniform vec3 sCubeP,sHor,sTop,sPudC;
+float sh3(vec3 p){p=fract(p*0.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float sn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(sh3(i),sh3(i+vec3(1.0,0.0,0.0)),f.x),mix(sh3(i+vec3(0.0,1.0,0.0)),sh3(i+vec3(1.0,1.0,0.0)),f.x),f.y),mix(mix(sh3(i+vec3(0.0,0.0,1.0)),sh3(i+vec3(1.0,0.0,1.0)),f.x),mix(sh3(i+vec3(0.0,1.0,1.0)),sh3(i+vec3(1.0)),f.x),f.y),f.z);}
+float sfb(vec3 p){return sn3(p)*0.55+sn3(p*2.3+7.1)*0.3+sn3(p*5.9+3.3)*0.15;}`,
+ surfM=`float sPud=0.0;
+#if defined(SURF_PLASTER)||defined(SURF_GRIME)||defined(SURF_PUD)
+vec3 sWN=normalize(cross(dFdx(vWP),dFdy(vWP)));
+#endif
+#ifdef SURF_PAINT
+{
+#ifdef SURF_WORLD
+ vec3 pp=vWP;
+#else
+ vec3 pp=vOP;
+#endif
+ float n=sfb(pp*float(CHIP)),n2=sfb(pp*1.9+17.0),eg=0.0,scr=0.0;
+#ifdef FE
+ vec2 fc=vFE.xy*vFE.zw;eg=1.0-smoothstep(0.0,float(BAND),min(min(vFE.x,1.0-vFE.x)*vFE.z,min(vFE.y,1.0-vFE.y)*vFE.w));
+ float sk=(1.0-smoothstep(4.0,12.0,length(vViewPosition)))*smoothstep(0.42,0.6,n2);
+ if(sk>0.0){vec2 qa=vec2(fc.x*0.94+fc.y*0.34,fc.y*0.94-fc.x*0.34),qb=vec2(fc.x*0.42-fc.y*0.91,fc.y*0.42+fc.x*0.91);
+  scr=sk*max(smoothstep(0.86,0.9,sn3(vec3(qa.x*1.7,qa.y*170.0,3.0))),smoothstep(0.88,0.92,sn3(vec3(qb.x*2.3,qb.y*210.0,9.0))));}
+#endif
+ float v=n*0.72+n2*0.28+eg*float(EDGE)+float(WEAR),lost=max(smoothstep(0.61,0.64,v),scr*0.8),rust=smoothstep(0.03,0.085,v-0.61-eg*float(EDGE)*0.85)*float(RUST);
+ diffuseColor.rgb*=1.0-0.4*smoothstep(0.58,0.61,v)*(1.0-smoothstep(0.61,0.64,v));
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.56,0.57,0.6)*(0.78+0.44*n)*float(STEEL),lost);
+ diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.2,0.085,0.035),vec3(0.38,0.18,0.065),sn3(pp*21.0)),rust);
+ roughnessFactor=mix(mix(roughnessFactor,0.22,lost),0.97,rust);metalnessFactor=mix(mix(metalnessFactor,1.0,lost),0.06,rust);}
+#endif
+#ifdef SURF_PLASTER
+if(abs(sWN.y)<0.5){vec2 bp=abs(sWN.x)>abs(sWN.z)?vWP.zy:vWP.xy;float eg=0.0,lowk=0.0;
+#ifdef FE
+ eg=1.0-smoothstep(0.0,0.45,min(min(vFE.x,1.0-vFE.x)*vFE.z,min(vFE.y,1.0-vFE.y)*vFE.w));lowk=1.0-smoothstep(0.0,1.5,vFE.y*vFE.w);
+#endif
+ float v=sfb(vWP*0.42)*0.8+sn3(vWP*3.3)*0.13+sn3(vWP*12.0)*0.07+eg*0.09+lowk*0.06;
+ if(v>0.6){vec2 b=bp/vec2(0.34,0.115);b.x+=mod(floor(b.y),2.0)*0.5;vec2 f=fract(b),id=floor(b);float fw=fwidth(b.y),fd=1.0-smoothstep(0.3,0.9,fw);
+  float br=mix(0.82,smoothstep(0.015,0.05+fw,f.x)*smoothstep(0.04,0.13+fw,f.y),fd),brk=smoothstep(0.648,0.655,v);
+  vec3 bc=mix(vec3(0.46,0.43,0.38),vec3(0.43,0.23,0.16)*mix(1.0,0.66+0.68*sh3(vec3(id,1.0)),fd),br)*(0.78+0.36*sn3(vWP*5.0));bc=mix(bc,diffuseColor.rgb*0.8,0.18);
+  diffuseColor.rgb=mix(diffuseColor.rgb*(1.0+0.16*smoothstep(0.62,0.648,v)),bc*(1.0-0.5*(1.0-smoothstep(0.655,0.7,v))),brk);roughnessFactor=mix(roughnessFactor,0.98,brk);}}
+#endif
+#ifdef SURF_GRIME
+{float g=sfb(vWP*0.31+31.0),wall=1.0-smoothstep(0.3,0.6,abs(sWN.y)),st=sn3(vec3((abs(sWN.x)>abs(sWN.z)?vWP.z:vWP.x)*2.6,vWP.y*0.2,9.0)),d=smoothstep(0.46,0.74,g*0.66+mix(sn3(vWP*1.7+5.0),st,wall)*0.34);
+#ifdef FE
+ d=max(d,wall*(1.0-smoothstep(0.0,0.6,vFE.y*vFE.w))*(0.35+0.5*g));
+#endif
+ d*=float(GRIME);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.5,0.45,0.39),d);roughnessFactor=mix(roughnessFactor,1.0,d*0.7);}
+#endif
+#ifdef SURF_PUD
+if(sWN.y>0.985&&sWet>0.0){float pn=sn3(vec3(vWP.xz*0.105,1.7))*0.62+sn3(vec3(vWP.xz*0.33,8.3))*0.38,T=mix(0.8,0.55,sWet),damp=smoothstep(T-0.085,T,pn);sPud=smoothstep(T,T+0.012,pn);
+#ifdef SURF_GROUND
+ float gk=1.0-smoothstep(150.0,188.0,length(vWP.xz));damp*=gk;sPud*=gk;
+#endif
+ diffuseColor.rgb*=mix(vec3(mix(1.0,sDamp,damp)),sPudC,sPud);roughnessFactor=mix(mix(roughnessFactor,0.5,damp),0.03,sPud);}
+#endif`,
+ surfN=`
+#ifdef SURF_PUD
+if(sPud>0.0)normal=normalize(mix(normal,normalize((viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz),sPud));
+#endif`,
+ surfR=`
+#ifdef SURF_PUD
+if(sPud>0.0){vec3 Vw=normalize(cameraPosition-vWP),Nw=vec3(0.0,1.0,0.0);
+ if(sRain>0.0){vec2 rp=vWP.xz*7.0;Nw=normalize(vec3((sn3(vec3(rp,sTm*2.6))-0.5)*0.14*sRain,1.0,(sn3(vec3(rp+31.7,sTm*2.6))-0.5)*0.14*sRain));}
+ vec3 Rw=reflect(-Vw,Nw),ev;Rw.y=abs(Rw.y);float fr=sF0+(1.0-sF0)*pow(1.0-max(dot(Vw,Nw),0.0),5.0);
+ if(sCubeK>0.5){vec3 o=vWP-sCubeP;float b=dot(o,Rw),c=dot(o,o)-max(8100.0,dot(o,o)*1.21);ev=textureCube(sCube,o+Rw*(-b+sqrt(b*b-c))).rgb;}
+ else ev=mix(sHor,sTop,pow(Rw.y,0.55));
+ reflectedLight.indirectSpecular+=ev*fr*sPud;}
+#endif`;
+ function surfHook(s){Object.assign(s.uniforms,SU);
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vOP;\n#ifdef FE\nattribute vec4 fe;varying vec4 vFE;\n#endif').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position;vWP=(modelMatrix*vec4(transformed,1.0)).xyz;\n#ifdef FE\nvFE=fe;\n#endif');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+surfP).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n'+surfM).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>'+surfN).replace('#include <lights_fragment_end>','#include <lights_fragment_end>'+surfR);}
+ // the surface layers are left off on Low
+ const surfSet=m=>{const off=GF<1;if(m.userData.off===off)return;m.userData.off=off;const d={};for(const k in m.defines)if(!(k in m.userData.sd))d[k]=m.defines[k];m.defines=off?d:Object.assign(d,m.userData.sd);m.needsUpdate=true;};
+ function surf(m,defs){m.userData.sd=defs;m.userData.pbr=1;m.onBeforeCompile=surfHook;SURFS.add(m);surfSet(m);return m;}
+ const MV=new Map(),lum=c=>c.r*.3+c.g*.59+c.b*.11,PD={CHIP:'8.0',BAND:'0.06',EDGE:'0.3',WEAR:'0.0',RUST:'1.0',STEEL:'1.0'};
+ function metalOf(m,kind,fe){if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;const key=m.uuid+kind+(fe?1:0);let v=MV.get(key);
+  if(!v){const l=lum(m.color),gun=kind==='gun',sheet=kind==='sheet',dark=l<.1,col=m.color.clone();if(gun)col.multiplyScalar(1.9).addScalar(.035);else if(!m.map)col.multiplyScalar(1.45);
+   v=new THREE.MeshStandardMaterial({color:col,map:m.map||wear.a,bumpMap:m.bumpMap,bumpScale:m.bumpScale,roughnessMap:wear.r,roughness:gun?.8:sheet?.75:dark?.55:.5,metalness:gun?.75:sheet?.3:dark?.6:.1,flatShading:m.flatShading,envMap:ENVRT?ENVRT.texture:null,envMapIntensity:gun?.45:.9});
+   const d=Object.assign({SURF_PAINT:1},PD);if(fe)d.FE=1;if(gun)Object.assign(d,{CHIP:'60.0',BAND:'0.004',EDGE:'0.42',WEAR:'-0.3',RUST:'0.0',STEEL:'0.8'});else if(sheet)Object.assign(d,{SURF_WORLD:1,CHIP:'5.0',BAND:'0.12',WEAR:m.map===TXC.rust?'0.14':'0.04'});else if(dark)d.WEAR='-0.05';
+   MV.set(key,surf(v,d));METS.push(v);}return v;}
+ // what each kind of built surface gets, and how rough it is where it is clean
+ const SK={plaster:[{SURF_PLASTER:1,SURF_GRIME:1,GRIME:'0.55'},.93],conc:[{SURF_GRIME:1,SURF_PUD:1,GRIME:'0.85'},.86],road:[{SURF_GRIME:1,SURF_PUD:1,GRIME:'0.6'},.9],tile:[{SURF_GRIME:1,GRIME:'1.0'},.5],brick:[{SURF_GRIME:1,GRIME:'0.8'},.92],wood:[{SURF_GRIME:1,GRIME:'0.5'},.8],rock:[{SURF_GRIME:1,GRIME:'0.35'},.95]};
+ function surfOf(m,kind,fe){if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;const key=m.uuid+kind+(fe?1:0);let v=MV.get(key);
+  if(!v){v=m.clone();v.roughness=SK[kind][1];const d=Object.assign({},SK[kind][0]);if(fe)d.FE=1;MV.set(key,surf(v,d));}return v;}
+ // cylinders get the same edge data as boxes: how far each point is from the rim
+ function feCyl(g){if(g.attributes.fe||g.type!=='CylinderGeometry')return;const p=g.attributes.position,nr=g.attributes.normal,q=g.parameters,R=Math.max(q.radiusTop,q.radiusBottom),a=new Float32Array(p.count*4);
+  for(let i=0;i<p.count;i++){const cap=Math.abs(nr.getY(i))>.99;a[i*4]=.5;a[i*4+2]=1e3;a[i*4+1]=cap?.5*(1-Math.hypot(p.getX(i),p.getZ(i))/R):p.getY(i)/q.height+.5;a[i*4+3]=cap?2*R:q.height;}g.setAttribute('fe',new THREE.BufferAttribute(a,4));}
+ const paint=o=>{if(!o.isMesh||!o.material||o.material.userData.pbr||o.isInstancedMesh)return;if(o.geometry.type==='CylinderGeometry'&&lum(o.material.color)<.15&&!o.userData.fuel)return;feCyl(o.geometry);o.material=metalOf(o.material,'paint',!!o.geometry.attributes.fe);};
+ // anything tagged as metal when it was built is switched to worn paint; sheet, walls, floors and the ground get their own layers
+ let terM=null;
+ function sweep(){if(!world)return;if(TER&&TER.m&&TER.m.parent&&!TER.m.userData.vd){TER.m.userData.vd=1;if(terM)SURFS.delete(terM);terM=surf(TER.m.material,{SURF_PUD:1,SURF_GROUND:1});}
+  for(const o of world.children){if(o.userData.vd)continue;if(o.userData.metal){o.userData.vd=1;o.traverse(paint);}
+   else if(o.isMesh&&o.material&&o.material.map&&!o.isInstancedMesh){o.userData.vd=1;const fe=!!o.geometry.attributes.fe;if(o.material.map===TXC.ribs||o.material.map===TXC.rust)o.material=metalOf(o.material,'sheet',fe);else{const k=SK[o.userData.mt]?o.userData.mt:Object.keys(SK).find(q=>TXC[q]===o.material.map);if(k)o.material=surfOf(o.material,k,fe);}}}}
+ function guns(){vmS.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial||o.material.userData.pbr)return;const h={};o.material.color.getHSL(h);if(h.s<.16&&h.l<.62)o.material=metalOf(o.material,'gun',!!o.geometry.attributes.fe);});}
+ // ---- 2d. the scene's own reflection: six views from an open spot near the middle of the map, taken once the map is built ----
+ let CUBE=null,CCAM=null,capT=0;
+ function capture(){SU.sCubeK.value=0;SU.sCube.value=null;if(GF<1||!world)return;
+  try{if(!CUBE){CUBE=new THREE.WebGLCubeRenderTarget(256,{format:THREE.RGBAFormat,type:gl2&&renderer.extensions.get('EXT_color_buffer_float')?THREE.HalfFloatType:THREE.UnsignedByteType,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});CCAM=new THREE.CubeCamera(.3,1400,CUBE);}
+   let cx=0,cz=0,cy=0,ok=false;for(const r of[0,8,16,26,40,60]){for(let a=0;a<(r?8:1)&&!ok;a++){const x=Math.cos(a*.785)*r,z=Math.sin(a*.785)*r,y=floorAt(x,z,1);if(!blocked(x,z,y,1.6)&&!boxes.some(b=>x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1&&b.bot>y+1)){cx=x;cz=z;cy=y;ok=true;}}if(ok)break;}
+   CCAM.position.set(cx,cy+2.3,cz);const h=U.hdr.value;U.hdr.value=3;CCAM.update(renderer,scene);U.hdr.value=h;
+   SU.sCubeP.value.copy(CCAM.position);SU.sCube.value=CUBE.texture;SU.sCubeK.value=1;
+   const old=ENVRT;ENVRT=pm.fromCubemap(CUBE.texture);if(old)old.dispose();const t=ENVRT.texture;METS.forEach(m=>{m.envMap=t;});vmS.environment=t;}catch(err){SU.sCubeK.value=0;SU.sCube.value=null;}}
 
  // ---- 1 and 2b. mountains ----
  const MTC={};
@@ -187,10 +289,11 @@ void main(){vec3 c;vec4 pc=rp*vec4(v*2.0-1.0,1.0,1.0);vec2 vel=(v-(pc.xy/pc.w*0.
     if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}}catch(e){ok=false;renderer.setRenderTarget(null);}}};}catch(e){return null;}})();
 
  let fr=0;
- return{U,POST:POSTX,sync,mountains,water,waterMat,sweep,tag:g=>{g.userData.metal=1;return g;},
-  frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();},
+ return{U,S:SU,POST:POSTX,sync,mountains,water,waterMat,sweep,tag:g=>{g.userData.metal=1;return g;},
+  frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();if(capT&&--capT===0)capture();},
   // called once a contract is built: palette extras, clouds, reflections and the grade for this map
-  load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);sync();envMake();guns();sweep();vmH.intensity*=.74;
+  load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);{const wx=(DF&&DF.wx)||MS.wx;SU.sRain.value=wx==='rain'?1:0;SU.sWet.value=MS.wet!==undefined?MS.wet:wx==='rain'?.85:wx==='storm'?.08:MS.snow?.3:n?.2:.13;if(MS.snow){SU.sPudC.value.set(.5,.62,.74);SU.sDamp.value=.88;SU.sF0.value=.1;}else{SU.sPudC.value.set(.34,.34,.34);SU.sDamp.value=.62;SU.sF0.value=.04;}}
+   SU.sCubeK.value=0;SU.sCube.value=null;sync();envMake();guns();sweep();capT=2;vmH.intensity*=.74;
    if(POSTX){const g=MS.grade||'saturate(1.14) contrast(1.05)',f=(k,d)=>{const m=g.match(new RegExp(k+'\\(([\\d.]+)\\)'));return m?+m[1]:d;};POSTX.sat=f('saturate',1);POSTX.con=f('contrast',1);POSTX.bri=f('brightness',1);}}};})();
 const POST=VIS.POST;
 // The colour grade is done in the film pass when that is running, and by a page filter otherwise.
