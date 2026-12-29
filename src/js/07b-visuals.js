@@ -82,13 +82,13 @@ void main(){vec3 n=normalize(d);float h=max(n.y,0.0),mu=dot(n,sd),low=1.0-smooth
    for(let i=0;i<26;i++){const bx=R()*256,by=R()*256,br=20+R()*60,g=x.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,rough?'rgba(255,255,255,.3)':'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(bx-br,by-br,br*2,br*2);}
    for(let i=0;i<5000;i++){const v=R()<.5?0:255;x.fillStyle=`rgba(${v},${v},${v},${R()*.1})`;x.fillRect(R()*256,R()*256,1+R()*2,1+R()*2);}
    x.lineCap='round';for(let i=0;i<70;i++){x.strokeStyle=rough?`rgba(40,40,40,${.25+R()*.4})`:`rgba(255,255,255,${.2+R()*.45})`;x.lineWidth=.5+R()*1.2;const sx=R()*256,sy=R()*256,a=R()*6.28,l=6+R()*46;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l);x.stroke();}
-   for(let k=0;k<9;k++){x.strokeStyle=rough?`rgba(30,30,30,${.4-k*.04})`:`rgba(255,255,255,${.42-k*.045})`;x.lineWidth=1;x.strokeRect(k+.5,k+.5,255-k*2,255-k*2);}
+   for(let k=0;k<9;k++){x.strokeStyle=rough?`rgba(30,30,30,${.26-k*.028})`:`rgba(255,255,255,${.42-k*.045})`;x.lineWidth=1;x.strokeRect(k+.5,k+.5,255-k*2,255-k*2);}
    for(let i=0;i<60;i++){const e=R()*4|0,t=R()*256,l=3+R()*16,w=2+R()*7;x.fillStyle=rough?'rgba(30,30,30,.4)':'rgba(255,255,255,.35)';if(e<2)x.fillRect(t,e?256-w:0,l,w);else x.fillRect(e===2?0:256-w,t,w,l);}
    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;};return{a:mk(false),r:mk(true)};})();
  const MV=new Map(),lum=c=>c.r*.3+c.g*.59+c.b*.11;
  function metalOf(m,kind){if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;const key=m.uuid+kind;let v=MV.get(key);
   if(!v){const l=lum(m.color),gun=kind==='gun',dark=l<.1,col=m.color.clone();if(gun)col.multiplyScalar(1.9).addScalar(.035);else if(!m.map)col.multiplyScalar(1.45);
-   v=new THREE.MeshStandardMaterial({color:col,map:m.map||wear.a,bumpMap:m.bumpMap,bumpScale:m.bumpScale,roughnessMap:wear.r,roughness:gun?.7:kind==='sheet'?.8:dark?.6:.7,metalness:gun?.85:kind==='sheet'?.4:dark?.7:.3,flatShading:m.flatShading,envMap:ENVRT?ENVRT.texture:null,envMapIntensity:gun?.6:.85});
+   v=new THREE.MeshStandardMaterial({color:col,map:m.map||wear.a,bumpMap:m.bumpMap,bumpScale:m.bumpScale,roughnessMap:wear.r,roughness:gun?.8:kind==='sheet'?.8:dark?.6:.7,metalness:gun?.75:kind==='sheet'?.4:dark?.7:.3,flatShading:m.flatShading,envMap:ENVRT?ENVRT.texture:null,envMapIntensity:gun?.45:.85});
    v.userData.pbr=1;MV.set(key,v);METS.push(v);}return v;}
  const paint=o=>{if(!o.isMesh||!o.material||o.material.userData.pbr)return;if(o.geometry.type==='CylinderGeometry'&&lum(o.material.color)<.15&&!o.userData.fuel)return;o.material=metalOf(o.material,'paint');};
  // anything tagged as metal when it was built, plus corrugated and rusted sheet, is switched to its worn-metal material
