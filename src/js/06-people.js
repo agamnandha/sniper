@@ -1,20 +1,22 @@
 // ---------- people ----------
+// A guard's weapon is one mesh, and each of his joints carries one mesh, with the colours written into the vertices: a
+// guard is about a dozen draws instead of forty-five.
+const HUM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0,flatShading:true}),GUNG=[];
 function gunMesh(par,k){const r=new THREE.Group();r.position.set(.16,-.18,-.62);par.add(r);
- const m=(w,h,d,c,x,y,z)=>{const q=new THREE.Mesh(BV(w,h,d,.01),M(c));q.position.set(x,y,z);q.castShadow=true;r.add(q);};
- if(k===0){m(.07,.11,.7,0x2b2b26,0,0,0);m(.035,.035,.5,0x1c1c1a,0,.02,-.58);m(.06,.15,.3,0x4a3524,0,-.03,.48);m(.05,.06,.24,0x1c1c1a,0,.1,-.05);m(.05,.14,.08,0x1c1c1a,0,-.11,-.1);}
- else if(k===1){m(.07,.12,.55,0x30302c,0,0,.05);m(.04,.04,.32,0x1c1c1a,0,.02,-.38);m(.06,.13,.22,0x30302c,0,-.02,.42);m(.05,.24,.09,0x1c1c1a,0,-.17,-.02);m(.04,.05,.12,0x1c1c1a,0,.09,.05);}
- else{m(.05,.1,.22,0x1c1c1a,0,.03,-.05);m(.045,.14,.06,0x1c1c1a,0,-.06,.03);m(.045,.045,.18,0x3a3a36,0,.04,-.25);}
- return r;}
+ if(!GUNG[k]){const L=[],m=(w,h,d,c,x,y,z)=>L.push([BV(w,h,d,.01),new THREE.Matrix4().makeTranslation(x,y,z),c]);
+  if(k===0){m(.07,.11,.7,0x2b2b26,0,0,0);m(.035,.035,.5,0x1c1c1a,0,.02,-.58);m(.06,.15,.3,0x4a3524,0,-.03,.48);m(.05,.06,.24,0x1c1c1a,0,.1,-.05);m(.05,.14,.08,0x1c1c1a,0,-.11,-.1);}
+  else if(k===1){m(.07,.12,.55,0x30302c,0,0,.05);m(.04,.04,.32,0x1c1c1a,0,.02,-.38);m(.06,.13,.22,0x30302c,0,-.02,.42);m(.05,.24,.09,0x1c1c1a,0,-.17,-.02);m(.04,.05,.12,0x1c1c1a,0,.09,.05);}
+  else{m(.05,.1,.22,0x1c1c1a,0,.03,-.05);m(.045,.14,.06,0x1c1c1a,0,-.06,.03);m(.045,.045,.18,0x3a3a36,0,.04,-.25);}GUNG[k]=joinGeo(L);}
+ const q=new THREE.Mesh(GUNG[k],HUM);q.castShadow=true;r.add(q);return r;}
 const blobGeo=new THREE.PlaneGeometry(1.6,1.6),blobMat=new THREE.MeshBasicMaterial({map:softTex,color:0,transparent:true,opacity:.4,depthWrite:false}),tint=c=>{const k=.82+Math.random()*.34,f=v=>Math.min(255,v*k)|0;return f(c>>16)<<16|f(c>>8&255)<<8|f(c&255);};
-// Several shapes that hang off the same joint and share a colour are joined into one mesh, so a guard built from
-// fifty-odd parts still draws in about twenty steps. Built once per kind of guard and shared.
+// The shapes that hang off one joint are joined into one mesh. Built once for each look and shared; cleared when a map loads.
 const HGC={};
-function joinGeo(list){let n=0;const gs=list.map(([geo,mt])=>{const q=geo.index?geo.toNonIndexed():geo.clone();q.applyMatrix4(mt);n+=q.attributes.position.count;return q;}),pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);let o=0;
- for(const q of gs){pos.set(q.attributes.position.array,o*3);nor.set(q.attributes.normal.array,o*3);if(q.attributes.uv)uv.set(q.attributes.uv.array,o*2);o+=q.attributes.position.count;q.dispose();}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g;}
+function joinGeo(list){let n=0;const gs=list.map(([geo,mt])=>{const q=geo.index?geo.toNonIndexed():geo.clone();q.applyMatrix4(mt);n+=q.attributes.position.count;return q;}),pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),col=new Float32Array(n*3);let o=0;
+ gs.forEach((q,k)=>{const c=q.attributes.position.count,h=list[k][2]||0xffffff,r=(h>>16)/255,g=(h>>8&255)/255,b=(h&255)/255;pos.set(q.attributes.position.array,o*3);nor.set(q.attributes.normal.array,o*3);if(q.attributes.uv)uv.set(q.attributes.uv.array,o*2);for(let i=o;i<o+c;i++){col[i*3]=r;col[i*3+1]=g;col[i*3+2]=b;}o+=c;q.dispose();});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(col,3));return g;}
 // A person: hips, a jointed leg and arm each side, torso and head. Soldiers carry a plate carrier, pouches, pads, a radio
 // and a helmet with a rim and chin strap. Forward is -z. The hit shapes at the end are separate and unchanged.
-function makeHuman(o){const g=new THREE.Group();g.rotation.order='YXZ';const hits=[],skin=o.skin||0xa8754f,armed=o.gun!==undefined,mil=armed&&!o.plain,dk=(c,k)=>((c>>16)*k|0)<<16|((c>>8&255)*k|0)<<8|((c&255)*k|0),mx=(a,b,k)=>((a>>16)+((b>>16)-(a>>16))*k|0)<<16|((a>>8&255)+((b>>8&255)-(a>>8&255))*k|0)<<8|((a&255)+((b&255)-(a&255))*k|0);
+function makeHuman(o){const g=new THREE.Group();g.rotation.order='YXZ';g.userData.dyn=1;const hits=[],skin=o.skin||0xa8754f,armed=o.gun!==undefined,mil=armed&&!o.plain,dk=(c,k)=>((c>>16)*k|0)<<16|((c>>8&255)*k|0)<<8|((c&255)*k|0),mx=(a,b,k)=>((a>>16)+((b>>16)-(a>>16))*k|0)<<16|((a>>8&255)+((b>>8&255)-(a>>8&255))*k|0)<<8|((a&255)+((b&255)-(a&255))*k|0);
  const COL={c:o.cloth,j:dk(o.cloth,.74),g:o.gear,h:mx(o.gear,0x8a7f66,.38),s:skin,d:0x2a221a,k:0x14110e,m:0x8a8a84,r:0xc0281e,x:o.sash||0,y:o.scarf||0,z:o.hat||0},pv=[],B=[],eu=new THREE.Euler();
  const piv=(p,x,y,z)=>{const n=new THREE.Group();n.position.set(x,y,z);p.add(n);n.userData.pi=pv.length;pv.push(n);return n;};
  const put=(p,geo,c,x,y,z,rx,ry,rz,sx,sy,sz)=>B.push([p.userData.pi,c,geo,new THREE.Matrix4().compose(new V3(x,y,z),new THREE.Quaternion().setFromEuler(eu.set(rx||0,ry||0,rz||0)),new V3(sx||1,sy||1,sz||1))]),
@@ -43,9 +45,9 @@ function makeHuman(o){const g=new THREE.Group();g.rotation.order='YXZ';const hit
   bx(el,.135,.1,.155,'j',0,0,0,.03);if(mil)bx(el,.12,.13,.05,'g',0,-.02,.085,.015);bx(el,.12,.27,.14,'c',0,-.17,0,.03);bx(el,.125,.04,.145,'j',0,-.29,0,.01);bx(el,.115,.09,.13,hand,0,-.345,0,.03);bx(el,.1,.05,.11,hand,0,-.405,-.01,.02);bx(el,.04,.06,.05,hand,-s*.065,-.35,-.04,.012);return{sh,el};};
  const aL=arm(-1),aR=arm(1),guns=[];
  // join what was listed, or reuse the joined shapes if a guard of this kind has been built before
- const sig=[armed,mil,!!o.pack,!!o.beret,o.head||'',o.helmet!==false,!!o.hat,!!o.sash].join();let J=HGC[sig];
- if(!J){const by=new Map();for(const[pi,c,geo,mt]of B){const k=pi+'|'+c;if(!by.has(k))by.set(k,[]);by.get(k).push([geo,mt]);}J=HGC[sig]=[...by].map(([k,l])=>{const[pi,c]=k.split('|');return{pi:+pi,c,geo:joinGeo(l)};});}
- for(const q of J){const m=new THREE.Mesh(q.geo,M(COL[q.c]));m.castShadow=true;pv[q.pi].add(m);}
+ const sig=[armed,mil,!!o.pack,!!o.beret,o.head||'',o.helmet!==false,!!o.hat,!!o.sash,o.cloth,o.gear,skin,o.sash||0,o.scarf||0,o.hat||0].join();let J=HGC[sig];
+ if(!J){const by=new Map();for(const[pi,c,geo,mt]of B){if(!by.has(pi))by.set(pi,[]);by.get(pi).push([geo,mt,COL[c]]);}J=HGC[sig]=[...by].map(([pi,l])=>({pi,geo:joinGeo(l)}));}
+ for(const q of J){const m=new THREE.Mesh(q.geo,HUM);m.castShadow=true;pv[q.pi].add(m);}
  if(armed){if(o.gun==='all')for(let k=0;k<3;k++)guns.push(gunMesh(gun,k));else guns.push(gunMesh(gun,o.gun));
   aR.sh.rotation.set(.5,0,-.3);aR.el.rotation.x=1.2;aL.sh.rotation.set(1.2,0,.7);aL.el.rotation.x=.2;}
  const hb=(geo,y,part)=>{const m=new THREE.Mesh(geo,hitMat);m.position.y=y;m.userData.part=part;hip.add(m);hits.push(m);};

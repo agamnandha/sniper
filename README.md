@@ -97,6 +97,7 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
 | `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles (the convoy and the ones you drive) |
 | `07b-visuals` | the look: haze, sky and clouds, mountains, water, the surface layers (chipped paint, plaster over brick, grime, puddles), the scene cube map, and the film pass |
+| `07c-batch` | drawing: still meshes that share a material are drawn together, and leave the batch the moment they move, change or go |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
 | `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |

@@ -29,7 +29,7 @@ function benchTick(raw){const B=BENCH;B.t+=raw;$('bnb').style.width=Math.min(100
  if(B.i<3){SET.gfx=BL[B.i];applyGfx();$('bnl').textContent='Benchmark: '+BN[B.i];return;}
  const lo=B.res[2];let pick=B.res.findIndex(r=>(r[0]>=50&&r[1]>=30)||(r[0]>=lo[0]*.93&&r[1]>=lo[1]*.8));if(pick<0)pick=2;
  SET.bench=B.res.map((r,i)=>BN[i]+' '+Math.round(r[0])+' fps (dips to '+Math.round(r[1])+')').join(', ')+'. Graphics set to '+BN[pick]+'.';SET.gfx=BL[pick];gAuto=0;benchEnd();}
-function benchEnd(cancel){const B=BENCH;if(!B)return;BENCH=null;if(cancel){SET.gfx=B.keep;gAuto=B.ga;}applyGfx();saveSet();$('bench').hidden=true;document.body.classList.remove('bn');$('ctl').hidden=false;syncCtl();}
+function benchEnd(cancel){const B=BENCH;if(!B)return;BENCH=null;if(cancel){SET.gfx=B.keep;gAuto=B.ga;}applyGfx();saveSet();$('bench').hidden=true;document.body.classList.remove('bn');$('ctl').hidden=false;syncCtl();if(!cancel)$('benchr').scrollIntoView({block:'center'});}
 $('sbench').onclick=benchStart;$('bench').onclick=()=>benchEnd(true);
 function setDev(m,user){MOB=!!m;SET.dev=MOB?1:0;document.body.classList.toggle('mob',MOB);applyGfx();layTC();$('ptxt').textContent=MOB?'Tap resume to continue.':'Click resume to recapture the mouse.';saveSet();
  if(MOB&&touchDev&&user){try{const el=document.documentElement,p=el.requestFullscreen&&el.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}}

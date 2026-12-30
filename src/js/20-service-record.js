@@ -20,7 +20,7 @@ function recUI(){const c=career(),r=rankOf(c),nx=RANKS[r+1],acc=LIFE.shots?Math.
 const scoreKey=()=>dailyOn?'d'+DAILY.key:MI+'-'+diff,fmN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','),dailyDF=()=>{const d={...DIFFS[1],n:'Daily'};DAILY.mods.forEach(m=>m[2](d));return d;};
 
 let DF=DIFFS[1];
-function load(i){MI=i;MS=MISSIONS[i];DF=dailyOn?dailyDF():DIFFS[diff];
+function load(i){MI=i;MS=MISSIONS[i];DF=dailyOn?dailyDF():DIFFS[diff];for(const k in HGC){HGC[k].forEach(q=>q.geo.dispose());delete HGC[k];}
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
  [...fx,...bullets,...grenades].forEach(f=>drop(f.m));bullets.forEach(b=>b.ball&&drop(b.ball));kc=null;SLO=0;KS.n=0;SQ.gcd=4;SQ.t=0;
  stones.forEach(q=>drop(q.m));stones=[];friends=[];civs=[];WIND=0;WON=false;anims=[];fires=[];hides=[];hemi.intensity=1;
@@ -42,7 +42,7 @@ function load(i){MI=i;MS=MISSIONS[i];DF=dailyOn?dailyDF():DIFFS[diff];
  P={x:CFG.start.x,z:CFG.start.z,y:CFG.start.y,vy:0,yaw:CFG.yaw||0,pitch:-.06,crouch:false,hp:DF.hp,max:DF.hp,w:0,am:W.map(w=>w.mag),rs:W.map(w=>Math.round(w.res*DF.ammo)),scd:0,drag:null,safe:true,gren:3,med:DF.med,gcd:0,reload:0,bolt:0,ph:0,amp:0,crk:0,scoped:false,zi:0,breath:1,fPrev:false,moving:0,vx:0,vz:0,slide:0,slcd:0,slReq:false,slK:0,roll:0,fovK:0,rec:0,shk:0,land:0,swT:0,grT:0};
  if(KIT.vest)P.hp=P.max=Math.round(DF.hp*1.25);if(KIT.pack){P.med++;P.gren++;P.rs=P.rs.map((v,i)=>v+W[i].mag);}
  gearReset();stats={shots:0,hits:0,hs:0,kills:0,t:0,alarm:false,hurt:0};if(CFG.ammo)P.rs[0]+=CFG.ammo;if(CFG.w!==undefined)P.w=CFG.w;if(CFG.carb)P.rs[1]+=Math.min(Math.round(CFG.carb*1.5),W[1].mag*8);if(CFG.med)P.med=Math.max(P.med,CFG.med);reinfT=0;freed=0;planted=0;objKey=markKey='';
- CFG.spawns.forEach((s,k)=>spawn(s,k));DOGS.forEach(sp=>{const L=enemies[CFG.spawns.indexOf(sp)],[x,z]=freeSpot(L.x+1.5,L.z+1.5);spawnDog(x,z,L);});if(MS.train){for(const k of[2,3,4])enemies[k].hd=1;for(let k=0;k<6;k++)enemies[k].dum=true;}CFG.host.forEach(addHostage);runPerks();VIS.load();$('msg').textContent='';if(state==='menu')drawSketch();}
+ CFG.spawns.forEach((s,k)=>spawn(s,k));DOGS.forEach(sp=>{const L=enemies[CFG.spawns.indexOf(sp)],[x,z]=freeSpot(L.x+1.5,L.z+1.5);spawnDog(x,z,L);});if(MS.train){for(const k of[2,3,4])enemies[k].hd=1;for(let k=0;k<6;k++)enemies[k].dum=true;}CFG.host.forEach(addHostage);runPerks();VIS.load();BAT.reset(world);$('msg').textContent='';if(state==='menu')drawSketch();}
 
 function finish(win,why){if(NV||thOn||DR.on){NV=0;TH=0;DR.on=false;if(thOn)thermalSet(false);visFx();}if(state!=='play')return;state='end';kc=null;stopAmb();if(win){tone(660,.08,.25,'sine');tone(880,.08,.3,'sine',0,.18);tone(1100,.08,.5,'sine',0,.36);}else tone(200,.1,.7,'sawtooth',90);try{document.exitPointerLock();}catch(e){}
  P.scoped=false;mDown=false;tcReset();const c0=career(),r0=rankOf(c0),EN=!!MS.endless,wv=EN?Math.max(0,CFG.st.w-1):0;$('etitle').textContent=EN?'Holdout over':win?'Mission complete':'Mission failed';$('etag').textContent=MS.name+' · '+(EN?DIFFS[diff].n:DF.n);$('ereason').textContent=EN?`You outlasted ${wv} wave${wv===1?'':'s'} and dropped ${stats.kills}.`:why;

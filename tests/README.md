@@ -30,6 +30,7 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | `test_systems.py` | Destruction and penetration, gadgets, the weapon workshop and run mode |
 | `test_weapons.py` | Every weapon in the loadout loads and kills |
 | `test_world.py` | The benchmark, sound by surface, guard animation, dressed props, walking into buildings and up their stairs, and the Glint duel from start to win |
+| `test_batch.py` | Still meshes are drawn in batches: far fewer draws for the same frame, a batched wall still blocks sight, and anything smashed, moved, repainted or hidden leaves its batch |
 
 `make_test_page.py` writes `tests/_page/index.html`: the game plus a hook, `window.__d`, that exposes its internals to the tests.
 The tests step the simulation directly, so they do not depend on frame rate. They do not judge how the game looks, sounds or feels.

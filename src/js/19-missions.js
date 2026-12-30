@@ -284,7 +284,7 @@ function buildDust(){KEYP=[];terrain(0xc79a66,0xb5824e);mist(-80,80,-70,70,8,0xe
   spawns:[{x:-52,z:10,y:8.2,yaw:Math.PI,range:95,gun:0},{x:-33,z:-24,yaw:Math.PI,range:45,hg:1},{x:30,z:-30,yaw:Math.PI,range:45,hg:1},{x:8,z:33,yaw:0,range:45,hg:1},{x:0,z:-6,yaw:Math.PI,type:'heavy'},
    {path:[[-22,-20],[16,-20],[16,12],[-22,12]]},{path:[[-48,34],[-48,-52]]},{path:[[-24,-53],[22,-53]]},{path:[[49,34],[50,-48]]},{path:[[-10,48],[40,47]]},{path:[[-28,-36],[22,-34.5]],range:50},{x:14,z:40,yaw:0,range:60}],
   host:[{x:-38,z:-24.5},{x:34,z:-31},{x:4,z:32}],crates:[[-12,2,0],[36,124,0]],reinf:[0,-130]};}
-function mkHeli(){const g=VIS.tag(new THREE.Group()),c=0x444c36,add=(w,h,d,col,x,y,z,par)=>{const m=new THREE.Mesh(BX(w,h,d),M(col));m.position.set(x,y,z);m.castShadow=true;(par||g).add(m);return m;};g.rotation.order='YXZ';
+function mkHeli(){const g=VIS.tag(new THREE.Group());g.userData.dyn=1;const c=0x444c36,add=(w,h,d,col,x,y,z,par)=>{const m=new THREE.Mesh(BX(w,h,d),M(col));m.position.set(x,y,z);m.castShadow=true;(par||g).add(m);return m;};g.rotation.order='YXZ';
   add(2,1.9,4.6,c,0,1.6,0);add(1.7,1.3,1.5,0x1f2a30,0,1.55,-2.7);add(.5,.5,5,c,0,2,4.6);add(.12,1.6,.9,c,0,2.8,6.8);add(1.6,.3,1.6,c,0,2.7,0);add(.1,.9,1.5,0x14181a,1.01,1.7,-.3);add(.1,.9,1.5,0x14181a,-1.01,1.7,-.3);
   for(const s of[-1,1]){add(.12,.12,4.2,0x2a2a28,s,.1,-.2);add(.08,.7,.08,0x2a2a28,s,.45,-1.4);add(.08,.7,.08,0x2a2a28,s,.45,1);}
   const rot=new THREE.Group();rot.position.set(0,3,0);g.add(rot);add(11,.06,.5,0x1d1d1b,0,0,0,rot);add(.5,.06,11,0x1d1d1b,0,0,0,rot);
@@ -755,7 +755,7 @@ MISSIONS.push({name:'Cable Station',tag:'Listening post, snow',par:420,amb:[480,
 // One marksman works the row of houses on the far side. He walks from window to window on both floors, so he can be caught
 // crossing a gap. He stands dummies with a steady glint in windows he is not using. And he finds the player by scope flash,
 // by muzzle flash, or by movement in the open. Shooting a dummy tells him where the shot came from.
-function mkDecoy(){const g=new THREE.Group(),L=[[BV(.05,1.5,.05,.01),at4(0,.75,0)],[BV(.5,.07,.08,.01),at4(0,1.36,0)]];deco(L,M(0x5a4630,'wood'),0,0,0,0,g);
+function mkDecoy(){const g=new THREE.Group();g.userData.dyn=1;const L=[[BV(.05,1.5,.05,.01),at4(0,.75,0)],[BV(.5,.07,.08,.01),at4(0,1.36,0)]];deco(L,M(0x5a4630,'wood'),0,0,0,0,g);
  const j=new THREE.Mesh(BV(.46,.5,.2,.04),M(0x4a463c));j.position.y=1.12;g.add(j);const hd=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),M(0xb9a27c));hd.position.y=1.62;g.add(hd);
  const hm=new THREE.Mesh(new THREE.SphereGeometry(.2,10,6,0,Math.PI*2,0,Math.PI/2),M(0x2a2a24));hm.position.y=1.66;g.add(hm);
  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));g.add(gl);

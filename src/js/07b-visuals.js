@@ -121,7 +121,7 @@ vec3 sWN=normalize(cross(dFdx(vWP),dFdy(vWP)));
  float v=n*0.72+n2*0.28+eg*float(EDGE)+float(WEAR),lost=max(smoothstep(0.61,0.64,v),scr*0.8),rust=smoothstep(0.03,0.085,v-0.61-eg*float(EDGE)*0.85)*float(RUST);
  diffuseColor.rgb*=1.0-0.4*smoothstep(0.58,0.61,v)*(1.0-smoothstep(0.61,0.64,v));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.56,0.57,0.6)*(0.78+0.44*n)*float(STEEL),lost);
- diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.2,0.085,0.035),vec3(0.38,0.18,0.065),sn3(pp*21.0)),rust);
+ if(rust>0.0)diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(0.2,0.085,0.035),vec3(0.38,0.18,0.065),sn3(pp*21.0)),rust);
  roughnessFactor=mix(mix(roughnessFactor,0.22,lost),0.97,rust);metalnessFactor=mix(mix(metalnessFactor,1.0,lost),0.06,rust);}
 #endif
 #ifdef SURF_PLASTER
@@ -129,14 +129,14 @@ if(abs(sWN.y)<0.5){vec2 bp=abs(sWN.x)>abs(sWN.z)?vWP.zy:vWP.xy;float eg=0.0,lowk
 #ifdef FE
  eg=1.0-smoothstep(0.0,0.45,min(min(vFE.x,1.0-vFE.x)*vFE.z,min(vFE.y,1.0-vFE.y)*vFE.w));lowk=1.0-smoothstep(0.0,1.5,vFE.y*vFE.w);
 #endif
- float v=sfb(vWP*0.42)*0.8+sn3(vWP*3.3)*0.13+sn3(vWP*12.0)*0.07+eg*0.09+lowk*0.06;
+ float v=sfb(vWP*0.42)*0.8+eg*0.09+lowk*0.06;if(v>0.4)v+=sn3(vWP*3.3)*0.13+sn3(vWP*12.0)*0.07;
  if(v>0.6){vec2 b=bp/vec2(0.34,0.115);b.x+=mod(floor(b.y),2.0)*0.5;vec2 f=fract(b),id=floor(b);float fw=fwidth(b.y),fd=1.0-smoothstep(0.3,0.9,fw);
   float br=mix(0.82,smoothstep(0.015,0.05+fw,f.x)*smoothstep(0.04,0.13+fw,f.y),fd),brk=smoothstep(0.648,0.655,v);
   vec3 bc=mix(vec3(0.46,0.43,0.38),vec3(0.43,0.23,0.16)*mix(1.0,0.66+0.68*sh3(vec3(id,1.0)),fd),br)*(0.78+0.36*sn3(vWP*5.0));bc=mix(bc,diffuseColor.rgb*0.8,0.18);
   diffuseColor.rgb=mix(diffuseColor.rgb*(1.0+0.16*smoothstep(0.62,0.648,v)),bc*(1.0-0.5*(1.0-smoothstep(0.655,0.7,v))),brk);roughnessFactor=mix(roughnessFactor,0.98,brk);}}
 #endif
 #ifdef SURF_GRIME
-{float g=sfb(vWP*0.31+31.0),wall=1.0-smoothstep(0.3,0.6,abs(sWN.y)),st=sn3(vec3((abs(sWN.x)>abs(sWN.z)?vWP.z:vWP.x)*2.6,vWP.y*0.2,9.0)),d=smoothstep(0.46,0.74,g*0.66+mix(sn3(vWP*1.7+5.0),st,wall)*0.34);
+{float g=sfb(vWP*0.31+31.0),wall=1.0-smoothstep(0.3,0.6,abs(sWN.y)),st=wall>0.0?sn3(vec3((abs(sWN.x)>abs(sWN.z)?vWP.z:vWP.x)*2.6,vWP.y*0.2,9.0)):0.0,d=smoothstep(0.46,0.74,g*0.66+mix(wall<1.0?sn3(vWP*1.7+5.0):0.0,st,wall)*0.34);
 #ifdef FE
  d=max(d,wall*(1.0-smoothstep(0.0,0.6,vFE.y*vFE.w))*(0.35+0.5*g));
 #endif
@@ -290,7 +290,7 @@ void main(){vec3 c;vec4 pc=rp*vec4(v*2.0-1.0,1.0,1.0);vec2 vel=(v-(pc.xy/pc.w*0.
 
  let fr=0;
  return{U,S:SU,POST:POSTX,sync,mountains,water,waterMat,sweep,tag:g=>{g.userData.metal=1;return g;},
-  frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();if(capT&&--capT===0)capture();},
+  frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();if(capT&&--capT===0)capture();BAT.frame();},
   // called once a contract is built: palette extras, clouds, reflections and the grade for this map
   load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);{const wx=(DF&&DF.wx)||MS.wx;SU.sRain.value=wx==='rain'?1:0;SU.sWet.value=MS.wet!==undefined?MS.wet:wx==='rain'?.85:wx==='storm'?.08:MS.snow?.3:n?.2:.13;if(MS.snow){SU.sPudC.value.set(.5,.62,.74);SU.sDamp.value=.88;SU.sF0.value=.1;}else{SU.sPudC.value.set(.34,.34,.34);SU.sDamp.value=.62;SU.sF0.value=.04;}}
    SU.sCubeK.value=0;SU.sCube.value=null;sync();envMake();guns();sweep();capT=2;vmH.intensity*=.74;
