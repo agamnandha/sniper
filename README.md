@@ -33,7 +33,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - Yellow markers over every place you still have to go
 - A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Career points, ranks, medals and a service record
-- A menu of pages over the live map, none of which scrolls: a grid of levels, separate pages for weapons, mods and gear, and a loading screen around every map
+- A menu of pages over the live map, none of which scrolls: a grid of levels, separate pages for weapons, mods and gear, a picture of every one of them, and a loading screen around every map
 - Touch controls with an adjustable layout, gamepad support, key rebinding and a colour-blind option
 - Graphics on Auto lower themselves if the frame rate drops; a 20 second benchmark in Settings measures each level and picks one; a frame-rate readout is there too
 
@@ -79,7 +79,9 @@ Progress is kept in the browser's local storage, separately for each address the
 src/index.html      the page, with /*STYLE*/ and /*SCRIPT*/ placeholders
 src/style.css       all styles
 src/js/NN-*.js      the game, in sections, joined in name order
+src/img/*.webp      the menu's pictures of every level, weapon and piece of gear
 build.py            joins them into index.html
+tools/              make_previews.py draws the pictures in src/img with the game's own engine
 tests/              browser tests, see tests/README.md
 ```
 
@@ -90,6 +92,8 @@ python3 tests/run_all.py    # run the tests against the built page
 ```
 
 The build only joins files. Nothing is bundled, transformed or minified, and the sections share one script scope, so the order of the files matters.
+
+The pictures are kept in the repository, so a normal build needs nothing extra. After changing a map, run `python3 tests/make_test_page.py` and then `python3 tools/make_previews.py levels` to draw them again (`weapons` and `gear` redraw the models in `tools/preview_models.js`).
 
 | Section | What lives there |
 | --- | --- |

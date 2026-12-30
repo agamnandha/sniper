@@ -20,6 +20,10 @@ def pages(pg,mobile,name):
     ok&=check('Menu (%s): the three groups hold every contract, the range, the holdout, the daily and the run'%name,len(seen)==n+4 and len(set(seen))==len(seen) and 'daily' in seen and 'run' in seen,seen)
     for t in ('wp','md','gr'):
         tap(pg,mobile,'#mtabs [data-t="%s"]'%t);pg.wait_for_timeout(100);fit[t]=pg.evaluate(FIT)
+    # every level, weapon and piece of gear shows a picture of itself
+    pic=pg.evaluate("""()=>{const has=e=>getComputedStyle(e).backgroundImage.startsWith('url("data:image/webp'),all=q=>[...document.querySelectorAll(q)];
+      return {lv:all('#mlist .ms[data-i]').filter(b=>has(b.querySelector('.pv'))).length,lvN:all('#mlist .ms[data-i]').length,panel:has(document.getElementById('mimg')),wp:all('#p-wp .wc').filter(b=>has(b.querySelector('.pv'))).length,gr:all('#p-gr .kg').filter(b=>has(b.querySelector('.pv'))).length,md:all('#p-md .gp .pv').filter(has).length}}""")
+    ok&=check('Menu (%s): every level, all six weapons and all five pieces of gear show a picture'%name,pic['lv']==pic['lvN']==n+2 and pic['panel'] and pic['wp']==6 and pic['gr']==5 and pic['md']==3,pic)
     bad={k:v for k,v in fit.items() if v['doc']>0 or not v['go'] or any(isinstance(x,list) and (x[0]>1 or x[1]) for x in v.values())}
     ok&=check('Menu (%s): no page scrolls and every control is inside the window'%name,not bad,bad or fit['lv0'])
     return ok
@@ -35,7 +39,7 @@ def main():
         ok&=check('Menu: a chosen level is described at once and its map is built a moment later',bool(up) and up[0][3]!=3 and up[0][4]=='High Ground' and bool(dn) and dn[-1][3]==3 and dn[-1][2]=='menu',lg)
         # weapons, mods and gear each have a page, and a choice made there is kept
         pg.click('#mtabs [data-t="wp"]');pg.click('.ka[data-q="0"][data-a="dmr"]');pg.click('#mtabs [data-t="md"]');pg.click('#p-md .mg[data-q="1"]')
-        w=pg.evaluate("""()=>({arm:(__d.SET.arm||{})[0],carried:document.querySelector('.kc .ka.on[data-q]').dataset.a,tabs:[...document.querySelectorAll('#p-md .mg')].map(b=>b.firstChild.textContent),rows:[...document.querySelectorAll('#p-md .kw')].map(r=>!r.hidden)})""")
+        w=pg.evaluate("""()=>({arm:(__d.SET.arm||{})[0],carried:document.querySelector('.wc.on[data-q]').dataset.a,tabs:[...document.querySelectorAll('#p-md .mg')].map(b=>b.firstChild.textContent),rows:[...document.querySelectorAll('#p-md .kw')].map(r=>!r.hidden)})""")
         ok&=check('Menu: weapons and mods are separate pages; a gun chosen on one is the gun shown on the other',w['arm']=='dmr' and w['carried']=='dmr' and w['tabs'][0]=='Marksman rifle' and w['rows']==[False,True,False],w)
         pg.dispatch_event('.ka[data-q="0"][data-a="rifle"]','click')
         # Deploy puts the loading screen up, builds the map under it, and takes it down as play starts
@@ -52,6 +56,9 @@ def main():
         pg.dispatch_event('#quit','click');pg.wait_for_timeout(200)
         a=pg.evaluate("()=>({page:__d.MP,grp:__d.MG,sel:document.querySelector('.ms.sel').dataset.i,grid:!document.getElementById('p-lv').hidden})");pg.keyboard.press('Escape');pg.wait_for_timeout(100);b=pg.evaluate("()=>__d.MP")
         ok&=check('Menu: leaving a contract returns to the grid with it chosen, and Esc goes back to the bars',a['page']=='lv' and a['grp']==0 and a['sel']=='3' and a['grid'] and b=='home',[a,b])
+        fov=pg.evaluate("()=>{const e=document.getElementById('sfov');e.value=90;e.dispatchEvent(new Event('input'));return [e.max,__d.SET.fov,document.getElementById('ofov').textContent]}")
+        ok&=check('Settings: the field of view goes up to 90',fov[0]=='90' and fov[1]==90 and fov[2].startswith('90'),fov)
+        pg.evaluate("()=>{__d.SET.fov=-1}")
         ok&=check('no page errors',not [e for e in errs if 'ERR_' not in e],errs[:3])
     with game(844,390,mobile=True) as (pg,errs):
         ok&=pages(pg,True,'phone')
