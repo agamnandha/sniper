@@ -7,9 +7,9 @@ AIM="""(w)=>{const d=__d,P=d.P;P.hp=1e9;d.CFG.st.bz=178;d.CFG.st.t=3;const e=d.e
 def main():
     build_page();ok=True
     with game(1000,760) as (pg,errs):
-        pg.click('.ms[data-i="14"]')
+        pg.dispatch_event('.ms[data-i="14"]','click')
         for long_gun,close_gun,slot,name,mag in [('rifle','carb',0,'Long rifle',5),('dmr','carb',0,'Marksman rifle',10),('rifle','carb',1,'Carbine',20),('rifle','shot',1,'Shotgun',6),('rifle','lmg',1,'Machine gun',60)]:
-            pg.click('.ka[data-q="0"][data-a="%s"]'%long_gun);pg.click('.ka[data-q="1"][data-a="%s"]'%close_gun);pg.click('#go');pg.wait_for_timeout(1200)
+            pg.dispatch_event('.ka[data-q="0"][data-a="%s"]'%long_gun,'click');pg.dispatch_event('.ka[data-q="1"][data-a="%s"]'%close_gun,'click');pg.dispatch_event('#go','click');pg.wait_for_timeout(1200)
             got=pg.evaluate(AIM,slot);pg.wait_for_timeout(400)
             for _ in range(3): pg.evaluate("()=>{const d=__d;d.P.bolt=0;d.fire()}");pg.wait_for_timeout(200)
             pg.wait_for_timeout(300);k=pg.evaluate("()=>__d.stats.kills")

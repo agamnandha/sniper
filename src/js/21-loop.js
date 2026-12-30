@@ -1,6 +1,6 @@
 // ---------- loop ----------
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);{const w=MOB&&(state==='play'||editing);if(tcEl.hidden===w)tcEl.hidden=!w;}fpsWatch(now-last);if(BENCH)benchTick(now-last);const rdt=Math.max(.001,Math.min(.05,(now-last)/1000)),dt=rdt*(kc&&state==='play'?.16:SLO>0&&state==='play'?(SLO-=rdt,.2):1);last=now;tNow+=dt;
+function loop(now){requestAnimationFrame(loop);if(mnOn!==(state==='menu')){mnOn=state==='menu';document.body.classList.toggle('mn',mnOn);}{const w=MOB&&(state==='play'||editing);if(tcEl.hidden===w)tcEl.hidden=!w;}fpsWatch(now-last);if(BENCH)benchTick(now-last);const rdt=Math.max(.001,Math.min(.05,(now-last)/1000)),dt=rdt*(kc&&state==='play'?.16:SLO>0&&state==='play'?(SLO-=rdt,.2):1);last=now;tNow+=dt;
  if(smoke){smoke.material.opacity=(.22+Math.sin(tNow*2)*.08)*Math.max(0,Math.min(1,(Math.hypot(camera.position.x-EX.x,camera.position.z-EX.z)-3.5)/6));smoke.scale.x=smoke.scale.z=1+Math.sin(tNow*1.3)*.08;}
  if(state==='play'){stats.t+=dt;
   if(convoy&&!convoy.halted){if(convoy.t>0){convoy.t-=dt;if(convoy.t<=0)say('The convoy is entering the canyon from the west',3.5);}
@@ -27,5 +27,5 @@ function loop(now){requestAnimationFrame(loop);{const w=MOB&&(state==='play'||ed
  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;const k=f.t/f.life;
   if(f.k==='puff'){f.m.scale.setScalar(f.s*(1+k*2.2));f.m.material.opacity=f.op*(1-k);if(f.v)f.m.position.addScaledVector(f.v,dt);}else if(f.k==='flash')f.m.material.opacity=1-k;else if(f.k==='blast'){f.m.scale.setScalar(1+k*6);f.m.material.opacity=.85*(1-k);}else if(f.k==='shell'){f.v.y-=12*dt;f.m.position.addScaledVector(f.v,dt);f.m.rotation.x+=dt*16;f.m.material.opacity=k>.7?(1-k)/.3:1;}else f.m.material.opacity=.8*(1-k);
   if(k>=1){drop(f.m);fx.splice(i,1);}}
- if(P){updCamera();droneCam();const tx=Math.round(P.x/8)*8,tz=Math.round(P.z/8)*8;sun.target.position.set(tx,0,tz);sun.position.set(tx+sunOff.x,sunOff.y,tz+sunOff.z);}grassT.value=tNow;skyG.position.copy(camera.position);updDust(dt);if(FP())updVM(Math.min(.05,dt||.016));if(state==='play'&&!kc){wxTick(Math.min(.05,dt||0));introTick(Math.min(.05,dt||0));}drawFrame();emk();musTick(rdt);padTick(rdt);}
+ if(P){updCamera();droneCam();const tx=Math.round(P.x/8)*8,tz=Math.round(P.z/8)*8;sun.target.position.set(tx,0,tz);sun.position.set(tx+sunOff.x,sunOff.y,tz+sunOff.z);}grassT.value=tNow;skyG.position.copy(camera.position);updDust(dt);if(FP())updVM(Math.min(.05,dt||.016));if(state==='play'&&!kc){wxTick(Math.min(.05,dt||0));introTick(Math.min(.05,dt||0));}else if(state==='menu'&&WX.kind==='rain'){rainFall(Math.min(.05,dt||0));rain.visible=true;}drawFrame();emk();musTick(rdt);padTick(rdt);}
 

@@ -33,6 +33,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - Yellow markers over every place you still have to go
 - A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Career points, ranks, medals and a service record
+- A menu of pages over the live map, none of which scrolls: a grid of levels, separate pages for weapons, mods and gear, and a loading screen around every map
 - Touch controls with an adjustable layout, gamepad support, key rebinding and a colour-blind option
 - Graphics on Auto lower themselves if the frame rate drops; a 20 second benchmark in Settings measures each level and picks one; a frame-rate readout is there too
 

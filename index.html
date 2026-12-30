@@ -79,12 +79,6 @@ html.lk,html.lk *{cursor:none!important}
 .card h1{font:400 clamp(38px,7vw,58px)/1 'Saira Stencil One';margin:0;color:var(--sand)}
 .card h2{font:400 22px 'Saira Stencil One';margin:0 0 10px;color:var(--red)}
 .card p{margin:10px 0;font-weight:500;color:#d9cba8}
-#mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 8px}
-.ms{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #e6d3ad40;padding:10px 14px;min-height:64px;display:block}
-.ms b{display:block;font:400 20px 'Saira Stencil One';color:var(--sand)}.ms span{font-size:15px;color:var(--dim);font-weight:500}
-.ms i{float:right;font-style:normal;color:#f2d04a;letter-spacing:2px}
-.ms.sel{border-color:var(--red);background:#e8452c1f}.ms:focus-visible{outline:3px solid var(--sand)}
-#dlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 4px}
 .df{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #e6d3ad40;padding:8px 12px;min-height:44px;text-align:center;font:700 17px 'Barlow Condensed',sans-serif;color:var(--sand)}
 .df.sel{border-color:var(--red);background:#e8452c1f}.df:focus-visible{outline:3px solid var(--sand)}
 #mbrief{min-height:5.6em}
@@ -92,15 +86,13 @@ html.lk,html.lk *{cursor:none!important}
 .rst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 26px;font-size:17px;font-weight:500;margin:6px 0 4px}.rst div{display:flex;justify-content:space-between;border-bottom:1px solid #e6d3ad1f;padding:3px 0;color:var(--dim)}.rst b{color:var(--sand)}
 #pcode{width:100%;box-sizing:border-box;background:#0d110b;color:var(--dim);border:1px solid #e6d3ad40;font:13px ui-monospace,Menlo,Consolas,monospace;padding:8px;resize:vertical}.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}#pmsg{color:var(--sand);font-size:15px;font-weight:600}
 #rec h3{font:400 20px 'Saira Stencil One';color:var(--sand);margin:18px 0 8px}.rmd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px}.rmd div{border:1px solid #e6d3ad26;padding:7px 11px;opacity:.45}.rmd div.got{opacity:1;border-color:#f2d04a99}.rmd b{display:block;font:700 17px 'Barlow Condensed',sans-serif;color:var(--sand)}.rmd .got b{color:#f2d04a}.rmd span{font-size:14px;color:var(--dim);font-weight:500;line-height:1.25;display:block}
-#kit{margin:14px 0 4px}#kit .kh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#kit .kh b{font:400 22px 'Saira Stencil One';color:var(--sand)}#kit .kh span{color:var(--dim);font-size:15px;font-weight:500}.kw{display:flex;gap:8px;align-items:stretch;margin-top:8px;flex-wrap:wrap}.kw>b{flex:0 0 78px;align-self:center;color:var(--dim);font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.ka{flex:1 1 150px;text-align:left;background:#0d110b;border:1px solid #e6d3ad30;color:var(--dim);padding:7px 10px;cursor:pointer;font-family:inherit}.ka b{display:block;color:var(--sand);font:600 16px 'Barlow Condensed',sans-serif;letter-spacing:.03em}.ka span{display:block;font-size:13px;line-height:1.25}.ka.on{border-color:var(--sand);background:#1a2014}.ka.on b{color:#fff}.kq{margin-left:auto;background:none;border:0;border-bottom:1px solid #e6d3ad66;color:var(--sand);font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:2px 0;cursor:pointer}.kq:hover{color:#fff;border-color:#fff}
-#kit .kbar{height:4px;background:#e6d3ad26;margin:6px 0 10px}#kit .kbar i{display:block;height:100%;background:var(--sand)}#kit .kl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+#kit{display:contents}.kh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.kh b{font:400 22px 'Saira Stencil One';color:var(--sand)}.kh span{color:var(--dim);font-size:15px;font-weight:500}.kw{display:flex;gap:8px;align-items:stretch;margin-top:8px;flex-wrap:wrap}.kw>b{flex:0 0 78px;align-self:center;color:var(--dim);font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}.ka{flex:1 1 150px;text-align:left;background:#0d110b;border:1px solid #e6d3ad30;color:var(--dim);padding:7px 10px;cursor:pointer;font-family:inherit}.ka b{display:block;color:var(--sand);font:600 16px 'Barlow Condensed',sans-serif;letter-spacing:.03em}.ka span{display:block;font-size:13px;line-height:1.25}.ka.on{border-color:var(--sand);background:#1a2014}.ka.on b{color:#fff}.kq{margin-left:auto;background:none;border:0;border-bottom:1px solid #e6d3ad66;color:var(--sand);font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.04em;padding:2px 0;cursor:pointer}.kq:hover{color:#fff;border-color:#fff}
+.kbar{height:4px;background:#e6d3ad26;margin:6px 0 10px}.kbar i{display:block;height:100%;background:var(--sand)}.kl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .kg{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #e6d3ad40;padding:8px 12px;display:block}.kg b{display:block;font:700 17px 'Barlow Condensed',sans-serif;color:var(--sand)}.kg span{font-size:14px;color:var(--dim);font-weight:500;display:block;line-height:1.25;margin:2px 0 4px}.kg em{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8fb36a}
 .kg.on{border-color:#8fb36a99}.kg.off em{color:var(--dim)}.kg.lk{opacity:.5;cursor:default}.kg.lk em{color:#e07a6c}.kg:focus-visible{outline:3px solid var(--sand)}
-.ms.lock{opacity:.45}button.b:disabled{opacity:.4;cursor:default}
-#brf{display:flex;gap:20px;align-items:flex-start;margin-top:14px}#brf>div{flex:1;min-width:0}#msk{width:240px;height:180px;flex:none;transform:rotate(-1.2deg);box-shadow:0 6px 18px #0009}#mstory{color:var(--sand);margin:0 0 8px}#brf #mbrief{margin:0}
+button.b:disabled{opacity:.4;cursor:default}
 #eafter{color:var(--sand);margin-top:-6px}#eafter:empty,#ecareer:empty{display:none}#ecareer{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--dim)}#ecareer b{color:#8fb36a}
 #bc{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid #ff5a3c;border-radius:50%;display:none}
-@media(max-width:720px){#brf{flex-direction:column}#msk{align-self:center}}
 .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px;margin:14px 0 4px;font-size:15px;font-weight:500}
 .keys[hidden]{display:none}
 .keys span{display:flex;justify-content:space-between;border-bottom:1px solid #e6d3ad1f;padding:2px 0}
@@ -112,7 +104,6 @@ button.b:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .stats div{font-size:15px;color:var(--dim)}.stats b{display:block;font:400 30px 'Saira Stencil One';color:var(--sand)}
 #escore{margin:2px 0 14px;font-size:17px;font-weight:500}#escore div{display:flex;gap:12px;padding:3px 0;border-bottom:1px solid #e6d3ad1f;color:var(--dim)}#escore span{flex:1}#escore em{font-style:normal;min-width:64px;text-align:right}#escore b{min-width:72px;text-align:right;color:var(--sand);font-weight:700}#escore .tot{border-bottom:0;border-top:1px solid #e6d3ad66;margin-top:3px;padding-top:7px;color:var(--sand)}#escore .tot b{font:400 26px 'Saira Stencil One'}#escore .bst{border:0;justify-content:flex-end;font-size:15px}
-.ms.wide{grid-column:1/-1;min-height:0}
 #stars{font-size:38px;color:#f2d04a;letter-spacing:6px;line-height:1}
 #crit{font-size:16px;font-weight:500;color:var(--dim);margin:6px 0 14px}#crit .y{color:#9fbf7a}
 .note{font-size:14px;color:var(--dim)}
@@ -120,7 +111,7 @@ button.b:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 #bench>div{position:fixed;z-index:6;cursor:pointer;left:50%;bottom:7%;transform:translateX(-50%);width:min(420px,80vw);background:#23281cf0;border:1px solid #e6d3ad33;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:8px;font:700 16px 'Barlow Condensed',sans-serif;color:var(--sand)}
 #bench span{font-weight:500;color:var(--dim)}#bench i{grid-column:1/3;height:4px;background:#e6d3ad26;display:block}#bench u{display:block;height:100%;width:0;background:var(--red)}
 body{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-body.title .hud,body.title #vig,body.bn .hud,body.bn #vig{display:none!important}
+body.title .hud,body.title #vig,body.bn .hud,body.bn #vig,body.mn .hud:not(#msg),body.mn #vig{display:none!important}body.mn #msg{z-index:6}
 #title{background:linear-gradient(to top,#0f120bf5 0%,#0f120bb8 34%,#0f120b30 62%,transparent 82%);align-items:flex-end;justify-content:flex-start;padding:clamp(18px,5vmin,56px)}
 #title .tt{max-width:760px;width:100%}
 #title .kick{font:400 clamp(13px,2.2vmin,18px) 'Saira Stencil One';color:var(--red);letter-spacing:.14em;text-transform:uppercase}
@@ -165,11 +156,77 @@ body.mob #hp{left:50%;bottom:6px;transform:translateX(-50%);width:190px;font-siz
 body.mob #ammo{top:8px;bottom:auto;right:138px}body.mob #ammo .n{font-size:30px}body.mob #ammo .r{font-size:16px}body.mob #ammo .w,body.mob #ammo .s{font-size:12px}
 body.mob #hint{bottom:42px;font-size:16px}body.mob #msg{top:96px;font-size:16px;white-space:normal;width:56vw}
 body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18px}
-@media(max-width:600px){.keys,#mlist{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#obj{font-size:15px}#map,#mapl{display:none}}
+@media(max-width:600px){.keys{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#obj{font-size:15px}#map,#mapl{display:none}}
 #inv .gad{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;pointer-events:auto}#inv .gad button{font:inherit;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:3px;cursor:pointer}
-#kit .kh2{margin-top:16px}.kt em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.75}.kt.lk{opacity:.42;cursor:default}
+.kt em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.75}.kt.lk{opacity:.42;cursor:default}
 #erun h3{font:600 17px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sand);margin:16px 0 4px}#erun p{margin:0 0 8px}#erun .rp{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.mh{grid-column:1/-1;font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+/* ---------- menu: pages over the live scene, none of them scrolling ---------- */
+#menu{display:block;padding:0;background:none;overflow:hidden}#menu[hidden]{display:none}
+.mp{position:absolute;inset:0}.mp[hidden],#mhome[hidden]{display:none}
+#mhome{display:flex;flex-direction:column;align-items:flex-end;background:linear-gradient(100deg,transparent 40%,#0f120b8c 72%,#0f120bd9),linear-gradient(to top,#0f120bcc,transparent 36%)}
+.logo{margin:clamp(12px,6vh,64px) clamp(20px,5vw,72px) 0 0;text-align:right;text-shadow:0 2px 6px #000a}
+.logo h1{font:400 clamp(46px,11vh,104px)/.9 'Saira Stencil One';color:var(--sand);margin:0;letter-spacing:.02em}
+/* the rule under the name is a range scale: a base line with a tick every twelve pixels */
+.logo i,#load i{display:block;height:9px;margin:10px 0 8px;background:linear-gradient(var(--sand),var(--sand)) left bottom/100% 2px no-repeat,repeating-linear-gradient(90deg,#e6d3adb3 0 1.5px,transparent 1.5px 12px)}
+.logo p{margin:0;font:600 clamp(15px,2.4vh,19px) 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:#d9cba8}
+.bars{margin:auto 0;padding:clamp(6px,2vh,20px) 0 clamp(10px,7vh,90px);width:min(48vw,540px);display:flex;flex-direction:column;gap:clamp(7px,2vh,18px)}
+.bar,#go{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;height:clamp(40px,7.6vh,58px);padding:0 clamp(20px,5vw,72px) 0 44px;font:700 clamp(20px,3.7vh,30px)/1 'Barlow Condensed',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,24px 100%);transition:background-color .12s,padding .12s}
+.bar{background:linear-gradient(90deg,#cfc6ad61,#cfc6ad26)}
+.bar:hover,.bar:focus-visible{background:linear-gradient(90deg,#e8452cf2,#e8452c8c);padding-right:calc(clamp(20px,5vw,72px) + 12px)}
+#mrank{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(14px,4vh,36px);width:min(340px,42vw);text-shadow:0 1px 3px #000}
+#mrank b{display:block;font:400 22px 'Saira Stencil One';color:var(--sand)}#mrank span{font-weight:500;font-size:15px;color:#d9cba8}#mrank .kbar{margin:6px 0 0}#mrank em{display:block;font-style:normal;font-size:13px;line-height:1.25;color:#f0b3a5;margin-top:8px}
+#mbody{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(#10130ce0,#10130cb3 32%,#10130cc9)}#mbody[hidden]{display:none}
+#mbody>header{display:flex;align-items:stretch;gap:clamp(8px,2vw,28px);height:clamp(42px,8vh,62px);padding:0 clamp(14px,3vw,40px);border-bottom:1px solid #e6d3ad2e}
+.bk,#mtabs button,.mg{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;font:700 clamp(16px,2.7vh,21px) 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.bk{padding-right:10px}.bk::before{content:'';width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:8px}.bk:hover,#mtabs button:hover{color:#fff}
+#mtabs{display:flex;align-items:stretch}#mtabs button{position:relative;padding:0 clamp(10px,2vw,26px)}#mtabs button.sel{color:#fff}#mtabs button.sel::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+.wm{margin-left:auto;align-self:center;font:400 clamp(19px,3.5vh,30px) 'Saira Stencil One';color:var(--sand)}
+.bk:focus-visible,#mtabs button:focus-visible,.mg:focus-visible,.ms:focus-visible{outline:2px solid var(--sand);outline-offset:-2px}
+#mbody section{min-height:0;overflow:auto;padding:clamp(10px,2.4vh,24px) clamp(14px,3vw,40px)}#mbody section[hidden]{display:none}
+#p-lv{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:clamp(12px,2.4vw,36px)}
+.lv{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(8px,1.8vh,16px);min-height:0}
+#mgrp{display:flex;gap:8px;flex-wrap:wrap}
+.mg{display:block;padding:6px 18px 6px 24px;color:var(--sand);background:#cfc6ad26;clip-path:polygon(0 0,100% 0,100% 100%,13px 100%);line-height:1.05}.mg span{display:block;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:none;color:var(--dim)}
+.mg.sel{background:var(--red);color:#fff}.mg.sel span{color:#ffd9d0}
+#mlist{min-height:0}
+.lg{display:grid;height:100%;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,168px));gap:clamp(6px,1.2vh,10px)}.lg[hidden]{display:none}
+.lg.sp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,168px))}
+.ms{all:unset;box-sizing:border-box;cursor:pointer;position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 8px 9px 14px;background:#12160ec7;border:1px solid #e6d3ad38;clip-path:polygon(0 0,100% 0,100% 100%,13px 100%,0 calc(100% - 13px))}
+.ms em{position:absolute;top:7px;left:12px;font:400 clamp(20px,4.6vh,40px)/1 'Saira Stencil One';color:#e6d3ad66}
+.ms b{font:700 clamp(14px,2.3vh,19px)/1.02 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--sand)}
+.ms span{display:none;font-size:14px;line-height:1.2;font-weight:500;color:var(--dim);margin-top:3px}
+.ms i{position:absolute;top:8px;right:8px;font-style:normal;font-size:clamp(11px,1.9vh,14px);letter-spacing:1px;color:#f2d04a}.ms i u{text-decoration:none;color:#e6d3ad3d}
+.ms:hover{border-color:#e6d3adb3}.ms.sel{background:#e8452c4d;border-color:var(--red)}.ms.sel em{color:#fff}
+.ms.lock b,.ms.lock span,.ms.lock em{opacity:.45}.ms i.tx{color:var(--dim);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.sp .ms{padding:12px 14px 14px 18px}.sp .ms b{font-size:clamp(18px,3.2vh,26px)}.sp .ms span{display:block}
+#brf{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.6vh,14px);min-height:0;background:#12160ed1;border-left:3px solid var(--red);padding:clamp(10px,2vh,18px) clamp(12px,1.6vw,22px)}
+.bh h3{margin:0;font:400 clamp(24px,4.8vh,42px)/1 'Saira Stencil One';color:var(--sand)}.bh span{font-weight:600;color:var(--dim)}.bh i{font-style:normal;margin-left:10px;letter-spacing:2px;color:#f2d04a}.bh i u{text-decoration:none;color:#e6d3ad3d}
+.bt{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}.bt p{margin:0 0 8px;font-size:15px;line-height:1.32;font-weight:500;color:#d9cba8}#mstory{color:var(--sand)}
+#msk{flex:none;align-self:center;width:min(100%,232px);height:auto;aspect-ratio:4/3;margin:2px 0 6px;transform:rotate(-1.2deg);box-shadow:0 6px 18px #0009;transition:opacity .2s}#msk.old{opacity:.22}
+#dlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#mbody>footer{display:flex;align-items:center;gap:16px;padding:8px 0 clamp(8px,2.2vh,20px) clamp(14px,3vw,40px);border-top:1px solid #e6d3ad2e}
+#mpick{font:600 clamp(16px,2.6vh,20px) 'Barlow Condensed',sans-serif;letter-spacing:.03em;color:var(--sand)}#mbusy{font-style:normal;font-size:14px;font-weight:500;color:var(--dim)}#mbusy[hidden]{display:none}
+#go{margin-left:auto;min-width:min(40vw,380px);background:var(--red)}#go:hover,#go:focus-visible{background:#ff5a3f}#go:disabled{opacity:.4;cursor:default;background:var(--red)}
+#p-wp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);align-content:start}
+.kc{display:flex;flex-direction:column;gap:8px;min-width:0}.kc h4{margin:0 0 2px;font:400 clamp(18px,3.2vh,26px) 'Saira Stencil One';color:var(--sand)}.kc .ka{flex:none;padding:10px 14px}.kc .ka b{font-size:19px}.kc .ka span{font-size:14px}
+.ka em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px;opacity:.75}.ka.on em{color:#8fb36a;opacity:1}.ka.fix{cursor:default}
+.mq{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(8px,2vh,16px) 0}#p-md .kw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}#p-md .kw[hidden]{display:none}#p-md .ka{padding:10px 14px}#p-md .ka b{font-size:19px}#p-md .ka span{font-size:14px}
+/* the loading screen: up before a map is built, down when its first frames are drawn */
+#load{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;padding:clamp(20px,6vmin,64px);background:#0f120b;transition:opacity .26s}#load.out{opacity:0;pointer-events:none}#load[hidden]{display:none}
+#load>div{width:min(640px,100%)}#ldn{display:block;font:400 clamp(40px,11vmin,100px)/.95 'Saira Stencil One';color:var(--sand)}
+#ldt{display:block;margin-top:8px;font:600 clamp(15px,2.6vmin,21px) 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+#load i{position:relative;overflow:hidden;margin:18px 0 14px}#load i::after{content:'';position:absolute;left:0;bottom:0;width:26%;height:3px;background:var(--red);animation:ld 1.1s linear infinite}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(385%)}}
+#ldp{margin:0;min-height:2.7em;max-width:54ch;font-weight:500;color:#d9cba8}
+@media(prefers-reduced-motion:reduce){#load i::after{animation:none;width:100%}.bar,#go{transition:none}}
+@media(max-height:520px){#msk{display:none}.bt p{font-size:14px}#mrank em{display:none}.sp .ms span{font-size:13px}.mg span{display:none}.mg{padding:5px 16px 5px 22px}.logo h1{font-size:clamp(40px,13vh,60px)}.logo i{margin:6px 0 4px}
+.ms{padding:5px 6px 6px 11px}.ms em{top:5px;left:10px;font-size:18px}.ms b{font-size:13px}.ms i{top:6px;right:6px;font-size:10px;letter-spacing:0}.sp .ms{padding:8px 10px 10px 14px}.sp .ms b{font-size:17px}
+.kc .ka,#p-md .ka,.kg{padding:6px 10px}.kc .ka b,#p-md .ka b,.kg b{font-size:16px}.kc .ka span,#p-md .ka span,.kg span{font-size:13px}.kc .ka em{display:none}.kc{gap:6px}.kl{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+/* on a small phone a level tile is its number and its stars; the name is in the panel beside it */
+@media(max-width:760px){#p-lv{grid-template-columns:minmax(0,1.5fr) minmax(190px,1fr)}.lg:not(.sp) .ms b{display:none}.lg:not(.sp) .ms{justify-content:center;align-items:center;padding:4px}.lg:not(.sp) .ms em{position:static;font-size:22px}.lg:not(.sp) .ms i{position:static;margin-top:2px}.wm{display:none}#p-md .kw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kg,.kc .ka,#p-md .ka{background:#12160ed6}.kg.lk,.kt.lk{opacity:1}.kg.lk b,.kg.lk span,.kt.lk b,.kt.lk span{opacity:.5}.kt.lk em{opacity:.9;color:#e07a6c}
+.kl{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.kg{padding:12px 14px}.kg b{font-size:19px}
+@media(max-height:520px){.kl{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.kg{padding:6px 10px}.kg b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -198,6 +255,7 @@ body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18p
 <div class="hud" id="fps"></div>
 <div class="hud" id="inv"></div>
 
+<div id="load"><div><b id="ldn">Dustline</b><span id="ldt">Loading</span><i></i><p id="ldp"></p></div></div>
 <div class="screen" id="title"><div class="tt">
 <div class="kick">Ten contracts. One rifle.</div>
 <h1>Dustline</h1>
@@ -209,14 +267,20 @@ body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18p
 <p class="note" style="margin-top:12px">You can switch later under Settings.</p>
 </div></div>
 
-<div class="screen" id="menu" hidden><div class="card">
-<h1>Dustline</h1>
-<p>Twelve contracts, a training course, an endless holdout and a daily contract. Work from range, stay unseen, get out. Bullets take time to arrive and fall on the way, so hold over at distance. Each site has a red alarm box: shoot it and nobody can call for help.</p>
-<div id="mlist"></div>
-<div id="dlist"></div>
-<div id="kit"></div><div id="brf"><div><p id="mstory"></p><p id="mbrief"></p></div><canvas id="msk" width="480" height="360"></canvas></div>
-<button class="b" id="go">Deploy</button><button class="b alt" id="keysb">Settings and controls</button><button class="b alt" id="recb">Service record</button><button class="b alt" id="todev">Change device</button>
-</div></div>
+<div class="screen" id="menu" hidden>
+<div class="mp" id="mhome">
+<div class="logo"><h1>Dustline</h1><i></i><p>Work from range, stay unseen, get out.</p></div>
+<nav class="bars"><button class="bar" id="mplay">Play</button><button class="bar" id="mload">Loadout</button><button class="bar" id="recb">Service record</button><button class="bar" id="keysb">Settings</button><button class="bar" id="todev">Change device</button></nav>
+<div id="mrank"></div>
+</div>
+<div class="mp" id="mbody" hidden>
+<header><button class="bk" id="mback">Back</button><nav id="mtabs"><button data-t="lv">Contracts</button><button data-t="wp">Weapons</button><button data-t="md">Mods</button><button data-t="gr">Gear</button></nav><b class="wm">Dustline</b></header>
+<section id="p-lv"><div class="lv"><div id="mgrp"></div><div id="mlist"></div></div>
+<aside id="brf"><div class="bh"><h3 id="mname"></h3><span id="mtag"></span></div><div class="bt"><div><p id="mstory"></p><p id="mbrief"></p></div><canvas id="msk" width="480" height="360"></canvas></div><div id="dlist"></div></aside></section>
+<div id="kit"><section id="p-wp"></section><section id="p-md"></section><section id="p-gr"></section></div>
+<footer><span id="mpick"></span><i id="mbusy" hidden>Loading the map</i><button class="b" id="go">Deploy</button></footer>
+</div>
+</div>
 
 <div class="screen" id="rec" hidden><div class="card">
 <h2>Service record</h2><h1 id="rrank"></h1>
@@ -864,7 +928,7 @@ const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],MZ=[-1
  [...mags,...la].forEach(m=>{if(m)m.userData.y=m.position.y;});
  const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd9a0,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));flash.scale.setScalar(.34);root.add(flash);
  root.scale.setScalar(.74);return{root,guns,arms,flash,MZ,mags,la,bolt,sup,arm:arm_,ly:0,lp:0,sx:0,sy:0,fl:0};})();
-const FP=()=>state!=='title'&&!kc&&!DR.on&&!BENCH;
+const FP=()=>state!=='title'&&state!=='menu'&&!kc&&!DR.on&&!BENCH;
 function vmMuzzle(){VM.root.updateMatrixWorld(true);return camera.localToWorld(VM.root.localToWorld(new V3(0,.012,VM.MZ[P.w])));}
 function updVM(dt){const g=VM.root,sl=P.slK,air=P.vy!==0,w=W[P.w];
  let dy=P.yaw-VM.ly,dp=P.pitch-VM.lp;VM.ly=P.yaw;VM.lp=P.pitch;dy=Math.max(-.1,Math.min(.1,dy));dp=Math.max(-.1,Math.min(.1,dp));
@@ -1279,11 +1343,13 @@ const WX={kind:null,k:0,t:0,see:1,hear:1,base:0,lt:20,fl:0,rs:0,said:0},RN=420,r
 const rain=new THREE.LineSegments(rainG,new THREE.LineBasicMaterial({color:0xb7c8d8,transparent:true,opacity:.34,fog:false,depthWrite:false}));rain.frustumCulled=false;rain.visible=false;scene.add(rain);
 for(let i=0;i<RN;i++){rainA[i*6]=(Math.random()-.5)*44;rainA[i*6+1]=Math.random()*16;rainA[i*6+2]=(Math.random()-.5)*44;}
 function wxInit(){const k=DF.wx||MS.wx||null;if(MS.wnd&&!WIND)WIND=MS.wnd;WX.kind=k;WX.k=0;WX.t=0;WX.see=1;WX.hear=1;WX.lt=14+Math.random()*20;WX.fl=0;WX.rs=0;WX.said=0;rain.visible=k==='rain';if(k==='storm'&&!WIND)WIND=3.2*(MI%2?-1:1);if(k==='rain'&&!WIND)WIND=1.6*(MI%2?1:-1);WX.base=WIND;WON=Math.abs(WIND)>.2;if(k==='rain'){WX.k=1;WX.see=.8;WX.hear=.6;}}
+// rain falls in a box that follows the camera; the menu calls this too, so its circling camera is in the rain and not looking at it
+function rainFall(dt){const c=camera.position,w=(v,o,h)=>o+((v-o+h)%(2*h)+2*h)%(2*h)-h,sx=WIND*.5,f=dt*17;for(let i=0;i<RN;i++){const j=i*6;let x=w(rainA[j]+sx*dt,c.x,22),y=rainA[j+1]-f,z=w(rainA[j+2],c.z,22);if(y<c.y-6)y+=18;if(y>c.y+12)y-=18;rainA[j]=x;rainA[j+1]=y;rainA[j+2]=z;rainA[j+3]=x+sx*.045;rainA[j+4]=y+.75;rainA[j+5]=z;}rainG.attributes.position.needsUpdate=true;}
 function wxTick(dt){const e=MS.env;if(!WX.kind){return;}WX.t+=dt;
  if(WX.kind==='storm'){const ph=(WX.t+55)%80,tg=ph<10?ph/10:ph<32?1:ph<42?1-(ph-32)/10:0;if(tg>0&&WX.k===0&&WX.said!==1){WX.said=1;say('A dust front is rolling in. Nobody sees far in it',4);}if(tg===0&&WX.k>0&&WX.said===1){WX.said=2;say('The dust is clearing',3);}
   WX.k=tg;WX.see=1-.55*tg;WX.hear=1-.4*tg;WIND=WX.base*(1+1.6*tg);scene.fog.near=e.fog[0]*(1-tg)+3*tg;scene.fog.far=e.fog[1]*(1-tg)+70*tg;dustOp=(MS.night?.16:.32)+tg*.55;dust.material.size=.16+tg*.2;
   WX.rs-=dt;if(tg>.3&&WX.rs<=0){WX.rs=1.6;nzs(.09*tg,420,3.2,'bandpass',.6);}}
- else if(WX.kind==='rain'){const c=camera.position,w=(v,o,h)=>o+((v-o+h)%(2*h)+2*h)%(2*h)-h,sx=WIND*.5,f=dt*17;for(let i=0;i<RN;i++){const j=i*6;let x=w(rainA[j]+sx*dt,c.x,22),y=rainA[j+1]-f,z=w(rainA[j+2],c.z,22);if(y<c.y-6)y+=18;if(y>c.y+12)y-=18;rainA[j]=x;rainA[j+1]=y;rainA[j+2]=z;rainA[j+3]=x+sx*.045;rainA[j+4]=y+.75;rainA[j+5]=z;}rainG.attributes.position.needsUpdate=true;rain.material.opacity=P&&P.scoped?.14:.34;rain.visible=!boxes.some(b=>b.bot>c.y&&b.bot<c.y+8&&c.x>b.x0&&c.x<b.x1&&c.z>b.z0&&c.z<b.z1);
+ else if(WX.kind==='rain'){const c=camera.position;rainFall(dt);rain.material.opacity=P&&P.scoped?.14:.34;rain.visible=!boxes.some(b=>b.bot>c.y&&b.bot<c.y+8&&c.x>b.x0&&c.x<b.x1&&c.z>b.z0&&c.z<b.z1);
   WX.rs-=dt;if(WX.rs<=0){WX.rs=1.1;nzs(.05,5200,2.4,'highpass',.5);nzs(.03,900,2.4,'lowpass',.5);}
   // rain on standing water: a drip wherever a drop lands in a puddle near the player
   WX.dr=(WX.dr||0)-dt;if(WX.dr<=0&&P&&state==='play'){WX.dr=.04+Math.random()*.06;const a=Math.random()*6.283,r=Math.sqrt(Math.random())*7,x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r;if(P.y<1&&(pudAt(x,z)||(CFG.wade&&Math.abs(z)<CFG.wade)))at(x,z,()=>{const v=.05*(1-r/9);nz(v,3400+Math.random()*3600,.02,'bandpass',0,7);tone(800+Math.random()*700,v*.4,.05,'sine',380);});}
@@ -1683,7 +1749,8 @@ const ATT=[{k:'long',n:'Long barrel',d:'Faster round and a tighter group, a litt
 const starsAll=()=>ORDER.reduce((a,i)=>a+(best[i]||0),0),attOpen=a=>!!SET.gearAll||starsAll()>=a.s,attFor=g=>((SET.att||{})[g]||[]).map(k=>ATT.find(a=>a.k===k)).filter(a=>a&&a.g.includes(g)&&attOpen(a)).slice(0,2),braced=w=>!!(w.bipod&&P&&P.crouch&&P.moving<.3&&!P.car);
 function attToggle(g,k){const a=ATT.find(q=>q.k===k);if(!a||!attOpen(a))return;SET.att=SET.att||{};const L=(SET.att[g]||[]).filter(q=>ATT.some(t=>t.k===q&&t.g.includes(g)&&attOpen(t))),i=L.indexOf(k);if(i>=0)L.splice(i,1);else{L.push(k);if(L.length>2)L.shift();}SET.att[g]=L;}
 function attUI(){const st=starsAll(),guns=[0,1].map(q=>{const a=(SET.arm||{})[q];return ARMSEL[q].includes(a)?a:ARMSEL[q][0];}).concat('pistol');
- return`<div class="kh kh2"><b>Workshop</b><span>${st} star${st===1?'':'s'} earned · two parts to a gun</span></div>`+guns.map(g=>{const on=attFor(g).map(a=>a.k);return`<div class="kw"><b>${ARMS[g].n}</b>`+ATT.filter(a=>a.g.includes(g)).map(a=>{const un=attOpen(a),f=on.includes(a.k);return`<button class="ka kt ${un?f?'on':'':'lk'}" data-g="${g}" data-t="${a.k}"${un?'':' disabled'}><b>${a.n}</b><span>${a.d}</span><em>${un?f?'Fitted':'Not fitted':'Needs '+a.s+' stars'}</em></button>`;}).join('')+'</div>';}).join('');}
+ if(!(MGUN>=0&&MGUN<guns.length))MGUN=0;
+ return`<div class="kh"><b>Workshop</b><span>${st} star${st===1?'':'s'} earned. Each gun takes two parts.</span></div><div class="mq">`+guns.map((g,q)=>`<button class="mg${q===MGUN?' sel':''}" data-q="${q}">${ARMS[g].n}<span>${attFor(g).length} of 2 fitted</span></button>`).join('')+'</div>'+guns.map((g,q)=>{const on=attFor(g).map(a=>a.k);return`<div class="kw"${q===MGUN?'':' hidden'}>`+ATT.filter(a=>a.g.includes(g)).map(a=>{const un=attOpen(a),f=on.includes(a.k);return`<button class="ka kt ${un?f?'on':'':'lk'}" data-g="${g}" data-t="${a.k}"${un?'':' disabled'}><b>${a.n}</b><span>${a.d}</span><em>${un?f?'Fitted':'Not fitted':'Needs '+a.s+' stars'}</em></button>`;}).join('')+'</div>';}).join('');}
 
 const keys={};let curX=innerWidth/2,curY=innerHeight/2,mDown=false;
 function fire(){if(state!=='play'||kc||P.drag||P.reload>0||P.bolt>0||P.mt||DR.on)return;const w=W[P.w];
@@ -1875,6 +1942,8 @@ function updPlayer(dt){
 function zoomOf(){const z=W[P.w].zoom;return z?z[Math.min(P.zi,z.length-1)]:1;}
 function updCamera(){if(state==='title'){pm.g.visible=false;const a=tNow*.045+.6;camera.position.set(Math.cos(a)*58,13+Math.sin(tNow*.11)*2,Math.sin(a)*58);camera.lookAt(0,3.5,0);if(camera.fov!==52){camera.fov=52;camera.updateProjectionMatrix();}return;}
  if(BENCH){pm.g.visible=false;const a=BENCH.t/6600*1.9+.6;camera.position.set(Math.cos(a)*56,9,Math.sin(a)*56);camera.lookAt(0,2.5,0);if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix();}return;}
+ // behind the menu the camera circles the chosen map, as it does on the title
+ if(state==='menu'){pm.g.visible=false;const a=tNow*.03+.6;camera.position.set(Math.cos(a)*60,16+Math.sin(tNow*.08)*1.5,Math.sin(a)*60);camera.lookAt(0,3,0);if(camera.fov!==52){camera.fov=52;camera.updateProjectionMatrix();}return;}
  const ch=1.62-.57*P.crk;
  const fp=FP();pm.g.visible=!P.scoped&&!fp;pm.g.position.set(P.x,P.y,P.z);pm.g.rotation.y=P.yaw;pm.g.rotation.x=-P.slK*.55;pose(pm,P.ph,P.amp,Math.min(1,P.crk));{const w=W[P.w],rl=P.reload>0?Math.sin(Math.PI*Math.min(1,1-P.reload/w.rel)):0,bt=W[P.w].bolt&&P.bolt>0&&!rl?Math.sin(Math.PI*Math.min(1,P.bolt/w.rof)):0;pm.gun.rotation.x=P.pitch*.9-rl*.55+P.rec*.16-bt*.12;pm.gun.rotation.y=rl*.35+bt*.18;pm.aL.sh.rotation.x=1.25-rl*.7;pm.aR.el.rotation.x=1.25+bt*.5;}pm.guns.forEach((g,i)=>g.visible=i===P.w);pm.sup.visible=!!KIT.sup;
  if(kc){pm.g.visible=true;if(kc.phase==='fly'){const b=kc.b,d=b.v.clone().normalize(),r=new V3(-d.z,0,d.x).normalize();camera.position.copy(b.p).addScaledVector(d,-2.6).addScaledVector(r,.35);camera.position.y+=.22;camera.lookAt(b.p.clone().addScaledVector(d,12));if(b.ball)b.ball.position.copy(b.p);}
@@ -2819,8 +2888,12 @@ let KIT={},STOK=false;try{localStorage.setItem('dustline-t','1');STOK=localStora
 MISSIONS[12].story='The Broker is flying out from a mountain airstrip before the weather closes it. You have one ridge, a hard crosswind and the time it takes him to walk to the plane.';MISSIONS[12].after='The Broker is down. What is left of his militia has scattered into the dust, and it has taken three villagers with it.';
 MISSIONS[13].story='The last of his men are holding three villagers in a settlement swallowed by a dust storm. Bring them out, and the Dustline is closed for good.';MISSIONS[13].after='The villagers are home. The Dustline is closed.';MISSIONS[14].story='One loose end. The ledger from the plane names everyone who paid the Broker, and they have sealed the market quarter to get it back. The helicopter can only land in the square at the far end of the street.';MISSIONS[14].after='The ledger is in the air with you. By morning everyone named in it will know.';MISSIONS[15].story='The names in the ledger still talk to each other, through three relay masts on the roofs of the old quarter. Cut the masts and the whole network goes deaf.';MISSIONS[15].after='The masts are down. Nobody on that network is hearing anything tonight.';MISSIONS[18].story='Across the border the ledger turns out to be a map. The network is run from the mountains, and its ears are a station above the snowline.';MISSIONS[18].after='The station is dark. Its last message named a meeting on the lake below.';MISSIONS[19].story='Two of the men who give the orders are meeting tonight on the ice, where they think nobody can get close.';MISSIONS[19].after='Neither of them will give another order. What is left of the network needs fuel to move.';MISSIONS[20].story='Without its lieutenants the column is pulling back up the valley, and it cannot go anywhere without the depot.';MISSIONS[20].after='The depot is burning. On the radio they are talking about the two prisoners at the top camp.';MISSIONS[21].story='They took two of your people when the border run went wrong. They are still alive, at the top of the mountain road.';MISSIONS[21].after='Both of them are out. The column has one road left, and it goes through the pass.';MISSIONS[22].story='One pass, one column, and three charges somebody set in the cliff a long time ago. This is where the Dustline ends.';MISSIONS[22].after='The snow has settled. There is nobody left to follow you home.';MISSIONS[17].story='With the masts down the network is blind, so its ledger is leaving by road: one car, two outriders, and a helicopter waiting at the end of the track.';MISSIONS[17].after='The ledger is in your pack. Every name in it now has a reason to find you.';MISSIONS[16].story='They know who has the ledger. Every gun they have left is on the highway behind you, and the border is the only place they cannot follow.';MISSIONS[16].after='They stopped at the line. For the first time in weeks nobody is behind you.';
 MISSIONS[TRAIN].story='Before the first contract, a morning on the range.';MISSIONS[HOLDI].story='No story here. Only the hill, and how long you can keep it.';
-function kitUI(){const c=career(),r=rankOf(c),nx=RANKS[r+1],lo=RANKS[r][1];$('kit').innerHTML=`<div class="kh"><b>${RANKS[r][0]}</b><span>${fmN(c)} career points${nx?' · '+fmN(nx[1]-c)+' to '+nx[0]:''}${STOK?'':' · Progress cannot be saved in this view. Open the game from its own page to keep it.'}</span>${SET.gearAll||r<5?`<button class="kq" id="kgall">${SET.gearAll?'All gear unlocked · switch to earning by rank':'Unlock all gear'}</button>`:''}</div><div class="kbar"><i style="width:${nx?Math.round((c-lo)/(nx[1]-lo)*100):100}%"></i></div><div class="kl">`+GEAR.map(g=>{const un=!!SET.gearAll||r>=g.r,on=un&&(SET.kit||{})[g.k]!==0;return`<button class="kg ${un?on?'on':'off':'lk'}" data-k="${g.k}"${un?'':' disabled'}><b>${g.n}</b><span>${g.d}</span><em>${un?on?'Equipped':'Left behind':'Unlocks at '+RANKS[g.r][0]}</em></button>`;}).join('')+'</div>'
- +ARMSEL.map((L,q)=>`<div class="kw"><b>${q?'Close gun':'Long gun'}</b>`+L.map(k=>{const on=((SET.arm||{})[q]||L[0])===k;return`<button class="ka ${on?'on':''}" data-q="${q}" data-a="${k}"><b>${ARMS[k].n}</b><span>${ARMS[k].d}</span></button>`;}).join('')+'</div>').join('')+attUI();}
+function kitUI(){const c=career(),r=rankOf(c),nx=RANKS[r+1],lo=RANKS[r][1],pc=nx?Math.round((c-lo)/(nx[1]-lo)*100):100,rk=`<b>${RANKS[r][0]}</b><span>${fmN(c)} career points${nx?', '+fmN(nx[1]-c)+' to '+nx[0]:''}</span>`,bar=`<div class="kbar"><i style="width:${pc}%"></i></div>`;
+ $('mrank').innerHTML=rk+bar+(STOK?'':'<em>Progress cannot be saved in this view. Open the game from its own page to keep it.</em>');
+ // weapons: one column for each slot
+ $('p-wp').innerHTML=ARMSEL.map((L,q)=>`<div class="kc"><h4>${q?'Close gun':'Long gun'}</h4>`+L.map(k=>{const on=((SET.arm||{})[q]||L[0])===k;return`<button class="ka ${on?'on':''}" data-q="${q}" data-a="${k}"><b>${ARMS[k].n}</b><span>${ARMS[k].d}</span><em>${on?'Carried':'Choose'}</em></button>`;}).join('')+'</div>').join('')+`<div class="kc"><h4>Sidearm</h4><div class="ka on fix"><b>${ARMS.pistol.n}</b><span>${ARMS.pistol.d}</span><em>Always carried</em></div></div>`;
+ $('p-md').innerHTML=attUI();
+ $('p-gr').innerHTML=`<div class="kh">${rk}${SET.gearAll||r<5?`<button class="kq" id="kgall">${SET.gearAll?'All gear unlocked. Switch to earning by rank':'Unlock all gear'}</button>`:''}</div>${bar}<div class="kl">`+GEAR.map(g=>{const un=!!SET.gearAll||r>=g.r,on=un&&(SET.kit||{})[g.k]!==0;return`<button class="kg ${un?on?'on':'off':'lk'}" data-k="${g.k}"${un?'':' disabled'}><b>${g.n}</b><span>${g.d}</span><em>${un?on?'Equipped':'Left behind':'Unlocks at '+RANKS[g.r][0]}</em></button>`;}).join('')+'</div>';}
 function drawSketch(){const c=$('msk');if(!c||!CFG||!KEYP)return;const x=c.getContext('2d'),Wd=c.width,Hd=c.height;x.fillStyle='#d8c9a4';x.fillRect(0,0,Wd,Hd);let q=5+MI*13;const r=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<220;i++){x.fillStyle=`rgba(90,70,40,${r()*.07})`;x.fillRect(r()*Wd,r()*Hd,2+r()*3,2);}
  const PT=[[CFG.start.x,CFG.start.z],[EX.x,EX.z],...CFG.spawns.flatMap(q=>q.path?q.path.map(w=>[w[0],w[1]]):q.x===undefined?[]:[[q.x,q.z]]),...CFG.crates.map(c=>[c[0],c[1]]),...(CFG.host||[]).map(h=>[h.x===undefined?h[0]:h.x,h.z===undefined?h[1]:h.z]),...(CFG.charges||[]).map(c=>[c[0],c[1]])];if(CFG.alarm)PT.push([CFG.alarm.x,CFG.alarm.z]);
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const[px,pz]of PT){if(Math.abs(px)>BOUND||Math.abs(pz)>BOUND)continue;x0=Math.min(x0,px);x1=Math.max(x1,px);z0=Math.min(z0,pz);z1=Math.max(z1,pz);}if(x0>x1)return;
@@ -2912,7 +2985,7 @@ const PERKS=[{k:'hp',n:'Field dressing',d:'A quarter more health',f:()=>{P.max=M
  {k:'drone',n:'Spare cells',d:'The drone flies twice as long',f:()=>{DR.bat*=2;}},
  {k:'quiet',n:'Soft soles',d:'Guards are slower to notice you',f:()=>{P.sneak=.7;}}];
 function runStart(){const pool=ORDER.filter(i=>isOpen(i));if(pool.length<2){say('Open at least two contracts first',2);return;}for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
- dailyOn=false;RUN={list:pool.slice(0,5),i:0,perks:[],score:0,last:0};load(RUN.list[0]);play();say(`Run: contract 1 of ${RUN.list.length}. ${MS.name}`,4);}
+ dailyOn=false;RUN={list:pool.slice(0,5),i:0,perks:[],score:0,last:0};deploy(RUN.list[0],()=>say(`Run: contract 1 of ${RUN.list.length}. ${MS.name}`,4));}
 function runPerks(){if(RUN)RUN.perks.forEach(k=>{const p=PERKS.find(q=>q.k===k);if(p)p.f();});}
 function runSave(v){if(v>runBest){runBest=v;try{localStorage.setItem('dustline-run1',String(v));}catch(e){}return true;}return false;}
 function runAfter(win){const el=$('erun');$('again').hidden=!!RUN;if(!RUN){el.innerHTML='';return;}$('next').hidden=true;const n=RUN.list.length;
@@ -2923,7 +2996,7 @@ function runAfter(win){const el=$('erun');$('again').hidden=!!RUN;if(!RUN){el.in
  el.innerHTML=`<h3>Run: ${RUN.i} of ${n} done · score ${fmN(RUN.score)}</h3><p>Pick one upgrade for the rest of the run. Next: ${MISSIONS[RUN.list[RUN.i]].name}.</p><div class="rp">`+left.slice(0,3).map(p=>`<button class="ka" data-p="${p.k}"><b>${p.n}</b><span>${p.d}</span></button>`).join('')+'</div>';}
 // ---------- loop ----------
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);{const w=MOB&&(state==='play'||editing);if(tcEl.hidden===w)tcEl.hidden=!w;}fpsWatch(now-last);if(BENCH)benchTick(now-last);const rdt=Math.max(.001,Math.min(.05,(now-last)/1000)),dt=rdt*(kc&&state==='play'?.16:SLO>0&&state==='play'?(SLO-=rdt,.2):1);last=now;tNow+=dt;
+function loop(now){requestAnimationFrame(loop);if(mnOn!==(state==='menu')){mnOn=state==='menu';document.body.classList.toggle('mn',mnOn);}{const w=MOB&&(state==='play'||editing);if(tcEl.hidden===w)tcEl.hidden=!w;}fpsWatch(now-last);if(BENCH)benchTick(now-last);const rdt=Math.max(.001,Math.min(.05,(now-last)/1000)),dt=rdt*(kc&&state==='play'?.16:SLO>0&&state==='play'?(SLO-=rdt,.2):1);last=now;tNow+=dt;
  if(smoke){smoke.material.opacity=(.22+Math.sin(tNow*2)*.08)*Math.max(0,Math.min(1,(Math.hypot(camera.position.x-EX.x,camera.position.z-EX.z)-3.5)/6));smoke.scale.x=smoke.scale.z=1+Math.sin(tNow*1.3)*.08;}
  if(state==='play'){stats.t+=dt;
   if(convoy&&!convoy.halted){if(convoy.t>0){convoy.t-=dt;if(convoy.t<=0)say('The convoy is entering the canyon from the west',3.5);}
@@ -2950,19 +3023,41 @@ function loop(now){requestAnimationFrame(loop);{const w=MOB&&(state==='play'||ed
  for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;const k=f.t/f.life;
   if(f.k==='puff'){f.m.scale.setScalar(f.s*(1+k*2.2));f.m.material.opacity=f.op*(1-k);if(f.v)f.m.position.addScaledVector(f.v,dt);}else if(f.k==='flash')f.m.material.opacity=1-k;else if(f.k==='blast'){f.m.scale.setScalar(1+k*6);f.m.material.opacity=.85*(1-k);}else if(f.k==='shell'){f.v.y-=12*dt;f.m.position.addScaledVector(f.v,dt);f.m.rotation.x+=dt*16;f.m.material.opacity=k>.7?(1-k)/.3:1;}else f.m.material.opacity=.8*(1-k);
   if(k>=1){drop(f.m);fx.splice(i,1);}}
- if(P){updCamera();droneCam();const tx=Math.round(P.x/8)*8,tz=Math.round(P.z/8)*8;sun.target.position.set(tx,0,tz);sun.position.set(tx+sunOff.x,sunOff.y,tz+sunOff.z);}grassT.value=tNow;skyG.position.copy(camera.position);updDust(dt);if(FP())updVM(Math.min(.05,dt||.016));if(state==='play'&&!kc){wxTick(Math.min(.05,dt||0));introTick(Math.min(.05,dt||0));}drawFrame();emk();musTick(rdt);padTick(rdt);}
+ if(P){updCamera();droneCam();const tx=Math.round(P.x/8)*8,tz=Math.round(P.z/8)*8;sun.target.position.set(tx,0,tz);sun.position.set(tx+sunOff.x,sunOff.y,tz+sunOff.z);}grassT.value=tNow;skyG.position.copy(camera.position);updDust(dt);if(FP())updVM(Math.min(.05,dt||.016));if(state==='play'&&!kc){wxTick(Math.min(.05,dt||0));introTick(Math.min(.05,dt||0));}else if(state==='menu'&&WX.kind==='rain'){rainFall(Math.min(.05,dt||0));rain.visible=true;}drawFrame();emk();musTick(rdt);padTick(rdt);}
 
 // ---------- menu + input ----------
-let pick=0;
-function menu(){if(NV||thOn||DR.on){NV=0;TH=0;DR.on=false;if(thOn)thermalSet(false);if(MS)visFx();}const st=i=>'★'.repeat(best[i]||0)+'☆'.repeat(3-(best[i]||0)),row=(i,r,x)=>`<button class="ms${x||''}${isOpen(i)?'':' lock'}${!dailyOn&&i===pick?' sel':''}" data-i="${i}"><i>${isOpen(i)?r:'Locked'}</i><b>${MISSIONS[i].name}</b><span>${MISSIONS[i].tag}</span></button>`,db=scores['d'+DAILY.key],hw=scores['w'+diff];
- $('mlist').innerHTML=row(TRAIN,st(TRAIN),' wide')+ORDER.map(i=>(i===18?'<div class="mh">Second campaign · Cold Front</div>':i===23?'<div class="mh">Duel</div>':'')+row(i,st(i))).join('')+row(HOLDI,hw?'Best wave '+hw:'No run yet')+`<button class="ms dly${dailyOn?' sel':''}" data-d="1"><i>${db?fmN(db):DAILY.label}</i><b>Daily contract</b><span>${MISSIONS[DAILY.mi].name} · ${DAILY.mods.map(m=>m[0]).join(', ')}</span></button>`+`<button class="ms run" data-r="1"><i>${runBest?'Best '+fmN(runBest):'No run yet'}</i><b>Run</b><span>Five random contracts, one life, an upgrade after each. Starts at once</span></button>`;
+// The menu is a set of pages over the live scene, and none of them scrolls: a home page of bars, then Contracts (a grid of
+// levels in three groups, with the chosen one described beside it), Weapons, Mods and Gear under tabs.
+let mnOn=false,MGUN=0,pick=0,MP='home',MG=0,QUICK=false,prevT=0,LD=0,tipI=Math.random()*8|0;
+const LVG=[['Dustline',()=>[TRAIN].concat(ORDER.slice(0,ORDER.indexOf(18)))],['Cold Front',()=>ORDER.slice(ORDER.indexOf(18),ORDER.indexOf(23))],['Special',()=>[23,HOLDI]]],
+ TIPS=['Bullets take time to arrive and fall on the way. Hold over at distance.','Each site has a red alarm box. Shoot it and nobody can call for help.','In the scope, scroll to zoom and hold Shift to steady your aim.','Press Space twice at a wall or a crate to climb over it.','A thrown stone pulls a guard away from his post.','Markers for the task appear after 90 seconds. Settings can show them from the start.','Crouch while sprinting to slide. Jump during a slide to keep the speed.','Stars open parts in the workshop. Career points open gear.'];
+const grpOf=i=>Math.max(0,LVG.findIndex(g=>g[1]().includes(i)));
+function menuPage(p){if(p)MP=p;const home=MP==='home';$('mhome').hidden=!home;$('mbody').hidden=home;for(const t of['lv','wp','md','gr'])$('p-'+t).hidden=MP!==t;$('mtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.t===MP));}
+function menu(){if(NV||thOn||DR.on){NV=0;TH=0;DR.on=false;if(thOn)thermalSet(false);if(MS)visFx();}
+ const st=i=>{const n=best[i]||0;return'★'.repeat(n)+'<u>'+'★'.repeat(3-n)+'</u>';},num=i=>i===TRAIN?'T':i===HOLDI?'H':String(ORDER.indexOf(i)+1).padStart(2,'0'),
+  row=(i,r,t)=>`<button class="ms${isOpen(i)?'':' lock'}${!dailyOn&&i===pick?' sel':''}" data-i="${i}"><em>${num(i)}</em><b>${MISSIONS[i].name}</b><span>${MISSIONS[i].tag}</span><i${t||!isOpen(i)?' class="tx"':''}>${isOpen(i)?r:'Locked'}</i></button>`,db=scores['d'+DAILY.key],hw=scores['w'+diff];
+ $('mgrp').innerHTML=LVG.map((g,k)=>{const L=k<2?g[1]():[],got=L.reduce((a,i)=>a+(best[i]||0),0);return`<button class="mg${k===MG?' sel':''}" data-g="${k}">${g[0]}${k<2?`<span>${got} of ${L.length*3} stars</span>`:''}</button>`;}).join('');
+ // every level is in the page; only the chosen group shows
+ $('mlist').innerHTML=LVG.map((g,k)=>`<div class="lg${k===2?' sp':''}"${k===MG?'':' hidden'}>`+(k<2?g[1]().map(i=>row(i,st(i))).join(''):row(23,st(23))+row(HOLDI,hw?'Best wave '+hw:'No run yet',1)+`<button class="ms dly${dailyOn?' sel':''}" data-d="1"><em>D</em><b>Daily contract</b><span>${MISSIONS[DAILY.mi].name}, with ${DAILY.mods.map(m=>m[0]).join(' and ')}</span><i class="tx">${db?fmN(db):DAILY.label}</i></button>`+`<button class="ms run" data-r="1"><em>R</em><b>Run</b><span>Five random contracts, one life, an upgrade after each. Starts at once</span><i class="tx">${runBest?'Best '+fmN(runBest):'No run yet'}</i></button>`)+'</div>').join('');
  $('dlist').innerHTML=DIFFS.map((d,i)=>`<button class="df${i===diff?' sel':''}" data-i="${i}">${d.n}</button>`).join('');
+ $('mname').textContent=dailyOn?'Daily contract':MISSIONS[pick].name;$('mtag').innerHTML=(dailyOn?MISSIONS[pick].name+', '+DAILY.label:MISSIONS[pick].tag)+(dailyOn||pick===HOLDI?'':`<i>${st(pick)}</i>`);$('mpick').textContent=(dailyOn?'Daily contract':MISSIONS[pick].name)+', '+(dailyOn?'Regular':DIFFS[diff].n);
  $('mbrief').textContent=dailyOn?`Daily contract for ${DAILY.label}: ${MISSIONS[pick].name}, with ${DAILY.mods.map(m=>m[0]+' ('+m[1]+')').join(' and ')}. Difficulty is fixed at Regular and the score counts one and a half times. ${db?'Best today: '+fmN(db)+'. ':''}`+tk(MISSIONS[pick].brief):tk(MISSIONS[pick].brief)+' '+DIFFS[diff].n+': '+DIFFS[diff].d+(scores[pick+'-'+diff]?' Best score: '+fmN(scores[pick+'-'+diff])+'.':'');$('dlist').style.opacity=dailyOn?.35:1;
- const lk=!dailyOn&&!isOpen(pick);$('go').disabled=lk;$('mstory').textContent=dailyOn?'':MISSIONS[pick].story||'';if(lk)$('mbrief').textContent=pick===HOLDI?'Locked. Finish Last Stand to open the Holdout.':`Locked. Finish ${MISSIONS[ORDER[Math.max(0,ORDER.indexOf(pick)-1)]].name} first, or set Contracts to All open in Settings.`;kitUI();drawSketch();}
-$('kit').onclick=e=>{if(e.target.closest('#kgall')){SET.gearAll=SET.gearAll?0:1;saveSet();kitUI();return;}const wt=e.target.closest('.kt');if(wt){if(!wt.disabled){attToggle(wt.dataset.g,wt.dataset.t);saveSet();kitUI();}return;}const wa=e.target.closest('.ka');if(wa){SET.arm=SET.arm||{};SET.arm[wa.dataset.q]=wa.dataset.a;saveSet();kitUI();return;}const b=e.target.closest('.kg');if(!b||b.disabled)return;const k=b.dataset.k;SET.kit=SET.kit||{};SET.kit[k]=SET.kit[k]===0?1:0;saveSet();kitUI();};
+ const lk=!dailyOn&&!isOpen(pick);$('go').disabled=lk;$('mstory').textContent=dailyOn?'':MISSIONS[pick].story||'';if(lk)$('mbrief').textContent=pick===HOLDI?'Locked. Finish Last Stand to open the Holdout.':`Locked. Finish ${MISSIONS[ORDER[Math.max(0,ORDER.indexOf(pick)-1)]].name} first, or set Contracts to All open in Settings.`;kitUI();drawSketch();$('msk').classList.toggle('old',pick!==MI);menuPage();}
+// Choosing a level shows its map behind the menu. The map is built a moment after the last choice, so stepping through
+// the grid stays quick, and a note in the footer says when it is being built.
+function preview(){clearTimeout(prevT);if(QUICK){load(pick);drawSketch();$('msk').classList.remove('old');return;}$('mbusy').hidden=false;const id=++LD;prevT=setTimeout(()=>{if(id!==LD||state!=='menu')return;load(pick);$('mbusy').hidden=true;drawSketch();$('msk').classList.remove('old');},320);}
+// The loading screen. It goes up before a map is built, stays while the first frames are drawn (shaders are compiled and
+// the still scenery is batched in those frames), and comes down as play starts. The mouse is asked for inside the click.
+function loadScr(name,tag,build,start){clearTimeout(prevT);$('mbusy').hidden=true;const L=$('load'),id=++LD;$('ldn').textContent=name;$('ldt').textContent=tag;$('ldp').textContent=TIPS[tipI++%TIPS.length];L.classList.remove('out');L.hidden=false;
+ if(start&&!MOB&&!PAD.on&&performance.now()-escT>1350)lock();
+ const down=()=>{L.classList.add('out');setTimeout(()=>{if(id===LD)L.hidden=true;},280);};
+ requestAnimationFrame(()=>setTimeout(()=>{if(id!==LD)return;build();let n=0;const t0=performance.now(),k=()=>{if(id!==LD)return;if(++n<10&&performance.now()-t0<1200){requestAnimationFrame(k);return;}if(start)start();const t1=performance.now(),h=()=>{if(id!==LD)return;if(!start||state==='play'||performance.now()-t1>1700)down();else requestAnimationFrame(h);};h();};requestAnimationFrame(k);},0));}
+function deploy(i,after){const st=()=>{play();if(after)after();};if(QUICK){load(i);st();return;}loadScr(MISSIONS[i].name,MISSIONS[i].tag,()=>load(i),st);}
+$('kit').onclick=e=>{const mq=e.target.closest('.mg');if(mq){MGUN=+mq.dataset.q;kitUI();return;}if(e.target.closest('#kgall')){SET.gearAll=SET.gearAll?0:1;saveSet();kitUI();return;}const wt=e.target.closest('.kt');if(wt){if(!wt.disabled){attToggle(wt.dataset.g,wt.dataset.t);saveSet();kitUI();}return;}const wa=e.target.closest('.ka');if(wa){SET.arm=SET.arm||{};SET.arm[wa.dataset.q]=wa.dataset.a;saveSet();kitUI();return;}const b=e.target.closest('.kg');if(!b||b.disabled)return;const k=b.dataset.k;SET.kit=SET.kit||{};SET.kit[k]=SET.kit[k]===0?1:0;saveSet();kitUI();};
 $('dlist').onclick=e=>{const b=e.target.closest('.df');if(!b)return;diff=+b.dataset.i;try{localStorage.setItem('dustline-diff3',diff);}catch(e){}menu();};
-$('mlist').onclick=e=>{const b=e.target.closest('.ms');if(!b)return;if(b.dataset.r){runStart();return;}const d=!!b.dataset.d,ch=d!==dailyOn;dailyOn=d;pick=d?DAILY.mi:+b.dataset.i;menu();if(pick!==MI||ch)load(pick);};
-function toMenu(){clearTimeout(resT);$('resume').textContent='Resume';RUN=null;$('again').hidden=false;stopAmb();state='menu';try{document.exitPointerLock();}catch(e){}$('pause').hidden=$('end').hidden=$('ctl').hidden=$('rec').hidden=true;$('menu').hidden=false;pick=MI;menu();}
+$('mlist').onclick=e=>{const b=e.target.closest('.ms');if(!b)return;if(b.dataset.r){runStart();return;}const d=!!b.dataset.d,ch=d!==dailyOn;dailyOn=d;pick=d?DAILY.mi:+b.dataset.i;menu();if(pick!==MI||ch)preview();};
+$('mgrp').onclick=e=>{const b=e.target.closest('.mg');if(!b)return;MG=+b.dataset.g;menu();};$('mtabs').onclick=e=>{const b=e.target.closest('button');if(b)menuPage(b.dataset.t);};$('mplay').onclick=()=>menuPage('lv');$('mload').onclick=()=>menuPage('wp');$('mback').onclick=()=>menuPage('home');
+function toMenu(){clearTimeout(resT);$('resume').textContent='Resume';RUN=null;$('again').hidden=false;stopAmb();state='menu';try{document.exitPointerLock();}catch(e){}$('pause').hidden=$('end').hidden=$('ctl').hidden=$('rec').hidden=true;$('menu').hidden=false;pick=MI;if(MP!=='home')MP='lv';MG=dailyOn?2:grpOf(pick);menu();}
 // Mouse lock. Chrome refuses a new lock for 1.25 seconds after the player leaves one with Esc, even from a click. A resume
 // inside that window waits on the pause screen and locks as soon as the browser allows it. A lock refused for any other
 // reason, once this browser has shown it can lock, also holds on the pause screen: play never carries on with a loose cursor.
@@ -2980,9 +3075,9 @@ function play(){audio();clearTimeout(resT);const wait=MOB||PAD.on||!everLk?0:esc
  $('resume').textContent='Resume';$('menu').hidden=$('pause').hidden=$('end').hidden=true;state='play';last=performance.now();startAmb();
  // if the browser neither grants nor refuses, treat it as refused
  if(!MOB){clearTimeout(lockRe);lockRe=setTimeout(()=>{if(state==='play'&&!locked&&!fallback)lockFail();},1500);lockT=0;lock();}}
-$('go').onclick=()=>{if(!dailyOn&&!isOpen(pick))return;load(pick);play();};$('resume').onclick=play;
-$('restart').onclick=$('again').onclick=()=>{if(RUN){toMenu();return;}load(MI);play();};$('erun').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!RUN)return;RUN.perks.push(b.dataset.p);load(RUN.list[RUN.i]);play();say(`Run: contract ${RUN.i+1} of ${RUN.list.length}. ${MS.name}`,4);};
-$('next').onclick=()=>{load(MI===TRAIN?0:ORDER[ORDER.indexOf(MI)+1]);play();};$('quit').onclick=$('tomenu').onclick=toMenu;
+$('go').onclick=()=>{if(!dailyOn&&!isOpen(pick))return;deploy(pick);};$('resume').onclick=play;
+$('restart').onclick=$('again').onclick=()=>{if(RUN){toMenu();return;}deploy(MI);};$('erun').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!RUN)return;RUN.perks.push(b.dataset.p);deploy(RUN.list[RUN.i],()=>say(`Run: contract ${RUN.i+1} of ${RUN.list.length}. ${MS.name}`,4));};
+$('next').onclick=()=>deploy(MI===TRAIN?0:ORDER[ORDER.indexOf(MI)+1]);$('quit').onclick=$('tomenu').onclick=toMenu;
 $('snd').onclick=()=>{sndOn=!sndOn;if(master)master.gain.value=sndOn?1:0;$('snd').textContent='Sound: '+(sndOn?'on':'off');};$('kcb').onclick=()=>{kcOn=!kcOn;$('kcb').textContent='Kill cam and slow motion: '+(kcOn?'on':'off');};
 addEventListener('mousemove',e=>{if(MOB)return;curX=e.clientX;curY=e.clientY;if(state!=='play'||kc||!(locked||fallback))return;const s=.0022*(camera.fov/70)*SET.sens;P.yaw-=e.movementX*s;P.pitch=Math.max(-1.35,Math.min(1.2,P.pitch-e.movementY*s*(SET.inv?-1:1)));});
 cv.addEventListener('mousedown',e=>{if(state!=='play'||MOB)return;if(!locked){lock();if(!fallback)return;}if(kc){kc=null;return;}if(e.button===0){mDown=true;fire();}if(e.button===2&&W[P.w].zoom)P.scoped=true;});
@@ -2991,6 +3086,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();const z=W[P.w].zoom;if(state==='play'&&P.scoped&&z)P.zi=Math.max(0,Math.min(z.length-1,P.zi+(e.deltaY<0?1:-1)));},{passive:false});
 addEventListener('keydown',e=>{if(bindWait){e.preventDefault();e.stopPropagation();const a=bindWait;bindWait=null;if(e.code!=='Escape')bindKey(a,e.code);keysUI();return;}
  if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();const c=kmap(e.code);keys[c]=true;if(e.code==='ShiftRight'&&!REV.ShiftRight)keys.ShiftLeft=true;
+ if(e.code==='Escape'&&state==='menu'&&MP!=='home'&&!$('menu').hidden&&$('load').hidden){menuPage('home');return;}
  if(state!=='play'||e.repeat||kc)return;if(DR.on){if(c==='Digit4'||c==='KeyF')droneBack('Drone recalled');return;}if(CFG.onKey)CFG.onKey(c);
  if(c==='KeyR')reload();else if(c==='KeyT')throwS();else if(c==='KeyE')useE();else if(c==='KeyQ'){if(P.drag);else if(W[P.w].zoom)P.scoped=!P.scoped;else say('The pistol has no scope',1.5);}
  else if(c==='KeyC')P.slReq=true;else if(c==='KeyG')throwG();
@@ -3038,7 +3134,7 @@ $('sbench').onclick=benchStart;$('bench').onclick=()=>benchEnd(true);
 function setDev(m,user){MOB=!!m;SET.dev=MOB?1:0;document.body.classList.toggle('mob',MOB);applyGfx();layTC();$('ptxt').textContent=MOB?'Tap resume to continue.':'Click resume to recapture the mouse.';saveSet();
  if(MOB&&touchDev&&user){try{const el=document.documentElement,p=el.requestFullscreen&&el.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}}
 function showTitle(){state='title';document.body.classList.add('title');$('menu').hidden=$('pause').hidden=$('end').hidden=$('ctl').hidden=true;$('title').hidden=false;const sug=SET.dev<0?(touchDev?1:0):SET.dev;document.querySelectorAll('.dv').forEach(b=>{const on=+b.dataset.m===sug;b.classList.toggle('sug',on);b.firstElementChild.textContent=on?(SET.dev<0?'Detected':'Last used'):'';});if(MI!==8)load(8);}
-document.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{audio();setDev(+b.dataset.m,true);document.body.classList.remove('title');$('title').hidden=true;dailyOn=false;load(best.some(v=>v)?0:TRAIN);toMenu();});
+document.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{audio();setDev(+b.dataset.m,true);document.body.classList.remove('title');$('title').hidden=true;dailyOn=false;MP='home';const go=()=>{load(best.some(v=>v)?0:TRAIN);toMenu();};if(QUICK)go();else loadScr('Dustline','Getting ready',go);});
 function syncCtl(){const seg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));seg('sdev',MOB?1:0);seg('sinv',SET.inv);seg('sgfx',SET.gfx<0?-1:SET.gfx);seg('sfps',SET.fps?1:0);seg('smk',SET.mk||0);seg('smb',SET.mb===0?0:1);seg('shand',SET.hand);seg('sass',SET.assist);seg('smus',SET.mus?1:0);seg('sopen',SET.lock?1:0);seg('sgear',SET.gearAll?1:0);seg('scb',SET.cb?1:0);$('benchr').textContent=SET.bench||'';$('benchr').hidden=!SET.bench;
  const sv=MOB?SET.tsens:SET.sens;$('ssens').value=sv;$('osens').textContent=sv.toFixed(2);$('ssize').value=SET.size;$('osize').textContent=Math.round(SET.size*100)+'%';$('sfov').value=baseFov();$('ofov').textContent=baseFov()+'°';$('mset').hidden=!MOB;$('keys').hidden=$('kxtra').hidden=MOB;if(!MOB)keysUI();}
 function openCtl(from){if(from)ctlBack=from;$('menu').hidden=$('pause').hidden=true;$('ctl').hidden=false;syncCtl();}
@@ -3099,6 +3195,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='p
 addEventListener('resize',layTC);
 
 applyCB();layTC();showTitle();requestAnimationFrame(loop);
+// the first loading screen comes down once a frame has been drawn
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(LD)return;$('load').classList.add('out');setTimeout(()=>{if(!LD)$('load').hidden=true;},280);}));
 }
 </script>
 </body>

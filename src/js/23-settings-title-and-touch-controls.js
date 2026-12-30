@@ -34,7 +34,7 @@ $('sbench').onclick=benchStart;$('bench').onclick=()=>benchEnd(true);
 function setDev(m,user){MOB=!!m;SET.dev=MOB?1:0;document.body.classList.toggle('mob',MOB);applyGfx();layTC();$('ptxt').textContent=MOB?'Tap resume to continue.':'Click resume to recapture the mouse.';saveSet();
  if(MOB&&touchDev&&user){try{const el=document.documentElement,p=el.requestFullscreen&&el.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}}
 function showTitle(){state='title';document.body.classList.add('title');$('menu').hidden=$('pause').hidden=$('end').hidden=$('ctl').hidden=true;$('title').hidden=false;const sug=SET.dev<0?(touchDev?1:0):SET.dev;document.querySelectorAll('.dv').forEach(b=>{const on=+b.dataset.m===sug;b.classList.toggle('sug',on);b.firstElementChild.textContent=on?(SET.dev<0?'Detected':'Last used'):'';});if(MI!==8)load(8);}
-document.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{audio();setDev(+b.dataset.m,true);document.body.classList.remove('title');$('title').hidden=true;dailyOn=false;load(best.some(v=>v)?0:TRAIN);toMenu();});
+document.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{audio();setDev(+b.dataset.m,true);document.body.classList.remove('title');$('title').hidden=true;dailyOn=false;MP='home';const go=()=>{load(best.some(v=>v)?0:TRAIN);toMenu();};if(QUICK)go();else loadScr('Dustline','Getting ready',go);});
 function syncCtl(){const seg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));seg('sdev',MOB?1:0);seg('sinv',SET.inv);seg('sgfx',SET.gfx<0?-1:SET.gfx);seg('sfps',SET.fps?1:0);seg('smk',SET.mk||0);seg('smb',SET.mb===0?0:1);seg('shand',SET.hand);seg('sass',SET.assist);seg('smus',SET.mus?1:0);seg('sopen',SET.lock?1:0);seg('sgear',SET.gearAll?1:0);seg('scb',SET.cb?1:0);$('benchr').textContent=SET.bench||'';$('benchr').hidden=!SET.bench;
  const sv=MOB?SET.tsens:SET.sens;$('ssens').value=sv;$('osens').textContent=sv.toFixed(2);$('ssize').value=SET.size;$('osize').textContent=Math.round(SET.size*100)+'%';$('sfov').value=baseFov();$('ofov').textContent=baseFov()+'°';$('mset').hidden=!MOB;$('keys').hidden=$('kxtra').hidden=MOB;if(!MOB)keysUI();}
 function openCtl(from){if(from)ctlBack=from;$('menu').hidden=$('pause').hidden=true;$('ctl').hidden=false;syncCtl();}
@@ -95,4 +95,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='p
 addEventListener('resize',layTC);
 
 applyCB();layTC();showTitle();requestAnimationFrame(loop);
+// the first loading screen comes down once a frame has been drawn
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(LD)return;$('load').classList.add('out');setTimeout(()=>{if(!LD)$('load').hidden=true;},280);}));
 }

@@ -35,6 +35,7 @@
 <div class="hud" id="fps"></div>
 <div class="hud" id="inv"></div>
 
+<div id="load"><div><b id="ldn">Dustline</b><span id="ldt">Loading</span><i></i><p id="ldp"></p></div></div>
 <div class="screen" id="title"><div class="tt">
 <div class="kick">Ten contracts. One rifle.</div>
 <h1>Dustline</h1>
@@ -46,14 +47,20 @@
 <p class="note" style="margin-top:12px">You can switch later under Settings.</p>
 </div></div>
 
-<div class="screen" id="menu" hidden><div class="card">
-<h1>Dustline</h1>
-<p>Twelve contracts, a training course, an endless holdout and a daily contract. Work from range, stay unseen, get out. Bullets take time to arrive and fall on the way, so hold over at distance. Each site has a red alarm box: shoot it and nobody can call for help.</p>
-<div id="mlist"></div>
-<div id="dlist"></div>
-<div id="kit"></div><div id="brf"><div><p id="mstory"></p><p id="mbrief"></p></div><canvas id="msk" width="480" height="360"></canvas></div>
-<button class="b" id="go">Deploy</button><button class="b alt" id="keysb">Settings and controls</button><button class="b alt" id="recb">Service record</button><button class="b alt" id="todev">Change device</button>
-</div></div>
+<div class="screen" id="menu" hidden>
+<div class="mp" id="mhome">
+<div class="logo"><h1>Dustline</h1><i></i><p>Work from range, stay unseen, get out.</p></div>
+<nav class="bars"><button class="bar" id="mplay">Play</button><button class="bar" id="mload">Loadout</button><button class="bar" id="recb">Service record</button><button class="bar" id="keysb">Settings</button><button class="bar" id="todev">Change device</button></nav>
+<div id="mrank"></div>
+</div>
+<div class="mp" id="mbody" hidden>
+<header><button class="bk" id="mback">Back</button><nav id="mtabs"><button data-t="lv">Contracts</button><button data-t="wp">Weapons</button><button data-t="md">Mods</button><button data-t="gr">Gear</button></nav><b class="wm">Dustline</b></header>
+<section id="p-lv"><div class="lv"><div id="mgrp"></div><div id="mlist"></div></div>
+<aside id="brf"><div class="bh"><h3 id="mname"></h3><span id="mtag"></span></div><div class="bt"><div><p id="mstory"></p><p id="mbrief"></p></div><canvas id="msk" width="480" height="360"></canvas></div><div id="dlist"></div></aside></section>
+<div id="kit"><section id="p-wp"></section><section id="p-md"></section><section id="p-gr"></section></div>
+<footer><span id="mpick"></span><i id="mbusy" hidden>Loading the map</i><button class="b" id="go">Deploy</button></footer>
+</div>
+</div>
 
 <div class="screen" id="rec" hidden><div class="card">
 <h2>Service record</h2><h1 id="rrank"></h1>

@@ -25,7 +25,7 @@ def game(width=1000,height=600,mobile=False):
         finally: b.close()
 
 def start(pg,mission,difficulty=1,wait=900):
-    pg.click('.df[data-i="%d"]'%difficulty);pg.click('.ms[data-i="%d"]'%mission);pg.click('#go');pg.wait_for_timeout(wait)
+    pg.dispatch_event('.df[data-i="%d"]'%difficulty,'click');pg.dispatch_event('.ms[data-i="%d"]'%mission,'click');pg.dispatch_event('#go','click');pg.wait_for_timeout(wait)
 
 def quit_contract(pg):
     pg.evaluate(QUIT);pg.wait_for_timeout(250)

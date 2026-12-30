@@ -76,7 +76,7 @@ const PERKS=[{k:'hp',n:'Field dressing',d:'A quarter more health',f:()=>{P.max=M
  {k:'drone',n:'Spare cells',d:'The drone flies twice as long',f:()=>{DR.bat*=2;}},
  {k:'quiet',n:'Soft soles',d:'Guards are slower to notice you',f:()=>{P.sneak=.7;}}];
 function runStart(){const pool=ORDER.filter(i=>isOpen(i));if(pool.length<2){say('Open at least two contracts first',2);return;}for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]];}
- dailyOn=false;RUN={list:pool.slice(0,5),i:0,perks:[],score:0,last:0};load(RUN.list[0]);play();say(`Run: contract 1 of ${RUN.list.length}. ${MS.name}`,4);}
+ dailyOn=false;RUN={list:pool.slice(0,5),i:0,perks:[],score:0,last:0};deploy(RUN.list[0],()=>say(`Run: contract 1 of ${RUN.list.length}. ${MS.name}`,4));}
 function runPerks(){if(RUN)RUN.perks.forEach(k=>{const p=PERKS.find(q=>q.k===k);if(p)p.f();});}
 function runSave(v){if(v>runBest){runBest=v;try{localStorage.setItem('dustline-run1',String(v));}catch(e){}return true;}return false;}
 function runAfter(win){const el=$('erun');$('again').hidden=!!RUN;if(!RUN){el.innerHTML='';return;}$('next').hidden=true;const n=RUN.list.length;
