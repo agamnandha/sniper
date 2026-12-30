@@ -751,7 +751,66 @@ MISSIONS.push({name:'Cable Station',tag:'Listening post, snow',par:420,amb:[480,
  {name:'Powder Keg',tag:'Fuel depot, snow',par:300,amb:[480,.06],snow:true,build:buildDepot,ty:{heavy:2},grade:'saturate(1.08) contrast(1.08) brightness(1.03)',cloth:0xcfd5da,brief:'Their trucks run on three fuel dumps in the valley below you. Each dump is a tank with a row of drums beside it. A rifle round sets a drum off at once and the drums next to it follow; a lighter round only starts it burning. When every drum at a dump has gone, the tank goes too. Destroy all three and get back to the flare. It can be done with three rounds.',env:{top:0x7b9cc0,cloud:0xf2f5f8,dust:0xffffff,sky:0xdde7f0,fog:[90,380],hemi:[0xeef4ff,0x8fa2bc,.9],sun:[0xfff0d8,.62,-80,90,90]}},
  {name:'Snowline',tag:'Mountain road, snow',par:300,amb:[480,.06],snow:true,build:buildSnowline,grade:'saturate(1.08) contrast(1.08) brightness(1.03)',cloth:0xcfd5da,brief:'Two of your people are held in a camp at the top of the mountain road, three hundred metres up from where you stand. There is a jeep and a motorbike here (F to get in). Two roadblocks of crates close the road: break the crates with rifle fire or a grenade, thread the gaps on the bike, or leave the road and go round through the trees. A camera watches the second block. Free both captives and bring them back down to the flare.',env:{top:0x7b9cc0,cloud:0xf2f5f8,dust:0xffffff,sky:0xdde7f0,fog:[90,380],hemi:[0xeef4ff,0x8fa2bc,.9],sun:[0xfff0d8,.62,-80,90,90]}},
  {name:'Avalanche',tag:'High pass, dusk',par:150,amb:[520,.08],snow:true,build:buildAvalanche,grade:'saturate(1.12) contrast(1.1)',cloth:0xcfd5da,brief:'Everything they have left is climbing the pass toward you. Three charges are already set in the cliff across the valley, but they only arm once the whole column is inside the pass. Hold the hill until then: the steps are the only way up, so put tripwires (5) on them. When the charges turn red, shoot all three with the rifle. They are about a hundred and sixty metres out, so range the scope and watch the wind.',env:{top:0x4a5a8a,cloud:0xffd9c0,dust:0xffffff,sky:0xe8c8b8,fog:[90,380],hemi:[0xffe6d8,0x7a8aa8,.8],sun:[0xffb07a,.7,-110,40,60]}});
-const ORDER=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,17,16,18,19,20,21,22];
+// ---------- Glint: a duel across a ruined mill town ----------
+// One marksman works the row of houses on the far side. He walks from window to window on both floors, so he can be caught
+// crossing a gap. He stands dummies with a steady glint in windows he is not using. And he finds the player by scope flash,
+// by muzzle flash, or by movement in the open. Shooting a dummy tells him where the shot came from.
+function mkDecoy(){const g=new THREE.Group(),L=[[BV(.05,1.5,.05,.01),at4(0,.75,0)],[BV(.5,.07,.08,.01),at4(0,1.36,0)]];deco(L,M(0x5a4630,'wood'),0,0,0,0,g);
+ const j=new THREE.Mesh(BV(.46,.5,.2,.04),M(0x4a463c));j.position.y=1.12;g.add(j);const hd=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),M(0xb9a27c));hd.position.y=1.62;g.add(hd);
+ const hm=new THREE.Mesh(new THREE.SphereGeometry(.2,10,6,0,Math.PI*2,0,Math.PI/2),M(0x2a2a24));hm.position.y=1.66;g.add(hm);
+ const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));g.add(gl);
+ const hit=new THREE.Mesh(new THREE.SphereGeometry(.3,8,6),hitMat),o={g,gl,hit,down:false};hit.userData.decoy=o;hit.position.y=1.55;g.add(hit);solids.push(hit);g.visible=false;world.add(g);return o;}
+function decoyHit(o,pt){if(o.down)return;o.down=true;o.g.rotation.z=.7;o.gl.visible=false;puff(pt,0xb9a27c,.3);hitSnd(4,att(Math.hypot(pt.x-P.x,pt.z-P.z),70),pt);say('A dummy. He marked the shot',3);
+ const e=enemies.find(q=>q.stalk&&q.alive);if(e){e.conf=1;e.fast=1;}}
+function stalkDecoys(e){const N=CFG.nests,free=N.map((n,i)=>i).filter(i=>i!==e.nest&&Math.hypot(N[i].x-N[e.nest].x,N[i].z-N[e.nest].z)>8);
+ CFG.decoys.forEach(o=>{const k=free.splice(Math.random()*free.length|0,1)[0],n=N[k];o.down=false;o.g.rotation.z=0;o.g.position.set(n.x,n.y,n.z+.25);o.g.visible=true;o.gl.visible=true;o.gl.position.set(0,1.5,.5);});}
+function stalkMove(e){const N=CFG.nests,c=N.map((n,i)=>i).filter(i=>i!==e.nest&&!CFG.decoys.some(o=>!o.down&&Math.abs(o.g.position.x-N[i].x)<.1&&Math.abs(o.g.position.y-N[i].y)<.1)),far=c.filter(i=>Math.abs(N[i].x-e.x)>10),pool=far.length&&Math.random()<.7?far:c;
+ e.nest=pool[Math.random()*pool.length|0];e.dm='move';e.mv=0;e.mck=0;e.mx=e.x;e.mz=e.z;e.route=null;e.hidden=false;e.g.visible=true;e.conf*=.5;}
+function updStalk(e,dt){const N=CFG.nests,pc=chest(),eye=new V3(e.x,e.y+1.55,e.z),d=dist(e,P),A=CFG.aim/DF.fire;if(e.ping>0)e.ping-=dt;e.inSight=false;
+ if(e.dm===undefined){e.nest=N.findIndex(n=>n.x===e.x&&n.z===e.z&&n.y===e.y);e.dm='watch';e.t2=8;e.gl=0;e.conf=0;e.mv=0;stalkDecoys(e);}
+ const see=!P.safe&&!inBush()&&los(eye,pc);
+ // what gives the player away: a scope held on him, a muzzle flash, or moving upright in the open
+ {const tx=e.x-P.x,ty=e.y-P.y,tz=e.z-P.z,tl=Math.hypot(tx,ty,tz)||1,cp=Math.cos(P.pitch),fc=(tx*-Math.sin(P.yaw)*cp+ty*Math.sin(P.pitch)+tz*-Math.cos(P.yaw)*cp)/tl;
+  if(see&&P.scoped&&fc>.9)e.gl+=dt;else e.gl=Math.max(0,e.gl-dt*2);
+  if(e.gl>1.2&&e.conf<1){e.conf=1;e.fast=1;if(tNow-(e.told||-99)>14){e.told=tNow;say('He caught your scope flash',2.5);}}
+  if(see&&tNow-(P.shotAt||-9)<.5&&!(P.w===0&&KIT.sup)){e.conf=1;e.fast=1;}
+  if(see&&P.moving>1.5&&!P.crouch)e.conf=Math.min(1,e.conf+dt*(P.moving>6?.9:.45));else if(!see)e.conf=Math.max(0,e.conf-dt*.25);}
+ if(d<12&&Math.abs(e.y-P.y)<4&&!P.safe){e.hidden=false;e.g.visible=true;e.crT=0;e.dm='close';turnTo(e,P.x,P.z,dt*6);e.fireT-=dt;if(e.fireT<=0&&los(eye,pc)){e.fireT=1.1/DF.fire;enemyFire(e);}}
+ else if(e.dm==='close'){e.dm='watch';e.t2=3;}
+ else if(e.dm==='move'){e.crT=0;e.mv+=dt;e.mck+=dt;const n=N[e.nest];let done=navTo(e,n,4.3,dt)&&Math.abs(e.y-n.y)<.5;
+  // if the way is shut he is given the place anyway, as the old marksman was
+  if(e.mck>4){if(Math.hypot(e.x-e.mx,e.z-e.mz)<1.2)done=true;e.mck=0;e.mx=e.x;e.mz=e.z;}
+  if(done||e.mv>40){e.x=n.x;e.y=n.y;e.z=n.z;e.px=e.x;e.pz=e.z;e.route=null;e.yaw=Math.PI;e.dm='settle';e.t2=.7+Math.random();e.hidden=true;e.g.visible=false;stalkDecoys(e);}}
+ else if(e.dm==='settle'){e.crT=1;e.t2-=dt;if(e.t2<=0){e.dm='watch';e.t2=7+Math.random()*6;e.hidden=false;e.g.visible=true;}}
+ else if(e.dm==='watch'){e.crT=0;e.yaw+=wrap(Math.PI+Math.sin(tNow*.5+e.ph)*.5-e.yaw)*Math.min(1,dt*3);e.t2-=dt;
+  if(see&&e.conf>=1){e.dm='aim';e.t2=A*(e.fast?.6:1);e.fast=0;e.ax=P.x;e.az=P.z;}else if(e.t2<=0)stalkMove(e);}
+ else if(e.dm==='aim'){e.crT=0;turnTo(e,P.x,P.z,dt*6);e.t2-=dt;e.inSight=see&&e.t2<A*.5;
+  if(e.t2<=0){if(see){duelShot(e);e.dm='duck';e.t2=.5;e.hidden=true;e.g.visible=false;}else if(e.t2<-1.5){e.dm='watch';e.t2=2+Math.random()*2;e.conf=.5;}}}
+ else if(e.dm==='duck'){e.crT=1;e.t2-=dt;if(e.t2<=0)stalkMove(e);}
+ // a round that comes close sends him down and on to another window
+ if(e.duck>0){e.duck=0;if(e.dm==='watch'||e.dm==='aim'){e.dm='duck';e.t2=.4;e.hidden=true;e.g.visible=false;}}
+ e.cr+=(e.crT-e.cr)*Math.min(1,dt*9);{const d2=Math.hypot(e.x-e.px,e.z-e.pz),sp=dt>0?d2/dt:0;e.px=e.x;e.pz=e.z;e.wp+=d2*4.2/(1+sp*.12);e.amp+=((d2>1e-4?Math.min(.85,.3+sp*.09):0)-e.amp)*Math.min(1,dt*10);}
+ pose(e.h,e.wp,e.amp,e.cr);e.h.gun.rotation.x=e.dm==='aim'?Math.atan2(pc.y-eye.y,d)*.9:e.dm==='move'?-.4:-.2;e.h.gun.rotation.y=e.dm==='move'?.4:0;place(e);
+ // his own scope: a steady flash while he aims, a passing one now and then while he searches
+ const g=e.glint,on=!e.hidden&&(e.dm==='aim'||(e.dm==='watch'&&Math.sin(tNow*1.3+e.ph)>.45));g.visible=on;if(on){g.position.copy(eye).addScaledVector(pc.clone().sub(eye).normalize(),.6);g.scale.setScalar(Math.max(.35,camera.position.distanceTo(g.position)*.011*camera.fov/70)*(e.dm==='aim'?.8+Math.sin(tNow*17)*.2:.55));}
+ for(const o of CFG.decoys)if(o.gl.visible)o.gl.scale.setScalar(Math.max(.3,camera.position.distanceTo(o.g.position)*.009*camera.fov/70));}
+function buildMill(){terrain(0x8f8672);mist(-80,80,-40,40,10,0xd8b89a,.08,1);const PL=[0xa89f8c,0x9c9382,0xb0a692,0x958c7c],posts=[];
+ for(const[bx,bz,c]of[[-48,-52,0],[-16,-57,1],[16,-52,2],[48,-57,3]]){building(bx,bz,12,6,11,PL[c],0);for(const s of[-1,1])for(const y of[0,3.1])posts.push({x:bx+s*3,y,z:bz+4.45});}
+ for(const[bx,bz,c]of[[-34,58,1],[0,62,0],[34,58,2]])building(bx,bz,12,6,11,PL[c],0);
+ ruin(-22,44,9,2.4);ruin(18,46,8,2.2);ruin(-54,40,8,1.3,'z');ruin(54,42,9,2.5);ruin(0,30,10,1.25);ruin(-30,18,8,2.4);ruin(30,14,8,1.3);ruin(-8,2,7,2.4,'z');ruin(12,-8,8,1.25);ruin(-40,-14,9,2.3);ruin(40,-18,8,2.4,'z');ruin(-4,-30,10,1.3);ruin(-64,-30,8,2.4);ruin(64,-34,8,1.3);
+ box(0,1.1,76,16,2.2,.5,PL[2],{nav:true,t:'plaster'});box(-17,.6,50,5,1.2,.6,0x8a7d5e,{nav:true});box(17,.6,50,5,1.2,.6,0x8a7d5e,{nav:true});
+ // the mill: a brick stack and a shed behind his row, and what is left of the yard
+ box(0,9,-86,3,18,3,0x7a5a4a,{t:'brick'});box(0,18.4,-86,3.6,.8,3.6,0x5a4438,{solid:false,t:'brick'});box(-30,3,-84,22,6,10,0x6a6458,{nav:true,t:'ribs'});box(34,2.5,-86,16,5,9,0x6f6a5c,{nav:true,t:'brick'});
+ for(const[x,z]of[[-12,22],[24,30],[-44,26],[46,6],[6,-18],[-26,-4],[58,-6],[-60,4],[-12,38],[36,-36],[-34,-36]])deadTree(x,z);
+ for(let i=0;i<22;i++){const x=(rnd()*2-1)*72,z=-40+rnd()*86;if(!blocked(x,z,0,2))rock(x,z,.6+rnd()*1.1,rnd()<.5?0x8a857a:0x7a756c);}
+ mkVehicle('truck',-10,0x4a463c,12,true);mkVehicle('jeep',26,0x44403a,-22,true);crateStack(-36,34,0);crateStack(40,30,3);crateStack(8,-34,2);barrel(-20,43,0x4a4a44);barrel(19.5,45,0x5a3a30);barrel(-3,29,0x4a4a44);
+ grass(-48,10,4.5,0x8a8a62);grass(22,2,4.5,0x8a8a62);grass(-10,-14,4,0x8a8a62);grass(52,24,4,0x8a8a62);grass(-28,32,4,0x8a8a62);birds(5);scrub(0x6f6f55,36);
+ const decoys=[mkDecoy(),mkDecoy(),mkDecoy()];
+ return{start:{x:0,y:0,z:79},ex:{x:0,y:0,z:79},noExfil:true,nests:posts,decoys,aim:2.6,safeT:6,kill:'Kill the marksman',win:'The marksman is down.',star2:['Never hit',()=>!stats.hurt],
+  spawns:[{x:posts[5].x,y:posts[5].y,z:posts[5].z,yaw:Math.PI,target:true,duel:true,stalk:true,gun:0}],host:[],crates:[[5,80,0]],reinf:[0,-100]};}
+MISSIONS.push({name:'Glint',tag:'Mill town, dusk',par:240,amb:[420,.05],build:buildMill,grade:'saturate(1.14) contrast(1.08)',cloth:0x4a463c,brief:'One marksman holds the row of houses across the yard, and he is the only objective. He works from the windows on both floors and walks between them, so watch the gaps. A steady glint in a window is a dummy: shoot one and he knows where you are. His own scope flashes as he searches and holds bright when he aims. Yours gives you away too. Keep the scope on him for more than a second and he sees it. Go into the houses on your side, use the windows upstairs, look in short glances, and move after every shot.',env:{top:0x3d4a78,cloud:0xf0b090,dust:0xd8b08a,sky:0xe8a878,fog:[150,520],hemi:[0xf2d6c0,0x4a4048,.7],sun:[0xffb070,.95,-110,60,60]}});
+MISSIONS[23].story='A second rifle has been hired, and this one does not sit still. He is waiting in a mill town, in houses much like the ones you will be using.';MISSIONS[23].after='His rifle had a mirror taped under the barrel, and a notebook of every window you used.';
+const ORDER=[0,1,2,3,4,5,6,7,8,9,12,13,14,15,17,16,18,19,20,21,22,23];
 const MODS=[['Light pack','less ammunition and no medkits',d=>{d.ammo*=.6;d.med=0;}],['Sharp eyes','guards see further and notice you faster',d=>{d.see*=1.2;d.rate*=1.35;}],['Marksmen','guards shoot straighter',d=>{d.acc*=1.35;}],['Glass jaw','you have 60 health',d=>{d.hp=60;}],['Quick triggers','guards fire faster',d=>{d.fire*=1.4;}],['Heavy rounds','every hit hurts more',d=>{d.dmg*=1.4;}],['Full alert','six reinforcements answer the alarm',d=>{d.reinf=6;}],['Dust front','a sandstorm rolls through in waves',d=>{d.wx='storm';}],['Downpour','rain shortens sight and covers your footsteps',d=>{d.wx='rain';}]];
 const DAILY=(()=>{const t=new Date(),key=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;let h=2166136261;for(const c of key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}
  const a=(h>>>8)%MODS.length;let b=(h>>>16)%(MODS.length-1);if(b>=a)b++;let label=key;try{label=t.toLocaleDateString(undefined,{day:'numeric',month:'short'});}catch(e){}return{key,mi:h%10,mods:[MODS[a],MODS[b]],label};})();

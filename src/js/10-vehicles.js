@@ -1,10 +1,11 @@
 // ---------- vehicles ----------
 function mkVehicle(kind,x,col,z=0,stat=false){const g=VIS.tag(new THREE.Group()),truck=kind==='truck',len=truck?6.4:4.2,v={g,x,z,hp:100,len,h:truck?2.3:1.2,dead:false,kind,sm:0};
- const add=(w,h,d,c,px,py,pz,solid)=>{const m=new THREE.Mesh(BX(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);if(solid){if(!stat)m.userData.veh=v;solids.push(m);}};
+ const add=(w,h,d,c,px,py,pz,solid)=>{const m=new THREE.Mesh(boxGeo(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);if(solid){if(!stat)m.userData.veh=v;solids.push(m);}};
  add(len,.6,2,col,0,.7,0,true);add(1.3,.35,1.8,col,len/2-.65,1.17,0,true);
  if(truck){add(1.5,1.3,2,col,len/2-2,1.65,0,true);for(const s of[-1,1])add(len-2.8,.5,.1,col,-1.4,1.25,s*.95,true);add(.1,.5,2,col,-len/2+.05,1.25,0,true);}
  else{add(.08,.55,1.8,0x2a2a26,len/2-1.35,1.4,0,false);add(.1,.5,1.8,col,-len/2+.05,1.25,0,true);}
- for(const a of[-1,1])for(const b of[-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,10),M(0x1d1d1b));w.rotation.x=Math.PI/2;w.position.set(a*(len/2-.9),.42,b*1);g.add(w);}
+ for(const a of[-1,1])for(const b of[-1,1]){const w=mkWheel(.42,.3);w.rotation.x=Math.PI/2;w.position.set(a*(len/2-.9),.42,b*1);g.add(w);}
+ {const k=truck?carKit(col,len,.7,len/2-.9,{cab:-(len/2-2),seams:[-(len/2-1.3),-(len/2-2.7)],my:1.1,mz:-(len/2-1.3)}):carKit(col,len,.7,len/2-.9,{open:true,mz:-.72});k.rotation.y=-Math.PI/2;g.add(k);}
  world.add(g);g.position.set(x,0,z);if(stat)boxes.push({x0:x-len/2,x1:x+len/2,z0:z-1.1,z1:z+1.1,top:v.h,bot:0,nav:true});else vehicles.push(v);return v;}
 function hitVeh(v,d){if(v.onHit)return v.onHit(d);v.hp-=d;if(v.hp<=0)v.dead=true;if(v.hp<=-60&&!v.boom&&!v.fuse)v.fuse=tNow+.3;if(v.dead&&convoy&&!convoy.halted)halt();}
 function halt(){if(!convoy||convoy.halted)return;convoy.halted=true;
@@ -19,9 +20,9 @@ function halt(){if(!convoy||convoy.halted)return;convoy.halted=true;
 // steers with the movement keys while the mouse still looks and aims.
 let rides=[];
 function mkRide(kind,x,z,yaw=0){const g=VIS.tag(new THREE.Group()),bike=kind==='bike',r={k:kind,g,x,z,yaw,v:0,wh:[],st:0,len:bike?2:4.2,wid:bike?.7:2,max:bike?25:18,acc:bike?13:9,grip:bike?2.5:1.9,box:null,et:0,name:bike?'motorbike':'jeep'};
- const add=(w,h,d,c,px,py,pz)=>{const m=new THREE.Mesh(BX(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);return m;},wheel=(rad,th,px,pz)=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,th,10),M(0x1d1d1b));w.rotation.z=Math.PI/2;w.position.set(px,rad,pz);w.castShadow=true;g.add(w);r.wh.push(w);};
- if(bike){add(.26,.5,1.5,0x3a3a36,0,.72,0);add(.7,.08,.08,0x2a2a26,0,1.12,-.62);add(.3,.2,.55,0x4a5a3a,0,1,-.15);add(.28,.1,.6,0x2a2622,0,1.02,.4);wheel(.38,.14,0,-.72);wheel(.38,.14,0,.72);}
- else{const c=0x5d6448;add(2,.6,4.2,c,0,.75,0);add(2,.35,1.3,c,0,1.17,-1.45);add(.08,.5,.08,0x2a2a26,-.92,1.55,-.8);add(.08,.5,.08,0x2a2a26,.92,1.55,-.8);add(1.9,.06,.08,0x2a2a26,0,1.8,-.8);add(.1,.5,2,c,-.95,1.25,1.05);add(.1,.5,2,c,.95,1.25,1.05);add(2,.5,.1,c,0,1.25,2.05);add(.6,.5,.6,0x3a3a36,0,1.2,1.5);for(const a of[-1,1])for(const b of[-1.4,1.4])wheel(.42,.3,a,b);}
+ const add=(w,h,d,c,px,py,pz)=>{const m=new THREE.Mesh(boxGeo(w,h,d),M(c));m.position.set(px,py,pz);m.castShadow=true;g.add(m);return m;},wheel=(rad,th,px,pz)=>{const w=mkWheel(rad,th);w.rotation.z=Math.PI/2;w.position.set(px,rad,pz);w.castShadow=true;g.add(w);r.wh.push(w);};
+ if(bike){add(.26,.5,1.5,0x3a3a36,0,.72,0);add(.7,.08,.08,0x2a2a26,0,1.12,-.62);add(.3,.2,.55,0x4a5a3a,0,1,-.15);add(.28,.1,.6,0x2a2622,0,1.02,.4);wheel(.38,.14,0,-.72);wheel(.38,.14,0,.72);g.add(bikeKit());}
+ else{const c=0x5d6448;add(2,.6,4.2,c,0,.75,0);add(2,.35,1.3,c,0,1.17,-1.45);add(.08,.5,.08,0x2a2a26,-.92,1.55,-.8);add(.08,.5,.08,0x2a2a26,.92,1.55,-.8);add(1.9,.06,.08,0x2a2a26,0,1.8,-.8);add(.1,.5,2,c,-.95,1.25,1.05);add(.1,.5,2,c,.95,1.25,1.05);add(2,.5,.1,c,0,1.25,2.05);add(.6,.5,.6,0x3a3a36,0,1.2,1.5);for(const a of[-1,1])for(const b of[-1.4,1.4])wheel(.42,.3,a,b);g.add(carKit(c,4.2,.75,1.4,{open:true}));}
  world.add(g);rides.push(r);rideBox(r,true);rideSync(r);return r;}
 function rideBox(r,on){const i=boxes.indexOf(r.box);if(i>=0)boxes.splice(i,1);r.box=null;if(on){const c=Math.abs(Math.cos(r.yaw)),s=Math.abs(Math.sin(r.yaw)),hx=(r.wid*c+r.len*s)/2,hz=(r.wid*s+r.len*c)/2;r.box={x0:r.x-hx,x1:r.x+hx,z0:r.z-hz,z1:r.z+hz,top:r.k==='bike'?1:1.3,bot:0,nav:true};boxes.push(r.box);}}
 function rideSync(r,dt=0){r.g.position.set(r.x,0,r.z);r.g.rotation.y=r.yaw;r.g.rotation.z=r.k==='bike'?-r.st*Math.min(1,Math.abs(r.v)/12)*.35:0;r.wh.forEach(w=>w.rotation.x-=r.v*dt/.42);}

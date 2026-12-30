@@ -168,7 +168,7 @@ if(sPud>0.0){vec3 Vw=normalize(cameraPosition-vWP),Nw=vec3(0.0,1.0,0.0);
  // the surface layers are left off on Low
  const surfSet=m=>{const off=GF<1;if(m.userData.off===off)return;m.userData.off=off;const d={};for(const k in m.defines)if(!(k in m.userData.sd))d[k]=m.defines[k];m.defines=off?d:Object.assign(d,m.userData.sd);m.needsUpdate=true;};
  function surf(m,defs){m.userData.sd=defs;m.userData.pbr=1;m.onBeforeCompile=surfHook;SURFS.add(m);surfSet(m);return m;}
- const MV=new Map(),lum=c=>c.r*.3+c.g*.59+c.b*.11,PD={CHIP:'8.0',BAND:'0.06',EDGE:'0.3',WEAR:'0.0',RUST:'1.0',STEEL:'1.0'};
+ const MV=new Map(),lum=c=>c.r*.3+c.g*.59+c.b*.11,PD={CHIP:'8.0',BAND:'0.06',EDGE:'0.14',WEAR:'0.0',RUST:'1.0',STEEL:'1.0'};
  function metalOf(m,kind,fe){if(!m||!m.isMeshStandardMaterial||m.userData.pbr)return m;const key=m.uuid+kind+(fe?1:0);let v=MV.get(key);
   if(!v){const l=lum(m.color),gun=kind==='gun',sheet=kind==='sheet',dark=l<.1,col=m.color.clone();if(gun)col.multiplyScalar(1.9).addScalar(.035);else if(!m.map)col.multiplyScalar(1.45);
    v=new THREE.MeshStandardMaterial({color:col,map:m.map||wear.a,bumpMap:m.bumpMap,bumpScale:m.bumpScale,roughnessMap:wear.r,roughness:gun?.8:sheet?.75:dark?.55:.5,metalness:gun?.75:sheet?.3:dark?.6:.1,flatShading:m.flatShading,envMap:ENVRT?ENVRT.texture:null,envMapIntensity:gun?.45:.9});
@@ -181,7 +181,7 @@ if(sPud>0.0){vec3 Vw=normalize(cameraPosition-vWP),Nw=vec3(0.0,1.0,0.0);
  // cylinders get the same edge data as boxes: how far each point is from the rim
  function feCyl(g){if(g.attributes.fe||g.type!=='CylinderGeometry')return;const p=g.attributes.position,nr=g.attributes.normal,q=g.parameters,R=Math.max(q.radiusTop,q.radiusBottom),a=new Float32Array(p.count*4);
   for(let i=0;i<p.count;i++){const cap=Math.abs(nr.getY(i))>.99;a[i*4]=.5;a[i*4+2]=1e3;a[i*4+1]=cap?.5*(1-Math.hypot(p.getX(i),p.getZ(i))/R):p.getY(i)/q.height+.5;a[i*4+3]=cap?2*R:q.height;}g.setAttribute('fe',new THREE.BufferAttribute(a,4));}
- const paint=o=>{if(!o.isMesh||!o.material||o.material.userData.pbr||o.isInstancedMesh)return;if(o.geometry.type==='CylinderGeometry'&&lum(o.material.color)<.15&&!o.userData.fuel)return;feCyl(o.geometry);o.material=metalOf(o.material,'paint',!!o.geometry.attributes.fe);};
+ const paint=o=>{if(!o.isMesh||!o.material||o.material.userData.pbr||o.isInstancedMesh||o.userData.rub)return;if(o.geometry.type==='CylinderGeometry'&&lum(o.material.color)<.15&&!o.userData.fuel)return;feCyl(o.geometry);o.material=metalOf(o.material,'paint',!!o.geometry.attributes.fe);};
  // anything tagged as metal when it was built is switched to worn paint; sheet, walls, floors and the ground get their own layers
  let terM=null;
  function sweep(){if(!world)return;if(TER&&TER.m&&TER.m.parent&&!TER.m.userData.vd){TER.m.userData.vd=1;if(terM)SURFS.delete(terM);terM=surf(TER.m.material,{SURF_PUD:1,SURF_GROUND:1});}

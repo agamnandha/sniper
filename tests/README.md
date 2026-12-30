@@ -29,6 +29,7 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | `test_visuals.py` | The film pass, clouds, mountains, water, the surface layers, the scene cube map and the rebuilt guards are wired up at each graphics level and no shader fails |
 | `test_systems.py` | Destruction and penetration, gadgets, the weapon workshop and run mode |
 | `test_weapons.py` | Every weapon in the loadout loads and kills |
+| `test_world.py` | The benchmark, sound by surface, guard animation, dressed props, walking into buildings and up their stairs, and the Glint duel from start to win |
 
 `make_test_page.py` writes `tests/_page/index.html`: the game plus a hook, `window.__d`, that exposes its internals to the tests.
 The tests step the simulation directly, so they do not depend on frame rate. They do not judge how the game looks, sounds or feels.

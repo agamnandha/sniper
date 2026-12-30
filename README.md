@@ -12,6 +12,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 
 - A second campaign, Cold Front: five contracts in the mountains built around cameras, night vision, fuel dumps, a drive up a mountain road and an avalanche
 - Sixteen contracts in the first campaign: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
+- Glint, a duel across a mill town: one marksman who walks between windows, stands dummies in the ones he is not using, and finds you by the flash of your own scope
 - A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
 - Three difficulties, first person throughout
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
@@ -20,9 +21,12 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - Scenery and light built in code: mountains shaped by simulated erosion, a sea of summed waves, a scattering-style sky with low haze and light shafts, a raymarched cloud layer, paint that chips to bare steel and rust, plaster broken back to brick, grime, puddles that mirror a cube map captured from each map, and a film pass (motion blur, bloom, filmic highlights, grading). Graphics levels scale it down and Auto steps down by itself if the frame rate drops
 - Movement: sprint, slide, climb walls and low roofs, leap an alley and catch the far edge
 - A jeep and a motorbike you can drive, ram with and shoot from
+- Buildings you can go into: a doorway, window openings to shoot from, and in tall ones an upper floor reached by stairs inside
 - Destruction: rifle rounds go through wood, canvas and thin sheet metal; crates break up; fuel drums burn and explode and set each other off; a knocked-out vehicle blows if it is hit hard again
 - Stealth: sight cones, hearing, bodies being found, alarm runners, takedowns, thrown stones
 - Guards that work together: some flank, one throws a grenade when you sit tight, a wounded man is pulled into cover
+- Guards that carry their weapons low and shoulder them to fight, flinch by where they are hit, limp, lean out past cover, and fall knees first
+- Sound by surface: footsteps and bullet strikes differ on sand, stone, wood, metal, snow, sandbags and standing water, and rain drips in puddles
 - Bullet drop and wind, with wind marks and a ranged scope
 - Guard types: heavies, spotters, marksmen and guard dogs that bark but do not bite
 - Weather: dust fronts and rain that change what guards can see and hear
@@ -30,7 +34,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Career points, ranks, medals and a service record
 - Touch controls with an adjustable layout, gamepad support, key rebinding and a colour-blind option
-- Graphics on Auto lower themselves if the frame rate drops; a frame-rate readout is in Settings
+- Graphics on Auto lower themselves if the frame rate drops; a 20 second benchmark in Settings measures each level and picks one; a frame-rate readout is there too
 
 ## Controls (desktop defaults)
 
@@ -89,6 +93,7 @@ The build only joins files. Nothing is bundled, transformed or minified, and the
 | Section | What lives there |
 | --- | --- |
 | `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
+| `04b-detail` | bevelled boxes, the dressing for crates, containers, sandbags, drums, wheels and vehicles, and buildings with rooms |
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
 | `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles (the convoy and the ones you drive) |
 | `07b-visuals` | the look: haze, sky and clouds, mountains, water, the surface layers (chipped paint, plaster over brick, grime, puddles), the scene cube map, and the film pass |

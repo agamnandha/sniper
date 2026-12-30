@@ -19,11 +19,23 @@ function fpsWatch(raw){if(state!=='play'||raw>400)return;fpsN++;fpsT+=raw;if(fps
  if(SET.gfx<0&&GF>0){fpsLow=f<28?fpsLow+1:0;if(fpsLow>=3){fpsLow=0;gAuto++;applyGfx();say('Detail lowered to keep the game smooth. Change it under Graphics in Settings',4);}}}
 function applyGfx(){const g=SET.gfx<0?Math.max(0,(MOB?1:2)-gAuto):SET.gfx;GF=g;renderer.setPixelRatio(g===2?Math.min(devicePixelRatio,2):g===1?Math.min(devicePixelRatio,1.5):1);renderer.setSize(innerWidth,innerHeight);sun.castShadow=g>0;const ms=g===2?2048:1024;
  if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}cv.style.filter=baseFilter();if(POST)POST.size();VIS.sync();}
+// Benchmark. For twenty seconds the camera circles the loaded map while each graphics level is drawn in turn. Each level's
+// average frame rate and its dips (the slowest twentieth of frames) are reported, and the highest level that holds 50 on
+// average and 30 in the dips is chosen. A level that costs nothing next to Low also passes, so a capped display is not marked down.
+const BL=[2,1,0],BN=['High','Medium','Low'];
+function benchStart(){if(BENCH)return;BENCH={i:0,t:0,ft:[],res:[],keep:SET.gfx,ga:gAuto};$('ctl').hidden=true;$('bench').hidden=false;document.body.classList.add('bn');SET.gfx=BL[0];applyGfx();$('bnl').textContent='Benchmark: High';}
+function benchTick(raw){const B=BENCH;B.t+=raw;$('bnb').style.width=Math.min(100,(B.i*6600+B.t)/198)+'%';if(B.t>1200&&raw<3000)B.ft.push(raw);if(B.t<6600)return;
+ const f=B.ft.sort((a,b)=>b-a),n=f.length,k=Math.max(1,Math.ceil(n*.05)),sum=a=>a.reduce((x,y)=>x+y,0);B.res.push(n?[n*1000/sum(f),1000*k/sum(f.slice(0,k))]:[0,0]);B.i++;B.t=0;B.ft=[];
+ if(B.i<3){SET.gfx=BL[B.i];applyGfx();$('bnl').textContent='Benchmark: '+BN[B.i];return;}
+ const lo=B.res[2];let pick=B.res.findIndex(r=>(r[0]>=50&&r[1]>=30)||(r[0]>=lo[0]*.93&&r[1]>=lo[1]*.8));if(pick<0)pick=2;
+ SET.bench=B.res.map((r,i)=>BN[i]+' '+Math.round(r[0])+' fps (dips to '+Math.round(r[1])+')').join(', ')+'. Graphics set to '+BN[pick]+'.';SET.gfx=BL[pick];gAuto=0;benchEnd();}
+function benchEnd(cancel){const B=BENCH;if(!B)return;BENCH=null;if(cancel){SET.gfx=B.keep;gAuto=B.ga;}applyGfx();saveSet();$('bench').hidden=true;document.body.classList.remove('bn');$('ctl').hidden=false;syncCtl();}
+$('sbench').onclick=benchStart;$('bench').onclick=()=>benchEnd(true);
 function setDev(m,user){MOB=!!m;SET.dev=MOB?1:0;document.body.classList.toggle('mob',MOB);applyGfx();layTC();$('ptxt').textContent=MOB?'Tap resume to continue.':'Click resume to recapture the mouse.';saveSet();
  if(MOB&&touchDev&&user){try{const el=document.documentElement,p=el.requestFullscreen&&el.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}}
 function showTitle(){state='title';document.body.classList.add('title');$('menu').hidden=$('pause').hidden=$('end').hidden=$('ctl').hidden=true;$('title').hidden=false;const sug=SET.dev<0?(touchDev?1:0):SET.dev;document.querySelectorAll('.dv').forEach(b=>{const on=+b.dataset.m===sug;b.classList.toggle('sug',on);b.firstElementChild.textContent=on?(SET.dev<0?'Detected':'Last used'):'';});if(MI!==8)load(8);}
 document.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{audio();setDev(+b.dataset.m,true);document.body.classList.remove('title');$('title').hidden=true;dailyOn=false;load(best.some(v=>v)?0:TRAIN);toMenu();});
-function syncCtl(){const seg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));seg('sdev',MOB?1:0);seg('sinv',SET.inv);seg('sgfx',SET.gfx<0?-1:SET.gfx);seg('sfps',SET.fps?1:0);seg('smk',SET.mk||0);seg('smb',SET.mb===0?0:1);seg('shand',SET.hand);seg('sass',SET.assist);seg('smus',SET.mus?1:0);seg('sopen',SET.lock?1:0);seg('sgear',SET.gearAll?1:0);seg('scb',SET.cb?1:0);
+function syncCtl(){const seg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v));seg('sdev',MOB?1:0);seg('sinv',SET.inv);seg('sgfx',SET.gfx<0?-1:SET.gfx);seg('sfps',SET.fps?1:0);seg('smk',SET.mk||0);seg('smb',SET.mb===0?0:1);seg('shand',SET.hand);seg('sass',SET.assist);seg('smus',SET.mus?1:0);seg('sopen',SET.lock?1:0);seg('sgear',SET.gearAll?1:0);seg('scb',SET.cb?1:0);$('benchr').textContent=SET.bench||'';$('benchr').hidden=!SET.bench;
  const sv=MOB?SET.tsens:SET.sens;$('ssens').value=sv;$('osens').textContent=sv.toFixed(2);$('ssize').value=SET.size;$('osize').textContent=Math.round(SET.size*100)+'%';$('sfov').value=baseFov();$('ofov').textContent=baseFov()+'°';$('mset').hidden=!MOB;$('keys').hidden=$('kxtra').hidden=MOB;if(!MOB)keysUI();}
 function openCtl(from){if(from)ctlBack=from;$('menu').hidden=$('pause').hidden=true;$('ctl').hidden=false;syncCtl();}
 const segOn=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(+b.dataset.v);saveSet();syncCtl();};

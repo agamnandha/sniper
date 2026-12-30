@@ -29,5 +29,37 @@ const pn=(x,z)=>{if(!ac||!ac.createStereoPanner||!P)return null;const p=ac.creat
  at=(x,z,f)=>{OUT=pn(x,z);try{f();}finally{OUT=null;}};
 function nzs(v,f,len,type='bandpass',q=.8){if(!ac||v<=.002)return;const t=ac.currentTime,s=ac.createBufferSource();s.buffer=nbuf;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);fl.frequency.linearRampToValueAtTime(f*1.5,t+len*.5);fl.frequency.linearRampToValueAtTime(f*.8,t+len);fl.Q.value=q;
  const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+len*.45);g.gain.linearRampToValueAtTime(.0001,t+len);s.connect(fl);fl.connect(g);g.connect(OUT||master);s.start(t,Math.random()*1.5);s.stop(t+len+.05);}
-function foot(v,k){if(k===2){nz(v*1.6,1400,.16,'bandpass',0,.7);nz(v,500,.2);}else if(k===3){nz(v*1.3,2600,.07,'bandpass',0,1.2);nz(v*.6,300,.07);}else if(k===1){nz(v*.9,700,.05);tone(150+Math.random()*30,v*.5,.04,'sine',90);}else{nz(v,300+Math.random()*120,.08);nz(v*.4,1800,.03,'bandpass');}}
-const surfAt=o=>CFG.wade&&o.y<.5&&Math.abs(o.z)<CFG.wade?2:MS.snow?3:o.y>.3?1:0;
+// A footstep on: 0 sand or earth, 1 stone, 2 deep water, 3 snow, 4 wood, 5 metal, 6 a puddle, 7 sandbags or canvas.
+function foot(v,k){if(k===2){nz(v*1.6,1400,.16,'bandpass',0,.7);nz(v,500,.2);}
+ else if(k===4){nz(v*.8,520,.06);tone(170+Math.random()*50,v*.9,.07,'sine',110);}
+ else if(k===5){tone(520+Math.random()*260,v*.7,.12,'triangle',380);nz(v*.7,2400,.04,'bandpass',0,3);tone(2300+Math.random()*600,v*.18,.22,'sine');}
+ else if(k===6){nz(v*1.5,1900,.11,'bandpass',0,.9);nz(v*.9,600,.14);tone(300,v*.5,.09,'sine',120);}
+ else if(k===7)nz(v*.9,220,.09,'lowpass');else if(k===3){nz(v*1.3,2600,.07,'bandpass',0,1.2);nz(v*.6,300,.07);}else if(k===1){nz(v*.9,700,.05);tone(150+Math.random()*30,v*.5,.04,'sine',90);}else{nz(v,300+Math.random()*120,.08);nz(v*.4,1800,.03,'bandpass');}}
+const SURF_K={conc:1,plaster:1,brick:1,tile:1,rock:1,road:1,wood:4,ribs:5,rust:5,bag:7,cloth:7};
+// The puddle shader's noise, worked in the same single precision, so a splash is heard where the water is drawn.
+const f32=Math.fround,fr1=x=>f32(x-Math.floor(x)),K31=f32(31.32),K10=f32(.1031);
+function sh3(x,y,z){x=fr1(f32(x*K10));y=fr1(f32(y*K10));z=fr1(f32(z*K10));const d=f32(f32(f32(x*f32(z+K31))+f32(y*f32(y+K31)))+f32(z*f32(x+K31)));x=f32(x+d);y=f32(y+d);z=f32(z+d);return fr1(f32(f32(x+y)*z));}
+function sn3(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),s=t=>t*t*(3-2*t),fx=s(x-ix),fy=s(y-iy),fz=s(z-iz),m=(a,b,t)=>a+(b-a)*t,h=(a,b,c)=>sh3(ix+a,iy+b,iz+c);
+ return m(m(m(h(0,0,0),h(1,0,0),fx),m(h(0,1,0),h(1,1,0),fx),fy),m(m(h(0,0,1),h(1,0,1),fx),m(h(0,1,1),h(1,1,1),fx),fy),fz);}
+function pudAt(x,z){const w=VIS.S.sWet.value;if(GF<1||!(w>0))return false;x=f32(x);z=f32(z);return sn3(f32(x*f32(.105)),f32(z*f32(.105)),f32(1.7))*.62+sn3(f32(x*f32(.33)),f32(z*f32(.33)),f32(8.3))*.38>.806-.25*w;}
+// What is under a pair of feet. Raised floors go by the box they stand on, ground level by its slab, then by the ground itself.
+function surfAt(o){if(CFG.wade&&o.y<.5&&Math.abs(o.z)<CFG.wade)return 2;let t,hit=false;
+ if(o.y>.05){let top=-1;for(const b of boxes)if(o.x>b.x0&&o.x<b.x1&&o.z>b.z0&&o.z<b.z1&&Math.abs(b.top-o.y)<.1&&b.top>top){top=b.top;hit=true;t=b.metal||(b.m&&b.m.userData.metal)?'ribs':b.m&&b.m.userData.mt;}if(!hit||!t)return 1;}
+ else{for(const s of SLABS)if(o.x>s[0]&&o.x<s[1]&&o.z>s[2]&&o.z<s[3]){t=s[4];hit=true;}if(!hit)return MS.snow?(pudAt(o.x,o.z)?1:3):Math.hypot(o.x,o.z)<165&&pudAt(o.x,o.z)?6:0;if(!t)return 1;}
+ const k=SURF_K[t];return k===undefined?1:(t==='conc'||t==='road')&&!MS.snow&&pudAt(o.x,o.z)?6:k;}
+// What a bullet has struck, and the sound of it.
+function hitSurf(h){const o=h.object;for(let q=o;q&&q!==world;q=q.parent)if(q.userData.metal||q.userData.veh)return 5;const t=o.userData.mt||Object.keys(SURF_K).find(q=>TXC[q]&&o.material&&TXC[q]===o.material.map),k=SURF_K[t];if(k===undefined)return o.geometry&&o.geometry.type==='DodecahedronGeometry'?1:o.geometry&&o.geometry.type==='CylinderGeometry'?4:1;
+ return (t==='conc'||t==='road')&&!MS.snow&&h.face&&h.face.normal.y>.9&&pudAt(h.point.x,h.point.z)?6:k;}
+const groundSurf=g=>WZ!==null&&g.z<WZ?2:CFG.wade&&Math.abs(g.z)<CFG.wade?2:MS.snow?3:Math.hypot(g.x,g.z)<165&&pudAt(g.x,g.z)?6:0;
+function hitSnd(k,a,pt){at(pt.x,pt.z,()=>{
+ if(k===5){tone(1700+Math.random()*1500,.16*a,.3,'triangle',900+Math.random()*400);nz(.2*a,4200,.03,'bandpass',0,3);if(Math.random()<.5)tone(3200+Math.random()*900,.06*a,.5,'sine',1400);}
+ else if(k===4){tone(230+Math.random()*60,.2*a,.08,'sine',120);nz(.18*a,1100,.06,'bandpass');nz(.06*a,3200,.03,'bandpass',.03,3);}
+ else if(k===1){nz(.18*a,2600,.05,'bandpass');for(let i=0;i<3;i++)nz(.05*a,1800+Math.random()*2500,.03,'bandpass',.06+Math.random()*.3,4);if(Math.random()<.4)tone(2400+Math.random()*800,.05*a,.28,'sine',900);}
+ else if(k===3){nz(.16*a,700,.09,'lowpass');nz(.05*a,3000,.04,'bandpass');}
+ else if(k===6||k===2){nz(.22*a,1500,.16,'bandpass',0,.8);nz(.12*a,500,.2,'lowpass',.03);tone(420,.08*a,.16,'sine',140);}
+ else if(k===7)nz(.2*a,260,.1,'lowpass');
+ else{nz(.2*a,380,.09,'lowpass');nz(.07*a,1600,.04,'bandpass');}});}
+// dust, chips or spray thrown up by a hit
+function hitFx(k,pt,nn,o){const c=k===5?0x6a6a6a:k===4?0xa9895e:k===3?0xf2f4f6:k===2||k===6?0xe2ecf2:k===7?0xb0a58a:k===1?(o&&o.userData.mt==='brick'?0x9a6a54:0xc9bca6):MS.env.dust;
+ if(k===2||k===6){puff(pt,c,.22,.5,new V3(0,2.4,0),.55);puff(pt,c,.3,.7,new V3(0,.8,0),.35);return;}puff(pt,c,k===5?.2:.35);
+ if(k===5&&nn)for(let i=0;i<4;i++){const cm=new THREE.Mesh(BX(.03,.03,.03),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true}));cm.position.copy(pt);scene.add(cm);fx.push({m:cm,t:0,life:.3,k:'shell',v:nn.clone().multiplyScalar(2+Math.random()*3).add(new V3((Math.random()-.5)*4,1+Math.random()*2,(Math.random()-.5)*4))});}}
