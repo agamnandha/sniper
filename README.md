@@ -11,12 +11,12 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 ## What is in it
 
 - A second campaign, Cold Front: five contracts in the mountains built around cameras, night vision, fuel dumps, a drive up a mountain road and an avalanche
-- Sixteen contracts in the first campaign: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
-- Glint, a duel across a mill town: one marksman who walks between windows, stands dummies in the ones he is not using, and finds you by the flash of your own scope
+- Fifteen contracts in the first campaign: quiet long-range jobs, hostage rescues, a convoy ambush, a bridge to blow, a running fight up a market street with mortars walking in behind you, a night raid across rooftops, a car chase across open desert and a getaway in the back of a truck with bikes, cars and helicopters behind you
 - A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
 - Three difficulties, first person throughout
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
-- A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts
+- A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts. Its picture of the gun is drawn live, with the parts you have fitted
+- Raised starts are real hills: every face can be walked, with a worn way up, and no staircases
 - Gadgets: a recon drone that tags guards, night vision, a thermal scope and tripwire charges
 - Scenery and light built in code: mountains shaped by simulated erosion, a sea of summed waves, a scattering-style sky with low haze and light shafts, a raymarched cloud layer, paint that chips to bare steel and rust, plaster broken back to brick, grime, puddles that mirror a cube map captured from each map, and a film pass (motion blur, bloom, filmic highlights, grading). Graphics levels scale it down and Auto steps down by itself if the frame rate drops
 - Movement: sprint, slide, climb walls and low roofs, leap an alley and catch the far edge
@@ -105,6 +105,7 @@ The pictures are kept in the repository, so a normal build needs nothing extra. 
 | `07c-batch` | drawing: still meshes that share a material are drawn together, and leave the batch the moment they move, change or go |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
+| `16b-gun-models` | the detailed gun models for the menu, the parts fitted to them and the Workshop's live picture |
 | `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |
 | `18-hud` | objectives, minimap, markers |
 | `19-missions` | every contract's map and rules |

@@ -1,17 +1,19 @@
 // ---------- natural setting ----------
 // Everything here is scenery: it uses its own random numbers and runs after the contract is built, so it changes nothing the contract placed.
 const terH=(x,z)=>{const r=Math.hypot(x,z);return r>200?(r-200)*.09*(1.2+Math.sin(x*.03)*Math.cos(z*.035)):0;},mixC=(a,b,k)=>new THREE.Color(a).lerp(new THREE.Color(b),k);
-// The raised start is a plain block for collision. This covers it with a hill: flat on top, rocky slopes, grass and a hide. The block stays as the collider.
-function hillOver(b,col,R){const h=b.top,Mg=Math.min(9,h*.55+1.2),x0=b.x0-Mg-2,x1=b.x1+Mg+2,z0=b.z0-Mg-2,z1=b.z1+Mg+2,Wd=x1-x0,Dp=z1-z0,nx=Math.max(8,Math.min(200,Math.round(Wd/1.3))),nz=Math.max(8,Math.min(120,Math.round(Dp/1.3)));
- const g=new THREE.PlaneGeometry(Wd,Dp,nx,nz),p=g.attributes.position,uv=g.attributes.uv,ca=new Float32Array(p.count*3),rk=mixC(col,0x3a3026,.3),cx=(x0+x1)/2,cz=(z0+z1)/2;
- for(let i=0;i<p.count;i++){const wx=cx+p.getX(i),wz=cz-p.getY(i),dx=Math.max(b.x0-wx,0,wx-b.x1),dz=Math.max(b.z0-wz,0,wz-b.z1),d=Math.hypot(dx,dz),n=Math.sin(wx*.31+wz*.17)*.5+Math.sin(wx*.11-wz*.23+2)*.5,m=Mg*(.78+.22*n),t=Math.min(1,d/m),f=1-t*t*(3-2*t),sl=Math.sin(t*Math.PI);
-  p.setZ(i,d<=0?h+.03+Math.sin(wx*1.7)*Math.cos(wz*1.3)*.025:t>=1?-.35:h*f+sl*(n*.8+Math.sin(wx*1.9+wz*2.3)*.35));uv.setXY(i,(wx+500)/1000,(wz+500)/1000);
-  const k=d<=0?0:Math.min(1,sl*1.25),v=1+Math.sin(wx*.9)*Math.cos(wz*.7)*.05;ca[i*3]=(1+(rk.r-1)*k*.8)*v;ca[i*3+1]=(1+(rk.g-1)*k*.8)*v;ca[i*3+2]=(1+(rk.b-1)*k*.8)*v;}
+// The raised start is a hill: flat on top, rocky slopes, grass and a hide. Its shape is the height grid in HILL (see the
+// collision section), which is also what feet and bullets meet, so the ground drawn here is the ground walked on.
+function hillOver(b,col,R){if(!HILL||HILL.b!==b)makeHill(b,[]);const G=HILL,h=b.top,Mg=G.Mg,nx=G.nx,nz=G.nz,Wd=G.x1-G.x0,Dp=G.z1-G.z0,cx=(G.x0+G.x1)/2,cz=(G.z0+G.z1)/2;
+ const g=new THREE.PlaneGeometry(Wd,Dp,nx,nz),p=g.attributes.position,uv=g.attributes.uv,ca=new Float32Array(p.count*3),rk=mixC(col,0x3a3026,.3),n1=nx+1;
+ for(let i=0;i<p.count;i++){const ix=i%n1,iz=(i/n1)|0,wx=G.x0+ix*G.cw,wz=G.z0+iz*G.cd,y=G.H[i];p.setZ(i,y);uv.setXY(i,(wx+500)/1000,(wz+500)/1000);
+  // rock shows where the ground is steep, sand and grass where it is not
+  const sx=(G.H[iz*n1+Math.min(nx,ix+1)]-G.H[iz*n1+Math.max(0,ix-1)])/(2*G.cw),sz=(G.H[Math.min(nz,iz+1)*n1+ix]-G.H[Math.max(0,iz-1)*n1+ix])/(2*G.cd),k=Math.min(1,Math.max(0,(Math.hypot(sx,sz)-.45)/.55)),v=1+Math.sin(wx*.9)*Math.cos(wz*.7)*.05;
+  ca[i*3]=(1+(rk.r-1)*k*.8)*v;ca[i*3+1]=(1+(rk.g-1)*k*.8)*v;ca[i*3+2]=(1+(rk.b-1)*k*.8)*v;}
  g.computeVertexNormals();g.setAttribute('color',new THREE.BufferAttribute(ca,3));
- const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,map:tex('sand'),bumpMap:tex('sand'),bumpScale:.03,roughness:.96,metalness:0,vertexColors:true}));mesh.rotation.x=-Math.PI/2;mesh.position.set(cx,0,cz);mesh.castShadow=mesh.receiveShadow=true;world.add(mesh);if(b.m)b.m.visible=false;
+ const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,map:tex('sand'),bumpMap:tex('sand'),bumpScale:.03,roughness:.96,metalness:0,vertexColors:true}));mesh.rotation.x=-Math.PI/2;mesh.position.set(cx,0,cz);mesh.castShadow=mesh.receiveShadow=true;mesh.userData.nob=1;world.add(mesh);if(b.m)b.m.visible=false;
  const rc_=mixC(col,0x4a4034,.5).getHex(),stone=(x,y,z,sz)=>{const q=new THREE.Mesh(new THREE.DodecahedronGeometry(sz,0),M(rc_,'rock'));q.position.set(x,y,z);q.scale.set(1+R()*.5,.55+R()*.4,1+R()*.5);q.rotation.set(R()*3,R()*6,R()*3);q.castShadow=q.receiveShadow=true;world.add(q);};
  const per=2*(b.x1-b.x0+b.z1-b.z0);for(let i=0;i<per/5;i++){const u=R()*per,w=b.x1-b.x0,dd=b.z1-b.z0,e=u<w?[b.x0+u,b.z0,0,-1]:u<w+dd?[b.x1,b.z0+u-w,1,0]:u<2*w+dd?[b.x0+u-w-dd,b.z1,0,1]:[b.x0,b.z0+u-2*w-dd,-1,0],t=R();
-  if(blocked(e[0]+e[2]*(Mg*t+1.2),e[1]+e[3]*(Mg*t+1.2),0,1.2)&&t>.25)continue;stone(e[0]+e[2]*Mg*t*.85,h*(1-t*t*(3-2*t))-.2,e[1]+e[3]*Mg*t*.85,t<.2?.35+R()*.4:.7+R()*1.5);}
+  {const qx=e[0]+e[2]*(Mg*t+1.2),qz=e[1]+e[3]*(Mg*t+1.2);if(blocked(qx,qz,hillAt(qx,qz),1.2)&&t>.25)continue;}{const sx=e[0]+e[2]*Mg*t*.85,sz=e[1]+e[3]*Mg*t*.85;stone(sx,hillAt(sx,sz)-.2,sz,t<.2?.35+R()*.4:.7+R()*1.1);}}
  const gc=mixC(0x857f48,col,.5).getHex(),tuft=new THREE.InstancedMesh(new THREE.ConeGeometry(.2,.3,5),M(gc),Math.round((b.x1-b.x0)*(b.z1-b.z0)/22)),o=new THREE.Object3D();
  for(let i=0;i<tuft.count;i++){o.position.set(b.x0+R()*(b.x1-b.x0),h+.1,b.z0+R()*(b.z1-b.z0));o.rotation.set((R()-.5)*.4,R()*6,(R()-.5)*.4);o.scale.set(.5+R()*.9,.35+R()*.6,.5+R()*.9);o.updateMatrix();tuft.setMatrixAt(i,o.matrix);}world.add(tuft);
  // a hide behind the start: net on poles, pack and ammunition box

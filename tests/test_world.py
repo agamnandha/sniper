@@ -21,13 +21,6 @@ ANIM="""()=>{const d=__d,P=d.P,e=d.en.find(e=>e.alive&&!e.dog&&!e.target&&e.y<1)
   o.fall=ty+':'+(mid>0&&mid<.75)+':'+(Math.abs(Math.abs(e.g.rotation.x)-Math.PI/2)<.05||Math.abs(Math.abs(e.g.rotation.z)-Math.PI/2)<.05);let bad=0;e.g.traverse(q=>{if(!isFinite(q.rotation.x+q.rotation.y+q.rotation.z+q.position.y))bad++;});o.bad=bad;return o}"""
 ROOMS="""()=>{const d=__d,o={};o.rooms=d.boxes.filter(b=>b.top===-1).length;const f=(a,b)=>!!d.findPath(a,b);o.inn=f({x:-18,y:0,z:4},{x:-18,y:0,z:14});o.up=f({x:-18,y:0,z:4},{x:-16,y:3.1,z:-12});o.down=f({x:-16,y:3.1,z:-12},{x:-18,y:0,z:4});
   o.blockedWall=d.blocked(-18,17,0,.3)&&d.blocked(-22,14,0,.3);o.clearDoor=!d.blocked(-18,11.15,0,.35);o.clearInside=!d.blocked(-18,14,0,.4);return o}"""
-DUEL="""()=>{const d=__d,e=d.en[0],P=d.P,o={};P.hp=1e9;P.safe=false;P.x=0;P.z=79;P.y=0;let tele=0,arr=0;for(let t=0;t<110;t+=1/30){const bx=e.x,bz=e.z,b=e.dm;d.updEnemy(e,1/30);if(b==='move'&&e.dm==='settle'){if(Math.hypot(e.x-bx,e.z-bz)>1.5)tele++;else arr++;}}
-  o.walked=arr;o.jumped=tele;o.dec=d.CFG.decoys.filter(q=>q.g.visible&&q.gl.visible).length;
-  // stand in the open below his window with the scope on him
-  e.dm='watch';e.t2=30;e.hidden=false;e.g.visible=true;const n=d.CFG.nests[1];e.x=n.x;e.y=n.y;e.z=n.z;e.px=e.x;e.pz=e.z;e.nest=1;e.conf=0;e.gl=0;P.x=e.x;P.z=e.z+34;P.y=0;P.crouch=false;P.scoped=true;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));P.pitch=Math.atan2(e.y,34);
-  let t=0;for(;t<3&&e.dm!=='aim';t+=1/30)d.updEnemy(e,1/30);o.flash=e.dm==='aim'?Math.round(t*10)/10:-1;const h0=d.stats.hurt;for(let i=0;i<300&&e.dm==='aim';i++)d.updEnemy(e,1/30);o.shot=e.dm!=='aim'&&(d.stats.hurt>h0||e.ping>0);
-  const q=d.CFG.decoys[0];e.conf=0;e.fast=0;d.impact({dmg:100,wi:0,v:new d.V3(0,0,-300)},{object:q.hit,point:q.hit.getWorldPosition(new d.V3())});o.dummy=q.down&&e.conf===1&&e.fast===1;
-  P.scoped=false;d.kill(e,true,{});d.updPlayer(.05);o.state=d.state;return o}"""
 def main():
     build_page();ok=True
     with game(1000,640) as (pg,errs):
@@ -44,10 +37,6 @@ def main():
         ok&=check('Props: sandbag walls are drawn as bags over an unseen wall that still stops rounds',r['bags']>=1 and r['bags']==r['walls'],r);quit_contract(pg)
         start(pg,6,wait=2000);r=pg.evaluate("()=>{const d=__d;let n=0;for(let x=-80;x<=80;x+=4)for(let z=-80;z<=80;z+=4)if(d.pudAt(x,z))n++;return {n,wet:d.VIS.S.sWet.value}}")
         ok&=check('Surfaces: in rain a good share of the ground is puddle for the splash sounds',r['wet']>.7 and 150<r['n']<900,r);quit_contract(pg)
-        start(pg,23,wait=2500);r=pg.evaluate(DUEL)
-        ok&=check('Glint: the marksman walks between windows and stands dummies',r['walked']>=2 and r['jumped']<=1 and r['dec']==3,r)
-        ok&=check('Glint: a scope held on him is seen, he aims and fires',0<r['flash']<=2.2 and r['shot'],r)
-        ok&=check('Glint: shooting a dummy marks the player, and killing him wins',r['dummy'] and r['state']=='end',r)
         ok&=check('no page errors',not [e for e in errs if 'ERR_' not in e],errs[:3])
     sys.exit(0 if ok else 1)
 if __name__=='__main__': main()

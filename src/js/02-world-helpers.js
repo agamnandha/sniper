@@ -10,6 +10,7 @@ function blockBuilding(x,z,w,h,d,c,st){box(x,h/2,z,w,h,d,c,{nav:true,t:'plaster'
  box(x,1.1,z-d/2-.03,1.4,2.2,.08,0x3b2e22,dc);for(const s of[-1,1])for(const wz of[z+d/2+.03,z-d/2-.03]){const wx=x+s*w/4;box(wx,h*.62,wz,1.1,.8,.08,0x2c241c,dc);if(MS.night&&Math.random()<.6){const lw=new THREE.Mesh(BX(.94,.64,.1),new THREE.MeshBasicMaterial({color:0xffc878}));lw.position.set(wx,h*.62,wz);world.add(lw);const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffb860,transparent:true,opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending}));gl.position.set(wx,h*.62,wz+(wz>z?.35:-.35));gl.scale.setScalar(2.8);world.add(gl);}}
  if(st){const t=stairs(x-w/2+.4,z+d/2+.75,1,0,h,1.6,p);addNode(t.x,z+d/2-1.5,h);}}
 function tower(x,z){const o={col:false};for(const a of[-1.7,1.7])for(const b of[-1.7,1.7])box(x+a,4,z+b,.3,8,.3,0x6b5136,o);
+ boxes.push({x0:x-1.9,x1:x+1.9,z0:z-1.9,z1:z+1.9,top:7.8,bot:0,nav:true});
  box(x,8,z,4.2,.4,4.2,0x7b5a36);towerKit(x,z);for(const s of[-1,1]){box(x,8.6,z+s*2,4.2,.8,.12,0x6b5136,o);box(x+s*2,8.6,z,.12,.8,4.2,0x6b5136,o);}
  for(const a of[-1.9,1.9])for(const b of[-1.9,1.9])box(x+a,9.6,z+b,.15,2.4,.15,0x6b5136,{solid:false});box(x,10.9,z,4.8,.25,4.8,0x8d6b46,{solid:false});}
 function crateStack(x,z,i){const C=0x7b5a36;box(x,.6,z,1.2,1.2,1.2,C,{nav:true});if(i%2==0)box(x+1.3,.6,z+.2,1.2,1.2,1.2,C);if(i%3==0)box(x+.6,1.8,z+.1,1.2,1.2,1.2,C);}

@@ -24,11 +24,11 @@ html.lk,html.lk *{cursor:none!important}
 #mapl{top:238px;right:16px;width:220px;text-align:center;font-size:13px;line-height:1.35;color:var(--dim)}#mapl b{font-weight:600}
 .invw{display:flex;gap:24px;align-items:flex-start}.invw>div{flex:1}#big{width:280px;height:280px;flex:none}
 @media(max-width:760px){#big{display:none}}
-#hp{bottom:22px;left:18px;width:240px}#items{white-space:nowrap}
+#hp{bottom:22px;left:18px;width:240px;z-index:1}#items{white-space:nowrap}
 #hp .bar{height:10px;background:#0007;border-radius:5px;overflow:hidden;margin-top:4px}
 #hp .bar i{display:block;height:100%;width:100%;background:var(--sand);transition:width .2s}
 #items{font-size:15px;color:var(--dim);margin-bottom:6px}
-#ammo{bottom:16px;right:22px;text-align:right}
+#ammo{bottom:16px;right:22px;text-align:right;z-index:1}
 #ammo .w{font-size:16px;color:var(--dim)}
 #ammo .n{font:400 46px/1 'Saira Stencil One'}#ammo .r{font-size:22px;color:var(--dim)}
 #ammo .s{font-size:15px;color:var(--dim)}
@@ -243,7 +243,7 @@ body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18p
 .wc.on{border-color:var(--sand)}.wc:not(.on):not(.fix) .pv{opacity:.72}.wc:not(.on):not(.fix):hover .pv{opacity:1}
 /* mods: the chosen gun pictured beside its parts */
 #p-md .kw{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);grid-auto-rows:min-content}
-.gp{grid-column:3;grid-row:1/span 4;align-self:stretch;display:block;text-decoration:none;box-sizing:border-box;min-height:clamp(96px,26vh,230px);padding:4% 6%;border:1px solid #e6d3ad2e}.gp .pv{width:100%;height:100%;background-size:contain}
+.gp{grid-column:3;grid-row:1/span 4;align-self:stretch;display:block;text-decoration:none;box-sizing:border-box;min-height:clamp(96px,26vh,230px);padding:4% 6%;border:1px solid #e6d3ad2e}.gp .pv{width:100%;height:100%;background-size:contain}.gp{position:relative}.gp canvas{position:absolute;left:6%;top:4%;width:88%;height:92%;object-fit:contain;display:none}.gp.live canvas{display:block}.gp.live .pv{visibility:hidden}
 /* gear */
 .kl{grid-template-columns:repeat(5,minmax(0,1fr))}.kg .pv{height:clamp(64px,30vh,280px);margin:0 0 6px;background-size:contain}.kg.lk .pv{filter:saturate(.45) brightness(.8)}
 @media(max-width:900px){.kl{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}

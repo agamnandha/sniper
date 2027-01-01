@@ -14,14 +14,14 @@ here=os.path.dirname(os.path.abspath(__file__));root=os.path.dirname(here);img=o
 KEEP=(960,540)  # level pictures are drawn at 1600x900 and kept at this size
 ARGS=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']
 # the view of each level: ('o',k) circles the middle of the map, ('e',k) circles the guards, ('m',from,to,fov) is placed by hand
-VIEWS={0:('o',0),1:('o',2),2:('e',1),3:('o',2),4:('o',1),5:('o',1),6:('o',1),7:('m',[47.8,16,36.3],[0,3,0],52),8:('o',0),9:('o',0),10:('m',[4,3.2,-18],[10,1.6,-60],40),11:('o',2),
- 12:('m',[45.9,16.6,-87.9],[10,2.5,-56],50),13:('o',0),14:('o',2),15:('o',3),16:('o',0),17:('m',[140,5,166],[154,1,146],50),18:('o',2),19:('e',2),20:('e',0),21:('o',2),22:('o',1),23:('m',[-24,12,34],[0,3,-52],45)}
+VIEWS={0:('o',0),1:('o',2),2:('e',1),3:('o',2),5:('o',1),6:('o',1),7:('m',[47.8,16,36.3],[0,3,0],52),8:('o',0),9:('o',0),10:('m',[4,3.2,-18],[10,1.6,-60],40),11:('o',2),
+ 12:('m',[45.9,16.6,-87.9],[10,2.5,-56],50),13:('o',0),14:('o',2),15:('o',3),16:('o',0),17:('m',[140,5,166],[154,1,146],50),18:('o',2),19:('e',2),20:('e',0),21:('o',2),22:('o',1)}
 def make_page():
     s=open(os.path.join(page,'index.html'),encoding='utf-8').read()
     a='function updCamera(){';assert s.count(a)==1
     s=s.replace(a,a+'if(window.__cam){camera.fov=window.__cam.f||50;camera.updateProjectionMatrix();camera.position.set(...window.__cam.p);camera.lookAt(new THREE.Vector3(...window.__cam.l));pm.g.visible=false;return;}')
     a='layTC();showTitle();requestAnimationFrame(loop);';assert s.count(a)==1
-    s=s.replace(a,'window.__p={VM,vmS,vmC,M,BV,BX,softTex,camera};'+a)
+    s=s.replace(a,'window.__p={VM,vmS,vmC,M,BV,BX,softTex,camera,gunModel};'+a)
     open(os.path.join(page,'preview.html'),'w',encoding='utf-8').write(s)
 def png(u): return Image.open(io.BytesIO(base64.b64decode(u.split(',')[1])))
 def save(im,name,q=76):

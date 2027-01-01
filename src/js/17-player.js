@@ -18,6 +18,7 @@ function allDone(){return(!CFG.targets||tgtLeft()===0)&&freed===hostages.length&
 const tgtLeft=()=>enemies.filter(e=>e.target&&e.alive).length;
 function updPlayer(dt){
  if(P.bolt>0)P.bolt-=dt;if(P.gcd>0)P.gcd-=dt;if(P.scd>0)P.scd-=dt;if(P.safe&&(Math.hypot(P.x-CFG.start.x,P.z-CFG.start.z)>5||(CFG.safeT&&stats.t>CFG.safeT)))P.safe=false;const w=W[P.w];
+ if(P.arl>0){P.arl-=dt;if(P.arl<=0&&P.am[P.w]<=0)reload();}
  if(P.reload>0){P.reload-=dt;if(P.reload<=0){const n=Math.min(w.mag-P.am[P.w],P.rs[P.w]);P.am[P.w]+=n;P.rs[P.w]-=n;}}
  if(mDown&&w.auto&&(locked||fallback||MOB||PAD.on))fire();
  const wade=CFG.wade&&P.y<.5&&Math.abs(P.z)<CFG.wade?.6:1,grd=P.vy===0,sprint=(keys.ShiftLeft||TJ.run)&&!P.scoped&&!P.crouch&&!P.drag,sp=(P.drag?2.3:P.scoped?2:P.crouch?2.6:sprint?8.5:5)*wade*(W[P.w].mv||1);
@@ -33,7 +34,7 @@ function updPlayer(dt){
  hs=Math.hypot(P.vx,P.vz);P.moving=hs>.3?hs:0;
  P.slK+=((P.slide>0?1:0)-P.slK)*Math.min(1,dt*13);P.roll+=((P.slide>0?.11:P.mt?.07:0)-(l&&hs>1?mx/Math.max(1,l):0)*.02-P.roll)*Math.min(1,dt*9);P.fovK+=((P.car?Math.abs(P.car.v)*.3:P.slide>0?11:sprint&&hs>6?5:0)-P.fovK)*Math.min(1,dt*7);P.rec=Math.max(0,P.rec-dt*7);P.kp=Math.max(0,(P.kp||0)-dt*5.5);P.shk=Math.max(0,P.shk-dt*2.6);P.land=Math.max(0,P.land-dt*4.5);P.swT=Math.max(0,P.swT-dt);
  P.ph+=P.moving*dt*4.2/(1+P.moving*.12);P.amp+=((P.moving?Math.min(.85,.3+P.moving*.09)*(P.crouch?.6:1):0)-P.amp)*Math.min(1,dt*10);P.crk+=((P.car?.25:P.slide>0?1.35:P.crouch?1:P.mt?.75:0)-P.crk)*Math.min(1,dt*(P.slide>0?16:10));
- const fl=floorAt(P.x,P.z,P.y);if(!P.mt){P.vy-=20*dt;P.y+=P.vy*dt;if(P.y<=fl){if(P.vy<-5){P.land=Math.min(1,-P.vy/11);nz(.07,220,.12);}P.y=fl;P.vy=0;P.gy=fl;}}
+ const fl=floorAt(P.x,P.z,P.y);if(!P.mt){const gr=P.vy===0;P.vy-=20*dt;P.y+=P.vy*dt;if(gr&&HILL&&fl>.02&&P.y-fl<.5&&hillAt(P.x,P.z)>=fl-.01)P.y=fl;if(P.y<=fl){if(P.vy<-5){P.land=Math.min(1,-P.vy/11);nz(.07,220,.12);}P.y=fl;P.vy=0;P.gy=fl;}}
  if(WZ!==null&&P.z<WZ&&P.y<.6&&P.vy===0)for(let k=0;k<60;k++){const x=P.x+(k%2?1:-1)*Math.ceil(k/2)*.8;if(!blocked(x,WZ+.7,0,.4)){puff(new V3(P.x,.3,P.z),0xcfe0ea,.8,.8,new V3(0,2,0),.5);P.x=x;P.z=WZ+.7;P.y=0;P.vx=P.vz=0;P.slide=0;P.drag=null;nz(.2,500,.4);enemies.forEach(e=>hear(e,Ppos(),.4,16));say('You hauled yourself out of the water',2.5);break;}}
  const stp=Math.floor(P.ph/Math.PI);if(stp!==P.st){P.st=stp;if(P.moving&&P.vy===0){foot(.05*(P.crouch?.35:P.moving>6?1.5:1),surfAt(P));if(P.moving>6){enemies.forEach(e=>hear(e,Ppos(),.3,9));puff(new V3(P.x,P.y+.12,P.z),MS.env.dust,.22,.8,new V3(0,.3,0),.3);}}}
  if(P.scoped&&keys.ShiftLeft&&P.breath>0)P.breath=Math.max(0,P.breath-dt/4);else P.breath=Math.min(1,P.breath+dt/5);
