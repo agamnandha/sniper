@@ -45,7 +45,6 @@ function impact(b,h){const u=h.object.userData,e=u.ent,a=att(Math.hypot(h.point.
  if(e&&e.host){puff(h.point,0x8a1a12,.18);finish(false,'A hostage was hit.');return;}
  if(e&&e.guest){puff(h.point,0x8a1a12,.18);finish(false,'You shot a wedding guest.');return;}
  if(e&&e.friend){puff(h.point,0x8a1a12,.18);say('You hit one of your own.',3);friendDown(e);return;}
- if(e&&e.dog){puff(h.point,MS.night?0x6c7078:0xb9b4a8,.12);dogFlee(e);return;}
  if(e){if(!b.sg||!b.sg.h++)stats.hits++;puff(h.point,0x8a1a12,.18);puff(h.point.clone().addScaledVector(b.v,.002),0x6a1410,.13,.9);nz(.25*a,450,.1);nz(.3*a+.03,170,.09);tone(96,.16*a+.02,.1,'sine',58);if(u.part==='head')nz(.2*a+.03,3300,.03,'bandpass',0,2);
   const head=u.part==='head',part=head?'head':h.point.y-e.y<.75?'leg':'body',dmg=b.dmg>=100?100:b.dmg*(part==='leg'?.6:1);
   const ko=!!CFG.noKill&&b.wi===2;if(e.heavy&&!head&&!ko){tone(2100,.09*a+.03,.12,'triangle',1300);for(let i=0;i<3;i++){const cm=new THREE.Mesh(BX(.04,.04,.04),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true}));cm.position.copy(h.point);scene.add(cm);fx.push({m:cm,t:0,life:.4,k:'shell',v:new V3((Math.random()-.5)*4,1+Math.random()*2,(Math.random()-.5)*4)});}if(!impact.told){impact.told=true;say('Armoured. Aim for the head',3);}}
@@ -69,7 +68,7 @@ function kcHold(){const v=kc.victim,c=new V3(v.x,v.y+1.2,v.z),d=kc.dir.clone();d
 function updBullets(dt){if(!bullets.length)return;const list=hitList();
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i],step=b.v.clone().multiplyScalar(dt);step.y-=4.9*dt*dt;const L=step.length();
   rc.set(b.p,step.clone().divideScalar(L));rc.near=0;rc.far=L;const h=rc.intersectObjects(list,false)[0];b.t+=dt;
-  {const tm=h?h.distance/L:1,he=h&&h.object.userData.ent;for(const e of enemies){if(e===he||!e.alive||e.script||e.civ||e.dog||e.ride||(e.duel&&!e.stalk)||e.hidden||(e.nmT||0)>tNow)continue;const ex=e.x-b.p.x,ey=e.y+1.2-b.p.y,ez=e.z-b.p.z,t=Math.max(0,Math.min(tm,(ex*step.x+ey*step.y+ez*step.z)/(L*L))),qx=ex-step.x*t,qy=ey-step.y*t,qz=ez-step.z*t;
+  {const tm=h?h.distance/L:1,he=h&&h.object.userData.ent;for(const e of enemies){if(e===he||!e.alive||e.script||e.civ||e.ride||(e.duel&&!e.stalk)||e.hidden||(e.nmT||0)>tNow)continue;const ex=e.x-b.p.x,ey=e.y+1.2-b.p.y,ez=e.z-b.p.z,t=Math.max(0,Math.min(tm,(ex*step.x+ey*step.y+ez*step.z)/(L*L))),qx=ex-step.x*t,qy=ey-step.y*t,qz=ez-step.z*t;
    if(qx*qx+qy*qy+qz*qz<3.2){e.nmT=tNow+1.6;e.duck=.9;e.fl=.3;if(e.state==='patrol'||e.state==='search'){e.sus=Math.min(.95,e.sus+.3);bark(e,'search');}}}}
   if(!h&&b.life&&b.t>b.life){drop(b.m);bullets.splice(i,1);continue;}
   if(h){const th=pierce(b,h);if(th){const mt=h.object.userData.mt,d=b.v.clone().normalize();impact(b,h);b.p.copy(h.point).addScaledVector(d,th);b.dmg*=mt==='cloth'?.9:.6;b.v.multiplyScalar(.9);b.pen=(b.pen||0)+1;puff(b.p,0xcdb48a,.25);continue;}}
@@ -150,7 +149,7 @@ function droneStep(dt,mx,mz){DR.bat-=dt;if(DR.bat<=0){DR.bat=0;droneBack('The dr
  const c=Math.cos(P.yaw),sn=Math.sin(P.yaw),l=Math.hypot(mx,mz)||1,k=Math.min(1,Math.hypot(mx,mz))*11*dt,nx=DR.p.x+(mx*c+mz*sn)/l*k,nzz=DR.p.z+(-mx*sn+mz*c)/l*k;DR.alt=Math.max(P.y+3,Math.min(P.y+32,DR.alt+((keys.Space?1:0)-(keys.KeyC?1:0))*7*dt));
  const ny=Math.max(floorAt(nx,nzz,DR.p.y+40)+1.2,DR.p.y+(DR.alt-DR.p.y)*Math.min(1,dt*2.5)),to=new V3(Math.max(-BOUND,Math.min(BOUND,nx)),ny,Math.max(-BOUND,Math.min(BOUND,nzz))),d=to.clone().sub(DR.p),L=d.length();
  if(L>1e-4){rc.set(DR.p,d.clone().divideScalar(L));rc.near=0;rc.far=L+.5;if(!rc.intersectObjects(solids,false).length)DR.p.copy(to);else DR.p.y+=Math.min(.3,(DR.alt-DR.p.y)*dt);}
- const fx=-sn*Math.cos(P.pitch),fy=Math.sin(P.pitch),fz=-c*Math.cos(P.pitch);for(const e of enemies){if(!e.alive||e.spotted||e.hidden||e.civ||e.dog||e.duel)continue;const vx=e.x-DR.p.x,vy=e.y+1.2-DR.p.y,vz=e.z-DR.p.z,ds=Math.hypot(vx,vy,vz);
+ const fx=-sn*Math.cos(P.pitch),fy=Math.sin(P.pitch),fz=-c*Math.cos(P.pitch);for(const e of enemies){if(!e.alive||e.spotted||e.hidden||e.civ||e.duel)continue;const vx=e.x-DR.p.x,vy=e.y+1.2-DR.p.y,vz=e.z-DR.p.z,ds=Math.hypot(vx,vy,vz);
   if(ds<120&&(vx*fx+vy*fy+vz*fz)/ds>.975&&los(DR.p,new V3(e.x,e.y+1.2,e.z))){e.spotted=true;DR.tag++;tone(1400,.05,.07,'sine');say(`Guard tagged (${DR.tag})`,1);}}
  if(Math.random()<dt*9)nz(.02,2600,.07,'bandpass');}
 function droneCam(){if(!DR.on)return;camera.position.copy(DR.p);camera.lookAt(DR.p.x-Math.sin(P.yaw)*Math.cos(P.pitch),DR.p.y+Math.sin(P.pitch),DR.p.z-Math.cos(P.yaw)*Math.cos(P.pitch));if(camera.fov!==72){camera.fov=72;camera.updateProjectionMatrix();}}
@@ -168,5 +167,5 @@ function updGear(dt){
  for(const c of cams){if(c.dead)continue;c.t+=dt;const yaw=c.yaw0+Math.sin(c.t*.45)*c.sw;c.g.rotation.y=yaw;const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz),vis=d<(P.crouch?15:22)&&d>.4&&(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)/d>.84&&P.y<c.y+.5&&!P.safe&&los(new V3(c.x-Math.sin(yaw)*.4,c.y-.1,c.z-Math.cos(yaw)*.4),chest());
   if(vis){c.see+=dt*(MS.night&&!lit()?.55:1);if(!c.warn){c.warn=1;say('A camera is on you. Get out of its view',2);tone(1200,.04,.08);}if(c.see>=1.4){c.see=-6;camAlarm(c);}}else{c.see=c.see<0?Math.min(0,c.see+dt):Math.max(0,c.see-dt*.6);if(c.see<=0)c.warn=0;}
   c.led.material.color.set(vis?(Math.sin(tNow*24)>0?0xffffff:0xff3020):Math.sin(c.t*3)>0?0xff3020:0x401008);c.cone.material.opacity=vis?.11:.045;}
- for(let i=trips.length-1;i>=0;i--){const t=trips[i];if(tNow<t.arm)continue;if(enemies.some(e=>e.alive&&!e.ride&&!e.dog&&Math.abs(e.y-t.y)<1.2&&Math.hypot(e.x-t.x,e.z-t.z)<1.7)){world.remove(t.m);world.remove(t.ln);trips.splice(i,1);explode(new V3(t.x,t.y+.3,t.z));}}
+ for(let i=trips.length-1;i>=0;i--){const t=trips[i];if(tNow<t.arm)continue;if(enemies.some(e=>e.alive&&!e.ride&&Math.abs(e.y-t.y)<1.2&&Math.hypot(e.x-t.x,e.z-t.z)<1.7)){world.remove(t.m);world.remove(t.ln);trips.splice(i,1);explode(new V3(t.x,t.y+.3,t.z));}}
  const want=!!(TH&&!NV&&P.scoped&&!DR.on);if(want!==thOn){thermalSet(want);visFx();}else if(thOn){thT-=dt;if(thT<=0){thT=.3;thermalSet(true);}}}

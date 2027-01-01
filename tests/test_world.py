@@ -13,7 +13,7 @@ SURF="""()=>{const d=__d,P=d.P,o={err:''};try{d.audio();for(let k=0;k<8;k++){d.f
   const cls={};for(const b of d.boxes){if(!b.m||!b.m.userData.mt)continue;const k=d.surfAt({x:(b.x0+b.x1)/2,z:(b.z0+b.z1)/2,y:b.top});(cls[b.m.userData.mt]=cls[b.m.userData.mt]||{})[k]=1;}
   o.wood=Object.keys(cls.wood||{}).join();o.plaster=Object.keys(cls.plaster||{}).join();o.ground=d.surfAt({x:P.x,z:P.z,y:0});o.gs=d.groundSurf(new d.V3(P.x,0,P.z));
   const veh=d.world.children.find(q=>q.isGroup&&q.userData.metal);o.metal=veh?d.hitSurf({object:veh.children[0],point:new d.V3(),face:null}):-1;let n=0;for(let x=-60;x<=60;x+=4)for(let z=-60;z<=60;z+=4)if(d.pudAt(x,z))n++;o.pud=n;return o}"""
-ANIM="""()=>{const d=__d,P=d.P,e=d.en.find(e=>e.alive&&!e.dog&&!e.target&&e.y<1),H=e.h,o={};P.hp=1e9;P.safe=false;e.path=null;e.static=true;P.x=e.x-Math.sin(e.yaw)*14;P.z=e.z-Math.cos(e.yaw)*14;P.y=0;
+ANIM="""()=>{const d=__d,P=d.P,e=d.en.find(e=>e.alive&&!e.target&&e.y<1),H=e.h,o={};P.hp=1e9;P.safe=false;e.path=null;e.static=true;P.x=e.x-Math.sin(e.yaw)*14;P.z=e.z-Math.cos(e.yaw)*14;P.y=0;
   for(let i=0;i<20;i++)d.updEnemy(e,.05);o.carry=H.gun.rotation.x<-.2&&H.gun.rotation.y>.2;e.state='combat';e.sus=1;e.mode='peek';e.modeT=99;e.fireT=9;e.last={x:P.x,y:0,z:P.z};for(let i=0;i<30;i++)d.updEnemy(e,.05);o.aim=e.rdy>.9&&Math.abs(H.gun.rotation.y)<.05;
   const y0=H.up.rotation.y;e.fl=.225;e.flD={leg:false,s:1,f:1};d.updEnemy(e,.001);o.flinch=Math.abs(H.up.rotation.y-y0)>.3;e.fl=.225;e.flD={leg:true,s:1,f:1};d.updEnemy(e,.001);o.leg=H.hip.position.y<.8;e.fl=0;
   e.lnS=1;e.lnT=9;e.fireT=.3;for(let i=0;i<20;i++){e.lnT=9;e.fireT=.3;d.updEnemy(e,.05);}o.lean=H.up.rotation.z<-.1&&e.hits[1].position.x>.05;

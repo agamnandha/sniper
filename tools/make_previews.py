@@ -35,7 +35,7 @@ def levels(only=None):
         b,pg,errs=open_game(p,1600,900);tot=0
         for mi,v in VIEWS.items():
             if only and mi not in only: continue
-            px,pz,cx,cz,r=pg.evaluate("(i)=>{__d.load(i);const P=__d.P,E=__d.en.filter(e=>!e.dog);let cx=0,cz=0;for(const e of E){cx+=e.x;cz+=e.z;}cx/=E.length||1;cz/=E.length||1;let r=0;for(const e of E)r+=Math.hypot(e.x-cx,e.z-cz);return [P.x,P.z,cx,cz,r/(E.length||1)]}",mi)
+            px,pz,cx,cz,r=pg.evaluate("(i)=>{__d.load(i);const P=__d.P,E=__d.en;let cx=0,cz=0;for(const e of E){cx+=e.x;cz+=e.z;}cx/=E.length||1;cz/=E.length||1;let r=0;for(const e of E)r+=Math.hypot(e.x-cx,e.z-cz);return [P.x,P.z,cx,cz,r/(E.length||1)]}",mi)
             if v[0]=='o': a=.6+v[1]*1.57;cam=[[math.cos(a)*52,13,math.sin(a)*52],[0,3,0],50]
             elif v[0]=='e': R=min(48,r*1.25+16);a=math.atan2(pz-cz,px-cx)+[-.6,.6,2.3,3.9][v[1]];cam=[[cx+math.cos(a)*R,7+R*.2,cz+math.sin(a)*R],[cx,2.5,cz],50]
             else: cam=[v[1],v[2],v[3]]

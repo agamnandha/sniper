@@ -3,7 +3,32 @@
 // levels in three groups, with the chosen one described beside it), Weapons, Mods and Gear under tabs.
 let mnOn=false,MGUN=0,pick=0,MP='home',MG=0,QUICK=false,prevT=0,LD=0,tipI=Math.random()*8|0;
 const LVG=[['Dustline',()=>[TRAIN].concat(ORDER.slice(0,ORDER.indexOf(18)))],['Cold Front',()=>ORDER.slice(ORDER.indexOf(18))],['Special',()=>[HOLDI]]],
- TIPS=['Bullets take time to arrive and fall on the way. Hold over at distance.','Each site has a red alarm box. Shoot it and nobody can call for help.','In the scope, scroll to zoom and hold Shift to steady your aim.','Press Space twice at a wall or a crate to climb over it.','A thrown stone pulls a guard away from his post.','Markers for the task appear after 90 seconds. Settings can show them from the start.','Crouch while sprinting to slide. Jump during a slide to keep the speed.','Stars open parts in the workshop. Career points open gear.'];
+ // Tips for the loading screen. A pair is [keyboard wording, touch wording].
+ TIPS=['Bullets take time to arrive and fall on the way. Hold over at distance.','Shoot the red alarm box early. Once it is gone, nobody can call for help. It is marked in orange.',['In the scope, scroll to zoom and hold Shift to steady your aim.','In the scope, steady your aim before the shot. Wind and distance both move the bullet.'],
+  ['Press Space twice at a wall or a crate to climb over it.','Tap JUMP twice at a wall or a crate to climb over it.'],'A thrown stone pulls a guard away from his post.','Markers for the task appear after 90 seconds. Settings can show them from the start.','Crouch while sprinting to slide. Jump during a slide to keep the speed.','Stars open parts in the workshop. Career points open gear.',
+  'An empty magazine reloads by itself. Reload early behind cover and you will not be caught short.','Crouch and you are harder to see. Inside a bush you are almost invisible.','Once the alarm is up, reinforcements come and every guard sees further.','If a guard runs for the alarm, stop him or shoot the box before he reaches it.',
+  'Every slope can be climbed, but guards keep to the worn path.','Use a medkit before a fight, not in the middle of one.'],
+ LTIP={0:['Shoot the red alarm box before anything else. With it gone, nobody can call for help.','The commander wears a red beret. Once he is down, free the hostages and walk back to the flare.'],
+  1:['Shoot out a lamp and the ground under it goes dark. Guards see poorly at night.','Break the alarm box before you plant the first charge.'],
+  2:['Kill a driver, or put two rifle rounds into a vehicle, and the convoy stops.','The officer in the rear jeep runs when the shooting starts. Take him first if you can.'],
+  3:['Marksmen watch from the roofs. Find them before you show yourself.','Outside stairs lead up most buildings. Height gives you the shot.'],
+  5:['The boat sails in five minutes. Two charges sink it if you cannot get the shot.','Work forward to the tall stack in the yard for a view of the deck.'],
+  6:[['Nobody may die here. Knock a guard out from close up with E, or put him to sleep with a pistol dart.','Nobody may die here. Knock a guard out from close up, or put him to sleep with a pistol dart.'],'Shoot the green generator by the south fence and the floodlights go out for a while.'],
+  7:['Your team slows to a crawl under fire. Every attacker you drop gets them moving again.','From the second wave a marksman hunts you. Watch for the flash of his scope.'],
+  8:['Crouch behind the sandbags and stand to fire.','When the mortar starts ranging, do not stay in one place.'],
+  9:[['Wade under the bridge to set the charges. Wait for a vehicle on the span before you press B.','Wade under the bridge to set the charges. Wait for a vehicle on the span before you tap DETONATE.'],'A searchlight sweeps the river. Move when it has passed.'],
+  11:['The crates refill every minute. Use the lulls to restock.','When the mortar starts ranging, do not stay in one place.'],
+  12:['There is a hard crosswind. Use the wind marks in the scope, or work closer through the rocks.','Once they know you are there, the Broker is rushed to his plane. Stay quiet until you have the shot.'],
+  13:['Move while a dust front is passing. Hold still when it clears.','Shoot the alarm box while the dust hides you.'],
+  14:['Stay ahead of the mortar barrage. Keep pushing north.','Reload behind cover, not in the street.'],
+  15:['Jump the alley and press jump again to catch the far edge.','Get off the street early. A bin, a low roof or an outside stair will take you up.'],
+  16:['Hit the driver or the engine to stop a car. A bike stops when its rider goes down.','Cars pull alongside to ram the truck. Stop them before they get there.'],
+  17:[['Walk up to the jeep or the motorbike and press F. Keep aiming with the mouse while you drive.','Walk up to the jeep or the motorbike and tap USE. Keep aiming while you drive.'],'Ram the car or shoot it until it quits. Either stops the courier.'],
+  18:['Each camera sweeps slowly and shows a faint red cone. Stay out of the cone or shoot the camera out.','A camera that holds you for more than a second raises the alarm.'],
+  19:[['Night vision is X. The thermal scope is Z, and it makes every guard glow.','Night vision shows you the lake. The thermal scope makes every guard glow.'],'Keep away from the fires. Their light gives you away.'],
+  20:['A rifle round sets a drum off at once, and the drums beside it follow.','When every drum at a dump has gone, the tank goes too.'],
+  21:['Break a roadblock with rifle fire or a grenade, or leave the road and go round it.',['Press F at the jeep or the motorbike to drive.','Tap USE at the jeep or the motorbike to drive.']],
+  22:[['The worn path is their only way up your hill. Put tripwires (5) on it.','The worn path is their only way up your hill. Put tripwires on it.'],'When the charges turn red, shoot all three with the rifle.']},tipN={};
 // the preview pictures arrive as one object, IMG; each becomes a class that paints it as a background
 {const st=document.createElement('style');st.textContent=Object.keys(IMG).map(k=>`.pv-${k}{background-image:url(${IMG[k]})}`).join('');document.head.appendChild(st);}
 const grpOf=i=>Math.max(0,LVG.findIndex(g=>g[1]().includes(i)));
@@ -23,11 +48,15 @@ function menu(){if(NV||thOn||DR.on){NV=0;TH=0;DR.on=false;if(thOn)thermalSet(fal
 function preview(){clearTimeout(prevT);if(QUICK){load(pick);drawSketch();$('msk').classList.remove('old');return;}$('mbusy').hidden=false;const id=++LD;prevT=setTimeout(()=>{if(id!==LD||state!=='menu')return;load(pick);$('mbusy').hidden=true;drawSketch();$('msk').classList.remove('old');},320);}
 // The loading screen. It goes up before a map is built, stays while the first frames are drawn (shaders are compiled and
 // the still scenery is batched in those frames), and comes down as play starts. The mouse is asked for inside the click.
-function loadScr(name,tag,build,start){clearTimeout(prevT);$('mbusy').hidden=true;const L=$('load'),id=++LD;$('ldn').textContent=name;$('ldt').textContent=tag;$('ldp').textContent=TIPS[tipI++%TIPS.length];L.classList.remove('out');L.hidden=false;
+// hold keeps it up for at least that many milliseconds, so the tip can be read.
+const tipText=t=>Array.isArray(t)?t[MOB?1:0]:t;
+// The tip for a contract's loading screen: its own tips on the first visits, then the general ones in turn.
+function tipFor(i){const own=LTIP[i]||[],n=tipN[i]=tipN[i]===undefined?0:tipN[i]+1;return tipText(n<own.length?own[n]:TIPS[tipI++%TIPS.length]);}
+function loadScr(name,tag,build,start,tip,hold=0){clearTimeout(prevT);$('mbusy').hidden=true;const L=$('load'),id=++LD,tS=performance.now();$('ldn').textContent=name;$('ldt').textContent=tag;$('ldp').textContent=tip||tipText(TIPS[tipI++%TIPS.length]);L.classList.remove('out');L.hidden=false;
  if(start&&!MOB&&!PAD.on&&performance.now()-escT>1350)lock();
  const down=()=>{L.classList.add('out');setTimeout(()=>{if(id===LD)L.hidden=true;},280);};
- requestAnimationFrame(()=>setTimeout(()=>{if(id!==LD)return;build();let n=0;const t0=performance.now(),k=()=>{if(id!==LD)return;if(++n<10&&performance.now()-t0<1200){requestAnimationFrame(k);return;}if(start)start();const t1=performance.now(),h=()=>{if(id!==LD)return;if(!start||state==='play'||performance.now()-t1>1700)down();else requestAnimationFrame(h);};h();};requestAnimationFrame(k);},0));}
-function deploy(i,after){const st=()=>{play();if(after)after();};if(QUICK){load(i);st();return;}loadScr(MISSIONS[i].name,MISSIONS[i].tag,()=>load(i),st);}
+ requestAnimationFrame(()=>setTimeout(()=>{if(id!==LD)return;build();let n=0;const t0=performance.now(),k=()=>{if(id!==LD)return;if((++n<10&&performance.now()-t0<1200)||performance.now()-tS<hold){requestAnimationFrame(k);return;}if(start)start();const t1=performance.now(),h=()=>{if(id!==LD)return;if(!start||state==='play'||performance.now()-t1>1700)down();else requestAnimationFrame(h);};h();};requestAnimationFrame(k);},0));}
+function deploy(i,after){const st=()=>{play();if(after)after();};if(QUICK){load(i);st();return;}const tip=tipFor(i);loadScr(MISSIONS[i].name,MISSIONS[i].tag,()=>load(i),st,tip,tipN[i]<2?3000:1400);}
 $('kit').onclick=e=>{const mq=e.target.closest('.mg');if(mq){MGUN=+mq.dataset.q;kitUI();return;}if(e.target.closest('#kgall')){SET.gearAll=SET.gearAll?0:1;saveSet();kitUI();return;}const wt=e.target.closest('.kt');if(wt){if(!wt.disabled){attToggle(wt.dataset.g,wt.dataset.t);saveSet();kitUI();}return;}const wa=e.target.closest('.ka');if(wa){SET.arm=SET.arm||{};SET.arm[wa.dataset.q]=wa.dataset.a;saveSet();kitUI();return;}const b=e.target.closest('.kg');if(!b||b.disabled)return;const k=b.dataset.k;SET.kit=SET.kit||{};SET.kit[k]=SET.kit[k]===0?1:0;saveSet();kitUI();};
 $('dlist').onclick=e=>{const b=e.target.closest('.df');if(!b)return;diff=+b.dataset.i;try{localStorage.setItem('dustline-diff3',diff);}catch(e){}menu();};
 $('mlist').onclick=e=>{const b=e.target.closest('.ms');if(!b)return;if(b.dataset.r){runStart();return;}const d=!!b.dataset.d,ch=d!==dailyOn;dailyOn=d;pick=d?DAILY.mi:+b.dataset.i;menu();if(pick!==MI||ch)preview();};

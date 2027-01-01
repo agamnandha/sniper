@@ -28,7 +28,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - Guards that carry their weapons low and shoulder them to fight, flinch by where they are hit, limp, lean out past cover, and fall knees first
 - Sound by surface: footsteps and bullet strikes differ on sand, stone, wood, metal, snow, sandbags and standing water, and rain drips in puddles
 - Bullet drop and wind, with wind marks and a ranged scope
-- Guard types: heavies, spotters, marksmen and guard dogs that bark but do not bite
+- Guard types: heavies, spotters and marksmen
 - Weather: dust fronts and rain that change what guards can see and hear
 - Yellow markers over every place you still have to go
 - A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
@@ -100,7 +100,7 @@ The pictures are kept in the repository, so a normal build needs nothing extra. 
 | `00-setup` to `04-extra-world-props` | renderer, textures, boxes and props, the scenery beyond the map |
 | `04b-detail` | bevelled boxes, the dressing for crates, containers, sandbags, drums, wheels and vehicles, and buildings with rooms |
 | `05-collision-nav`, `06-people` | collision, navigation graph, the human model |
-| `07` to `10` | first-person weapon models, weather, guard types and dogs, vehicles (the convoy and the ones you drive) |
+| `07` to `10` | first-person weapon models, weather, guard types, vehicles (the convoy and the ones you drive) |
 | `07b-visuals` | the look: haze, sky and clouds, mountains, water, the surface layers (chipped paint, plaster over brick, grime, puddles), the scene cube map, and the film pass |
 | `07c-batch` | drawing: still meshes that share a material are drawn together, and leave the batch the moment they move, change or go |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |

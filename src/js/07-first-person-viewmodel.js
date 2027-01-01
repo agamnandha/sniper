@@ -77,7 +77,7 @@ function emk(){const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHei
  const x=emkX;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);if(state!=='play'||kc||!P)return;
  const u=Math.min(w,h),s=Math.max(6,Math.min(10,u*.013))*(MOB?1.3:1),scR=u*.38,rx=Math.min(w*.34,u*.5),ry=h*.34,edge=[];x.lineJoin='round';
  for(const e of enemies){if(!e.alive||e.hidden||!e.g.visible||e.civ||e.dum)continue;const cmb=e.state==='combat'&&!e.duel;if(!(cmb||(e.spotted&&!e.duel)||e.ping>0))continue;
-  emkV.set(e.x,e.y+(e.dog?1.25:e.heavy?2.55:2.25)-.6*e.cr,e.z).applyMatrix4(camera.matrixWorldInverse);const cx=emkV.x,cz=emkV.z,d=Math.hypot(e.x-P.x,e.z-P.z);emkV.applyMatrix4(camera.projectionMatrix);
+  emkV.set(e.x,e.y+(e.heavy?2.55:2.25)-.6*e.cr,e.z).applyMatrix4(camera.matrixWorldInverse);const cx=emkV.x,cz=emkV.z,d=Math.hypot(e.x-P.x,e.z-P.z);emkV.applyMatrix4(camera.projectionMatrix);
   const px=(emkV.x*.5+.5)*w,py=(-emkV.y*.5+.5)*h,on=cz<0&&px>12&&px<w-12&&py>12&&py<h-12&&(!P.scoped||Math.hypot(px-w/2,py-h/2)<scR);
   if(on){x.globalAlpha=cmb&&e.see?1:.62;x.fillStyle=EC().en;x.strokeStyle=e.target?'#ffe08a':'rgba(0,0,0,.75)';x.lineWidth=e.target?2:1.5;x.beginPath();
    if(e.target){const q=s*1.15;x.moveTo(px,py);x.lineTo(px+q,py-q*1.3);x.lineTo(px,py-q*2.6);x.lineTo(px-q,py-q*1.3);}else{x.moveTo(px,py);x.lineTo(px+s,py-s*1.5);x.lineTo(px-s,py-s*1.5);}
@@ -89,12 +89,14 @@ function emk(){const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHei
   x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=4;x.fillText(Math.round(d)+' m',ex-Math.sin(a)*s*2.6,ey+Math.cos(a)*s*2.6);x.shadowBlur=0;}
  // objectives: a yellow marker over every place the player still has to go, and an arrow at the screen edge when it is out of view
  // They hold back at first so the player finds the way in: shown once no guard is left standing, or ninety seconds in. Settings can show them from the start or hide them.
- const G=[],gm=SET.mk||0,gOn=gm===1||MS.train||(gm===0&&(stats.t>=90||!enemies.some(e=>e.alive&&!e.dog&&!e.civ&&!e.dum&&!e.script)));
+ // The alarm box is marked in orange from the start, until it is shot out or has gone off.
+ const G=[],gm=SET.mk||0,gOn=gm===1||MS.train||(gm===0&&(stats.t>=90||!enemies.some(e=>e.alive&&!e.civ&&!e.dum&&!e.script)));
  if(gOn){for(const o of hostages)if(!o.freed)G.push([o.x,o.y+1.85,o.z,'FREE']);
  for(const c of charges)if(!c.done)G.push([c.m.position.x,c.m.position.y+.55,c.m.position.z,CFG.docs?'TAKE':'PLANT']);
  if(convoy&&!convoy.halted&&convoy.t<=0&&vehicles[0])G.push([vehicles[0].x,3.3,vehicles[0].z,'STOP']);
  if(CFG.marks)for(const m of CFG.marks())if(m[2]!=='#e8452c')G.push([m[0],floorAt(m[0],m[1],P.y+1)+2.3,m[1],m[4]||'GO']);
  if(allDone()&&!CFG.noExfil)G.push([EX.x,EX.y+2.4,EX.z,/oard/.test(CFG.exLabel||'')?'BOARD':'EXIT']);}
+ if(gm!==2&&CFG.alarm&&alarm.pos&&!alarm.on)G.push([alarm.pos.x,(CFG.alarm.y||0)+3.35,alarm.pos.z,'ALARM',0,'#ff8a2a']);
  for(const q of grenades)if(q.en)G.push([q.p.x,q.p.y+.6,q.p.z,'GRENADE',0,'#ff3b2b']);
  const gs=s*1.45,bob=Math.sin(performance.now()/240)*gs*.22,GY='#f2d04a';x.font=`700 ${Math.round(s*1.6)}px "Barlow Condensed",system-ui,sans-serif`;x.lineWidth=2;x.strokeStyle='rgba(0,0,0,.85)';
  G.forEach(g=>{g[4]=Math.hypot(g[0]-P.x,g[2]-P.z);});G.sort((a,b)=>a[4]-b[4]);

@@ -9,7 +9,7 @@ DRAW="""()=>{const d=__d,B=d.BAT,R=d.renderer,I=R.info,gl=R.getContext(),o={};fo
   const show=on=>{for(const b of B.list()){if(!b.m)continue;b.m.visible=on;for(const s of b.src)if(s.q)s.q.layers.mask=on?2:1;}};
   B.hold=true;I.autoReset=false;I.reset();d.drawFrame();o.calls=I.render.calls;const a=grab();show(false);I.reset();d.drawFrame();o.calls0=I.render.calls;const b=grab();show(true);I.autoReset=true;B.hold=false;
   let diff=0,lit=0;for(let i=0;i<a.length;i+=4){if(a[i]+a[i+1]+a[i+2]>30)lit++;if(Math.abs(a[i]-b[i])>24||Math.abs(a[i+1]-b[i+1])>24||Math.abs(a[i+2]-b[i+2])>24)diff++;}o.diff=diff/(w*h);o.lit=lit/(w*h);
-  let g=0;const e=d.en.find(e=>e.alive&&!e.dog);if(e)e.g.traverse(q=>{if(q.isMesh&&q.material.visible!==false)g++;});o.guard=g;return o}"""
+  let g=0;const e=d.en.find(e=>e.alive);if(e)e.g.traverse(q=>{if(q.isMesh&&q.material.visible!==false)g++;});o.guard=g;return o}"""
 # a batched wall still stops a line of sight, a smashed crate leaves its batch, and so does anything that moves or is repainted
 LOGIC="""()=>{const d=__d,B=d.BAT,o={};const rec=q=>{for(const b of B.list())for(const s of b.src)if(s.q===q)return {b,s};return null;},gone=r=>{const a=r.b.m?r.b.m.geometry.attributes.position.array:null;if(!a)return true;for(let i=r.s.o*3;i<(r.s.o+r.s.c)*3;i++)if(a[i]!==0)return false;return true;};
   const wall=d.solids.find(q=>rec(q)&&q.geometry.parameters&&q.geometry.parameters.height>=2&&q.geometry.parameters.width>=2&&q.geometry.parameters.depth<=.8);o.wall=!!wall;

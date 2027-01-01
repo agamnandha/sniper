@@ -23,7 +23,7 @@ function pen(x,z,y,r){let p=0;for(const b of boxes)if(b.top>y+.5&&b.bot<y+1.7&&x
 function moveEnt(o,dx,dz,r){const ok=(x,z)=>{if(!blocked(x,z,o.y,r))return true;const p=pen(o.x,o.z,o.y,r);return p>0&&Math.abs(x)<=BOUND&&Math.abs(z)<=BOUND&&!(WZ!==null&&z<WZ&&o.y<.6)&&pen(x,z,o.y,r)<=p;};
  if(ok(o.x+dx,o.z))o.x+=dx;if(ok(o.x,o.z+dz))o.z+=dz;}
 function canWalk(a,b){const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),n=Math.max(1,Math.ceil(d/.4));let y=a.y;
- for(let i=1;i<=n;i++){const x=a.x+dx*i/n,z=a.z+dz*i/n,f=floorAt(x,z,y);if(y-f>1.6)return false;y=f;if(blocked(x,z,y,.4))return false;}
+ for(let i=1;i<=n;i++){const x=a.x+dx*i/n,z=a.z+dz*i/n,f=floorAt(x,z,y);if(y-f>1.6)return false;if(HILL&&f>0&&Math.abs(f-y)>.34&&f===hillAt(x,z))return false;y=f;if(blocked(x,z,y,.4))return false;}
  return Math.abs(y-b.y)<.9;}
 function buildNav(){nodes=manual.map(n=>({x:n.x,y:n.y,z:n.z,adj:[]}));
  for(const b of boxes)if(b.nav&&b.bot<.2&&!b.nn)for(const sx of[-1,1])for(const sz of[-1,1]){const x=(sx<0?b.x0:b.x1)+sx*1.2,z=(sz<0?b.z0:b.z1)+sz*1.2;

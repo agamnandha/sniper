@@ -8,10 +8,10 @@ CRATE="""()=>{const d=__d,V3=d.V3,cr=d.solids.find(o=>o.userData.mt==='wood'&&o.
 DRUM="""()=>{const d=__d,dr=d.drums[0],near=d.drums.filter(q=>q!==dr&&Math.hypot(q.x-dr.x,q.z-dr.z)<6.5).length;d.P.hp=1e9;d.impact({dmg:50,wi:1,v:new d.V3(1,0,0)},{object:dr.m,point:new d.V3(dr.x,.6,dr.z)});
   const fuse=dr.fuse-d.tNow;for(let i=0;i<200;i++){d.tNow+=.05;d.updBoom(.05);}return {fuse,dead:dr.dead,near,deadAll:d.drums.filter(q=>q.dead).length}}"""
 GEAR="""()=>{const d=__d,P=d.P,o={};P.hp=1e9;P.safe=true;const cv=document.querySelector('canvas');d.toggleNV();o.nv=[d.NV,cv.style.filter.includes('hue-rotate')];d.toggleNV();o.nvOff=!cv.style.filter.includes('hue-rotate');
-  const e=d.en.filter(e=>e.alive&&!e.dog)[0];d.toggleTH();P.w=0;P.scoped=true;d.updGear(.02);let hot=0;e.g.traverse(q=>{if(q.isMesh&&q.material===d.thMat)hot++;});o.hot=hot;P.scoped=false;d.updGear(.02);let left=0;d.en.forEach(g=>g.g.traverse(q=>{if(q.isMesh&&q.material===d.thMat)left++;}));o.left=left;d.toggleTH();
+  const e=d.en.filter(e=>e.alive)[0];d.toggleTH();P.w=0;P.scoped=true;d.updGear(.02);let hot=0;e.g.traverse(q=>{if(q.isMesh&&q.material===d.thMat)hot++;});o.hot=hot;P.scoped=false;d.updGear(.02);let left=0;d.en.forEach(g=>g.g.traverse(q=>{if(q.isMesh&&q.material===d.thMat)left++;}));o.left=left;d.toggleTH();
   d.droneToggle();o.drone=d.DR.on;const x0=P.x,z0=P.z,p0=d.DR.p.clone();d.keys.KeyW=true;for(let i=0;i<40;i++){d.tNow+=.05;d.updPlayer(.05);}d.keys.KeyW=false;o.flew=d.DR.p.distanceTo(p0);o.still=Math.hypot(P.x-x0,P.z-z0);
-  const t=d.en.filter(g=>g.alive&&!g.dog&&!g.spotted)[0];d.DR.p.set(t.x+6,t.y+9,t.z+6);d.DR.alt=d.DR.p.y;const ex=t.x-d.DR.p.x,ey=t.y+1.2-d.DR.p.y,ez=t.z-d.DR.p.z;P.yaw=Math.atan2(-ex,-ez);P.pitch=Math.atan2(ey,Math.hypot(ex,ez));d.updPlayer(.02);o.tagged=t.spotted;d.droneToggle();o.back=!d.DR.on;
-  P.yaw=0;P.pitch=0;d.placeTrip();const tr=d.trips[0],v=d.en.filter(g=>g.alive&&!g.dog)[0];P.x+=30;v.x=tr.x+.5;v.z=tr.z;v.y=tr.y;d.tNow+=2;d.updGear(.02);o.trip=[P.trip,d.trips.length,!v.alive];
+  const t=d.en.filter(g=>g.alive&&!g.spotted)[0];d.DR.p.set(t.x+6,t.y+9,t.z+6);d.DR.alt=d.DR.p.y;const ex=t.x-d.DR.p.x,ey=t.y+1.2-d.DR.p.y,ez=t.z-d.DR.p.z;P.yaw=Math.atan2(-ex,-ez);P.pitch=Math.atan2(ey,Math.hypot(ex,ez));d.updPlayer(.02);o.tagged=t.spotted;d.droneToggle();o.back=!d.DR.on;
+  P.yaw=0;P.pitch=0;d.placeTrip();const tr=d.trips[0],v=d.en.filter(g=>g.alive)[0];P.x+=30;v.x=tr.x+.5;v.z=tr.z;v.y=tr.y;d.tNow+=2;d.updGear(.02);o.trip=[P.trip,d.trips.length,!v.alive];
   P.safe=false;const c=d.mkCam(P.x,P.y+3,P.z-10,Math.PI,.01);for(let i=0;i<60;i++){d.tNow+=.05;d.updGear(.05);}o.cam=[c.see<0,!!d.stats.seen];d.impact({dmg:50,wi:1,v:new d.V3(0,0,-1)},{object:c.b,point:new d.V3(c.x,c.y,c.z)});o.camDead=c.dead;return o}"""
 def main():
     build_page();ok=True
@@ -34,11 +34,11 @@ def main():
         ok&=check('Gadgets: the drone flies, tags a guard and comes back while the player stays put',r['drone'] and r['flew']>5 and r['still']<.01 and r['tagged'] and r['back'],r)
         ok&=check('Gadgets: a tripwire goes off under a guard',r['trip']==[1,0,True],r)
         ok&=check('Gadgets: a camera raises the alarm and can be shot out',r['cam']==[True,True] and r['camDead'],r);quit_contract(pg)
-        pg.evaluate("()=>{__d.SET.lock=0;localStorage.removeItem('dustline-run1')}");pg.dispatch_event('.ms.run','click');pg.wait_for_timeout(1200)
+        pg.evaluate("()=>{__d.SET.lock=0;localStorage.removeItem('dustline-run1')}");pg.dispatch_event('.ms.run','click');pg.wait_for_timeout(700)  # read the result before the 1.5 s mouse-lock check, which pauses a page that cannot lock
         r=pg.evaluate("()=>({n:__d.RUN.list.length,state:__d.state})");ok&=check('Run: starts on a random contract',r['n']==5 and r['state']=='play',r)
         r=pg.evaluate("()=>{const d=__d;d.stats.t=100;d.finish(true,'ok');return {again:document.getElementById('again').hidden,btn:[...document.querySelectorAll('#erun [data-p]')].map(b=>b.dataset.p)}}")
         ok&=check('Run: a win offers three upgrades and no redeploy',r['again'] and len(r['btn'])==3,r)
-        pg.click('#erun [data-p="%s"]'%r['btn'][0]);pg.wait_for_timeout(1200);r2=pg.evaluate("()=>({i:__d.RUN.i,perks:__d.RUN.perks,state:__d.state})");ok&=check('Run: the upgrade is kept and the next contract starts',r2['i']==1 and r2['perks']==[r['btn'][0]] and r2['state']=='play',r2)
+        pg.click('#erun [data-p="%s"]'%r['btn'][0]);pg.wait_for_timeout(700);r2=pg.evaluate("()=>({i:__d.RUN.i,perks:__d.RUN.perks,state:__d.state})");ok&=check('Run: the upgrade is kept and the next contract starts',r2['i']==1 and r2['perks']==[r['btn'][0]] and r2['state']=='play',r2)
         r=pg.evaluate("()=>{const d=__d;d.finish(false,'dead');return {run:d.RUN,best:d.runBest,saved:localStorage.getItem('dustline-run1'),txt:document.getElementById('erun').innerText}}")
         ok&=check('Run: dying ends the run and the score is kept as the best',r['run'] is None and r['best']>0 and r['saved']==str(r['best']) and 'RUN OVER' in r['txt'].upper(),r)
         ok&=check('no page errors',not errs,errs[:3])

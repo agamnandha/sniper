@@ -39,6 +39,17 @@ def main():
         pg.dispatch_event('#p-md .kw:not([hidden]) .kt[data-t="bipod"]','click');pg.wait_for_timeout(500);c=pg.evaluate(PIX);vm=pg.evaluate("()=>[__d.VM.guns.length,Object.keys(__d.GPIC).length]")
         ok&=check('Workshop: the picture is drawn live and shows the gun',a['live'] and a['shown']=='block' and a['n']>2000,a)
         ok&=check('Workshop: fitting a part changes the picture and taking it off changes it back',b['n']>a['n']+150 and b['h']!=a['h'] and c['h']==a['h'] and vm[1]==2,[a,b,c,vm])
+        # the health bar and the hold bar are plain bars again, the alarm box is marked until it is broken, and no dog is left
+        start(pg,0,wait=1200);r=pg.evaluate("""()=>{const d=__d,o={};const g=q=>{const b=document.querySelector(q),i=b.firstElementChild,cs=getComputedStyle(b),r=b.getBoundingClientRect(),f=i.getBoundingClientRect();return [cs.paddingLeft,cs.clipPath,cs.display,Math.round(f.left-r.left),Math.round(r.height)];};
+          o.hp=g('#hp .bar');document.querySelector('#hint .bar').style.display='block';o.hint=g('#hint .bar');o.home=getComputedStyle(document.querySelector('.bars .bar')).clipPath!=='none';
+          const c=document.getElementById('emk'),n=()=>{d.emk();const x=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let k=0;for(let i=0;i<x.length;i+=4)if(x[i]>240&&Math.abs(x[i+1]-138)<14&&Math.abs(x[i+2]-42)<20&&x[i+3]>200)k++;return k;};
+          d.P.yaw=Math.atan2(-(d.alarm.pos.x-d.P.x),-(d.alarm.pos.z-d.P.z));d.P.pitch=-.08;d.updCamera&&d.updCamera();d.drawFrame();o.before=n();d.breakAlarm(new d.V3(d.alarm.pos.x,2.5,d.alarm.pos.z));o.after=n();o.tail=d.en.filter(e=>e.h.tail||e.dog).length;return o}""")
+        ok&=check('Health bar: a plain bar that fills from its left edge, as does the hold bar, while the menu keeps its slanted bars',r['hp']==['0px','none','block',0,10] and r['hint'][:4]==['0px','none','block',0] and r['home'],r)
+        ok&=check('Alarm box: marked in orange while it can be used, and the marker goes when it is shot out',r['before']>60 and r['after']==0,r)
+        ok&=check('Guard dog: gone',r['tail']==0,r);quit_contract(pg)
+        r=pg.evaluate("""async()=>{const d=__d,o={};o.first=d.tipFor(0);o.second=d.tipFor(0);o.third=d.tipFor(0);o.every=d.ORDER.every(i=>(d.LTIP[i]||[]).length>=2);o.general=d.TIPS.length;
+          const t0=performance.now();await new Promise(r=>d.loadScr('Test','Hold',()=>{},()=>{o.held=performance.now()-t0;r();},'A tip',2600));return o}""")
+        ok&=check('Loading tips: a contract shows its own tips first, every contract has some, and the screen stays up long enough to read one','alarm box' in r['first'] and r['second']!=r['first'] and r['third'] not in (r['first'],r['second']) and r['every'] and r['general']>=12 and r['held']>=2600,r)
         ok&=check('no page errors',not [e for e in errs if 'ERR_' not in e],errs[:3])
     return 0 if ok else 1
 if __name__=='__main__': sys.exit(main())

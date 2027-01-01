@@ -35,7 +35,7 @@ function driveStep(dt,mx,mz){const r=P.car,bike=r.k==='bike',th=-Math.max(-1,Mat
  const sp=Math.abs(r.v),dy=-sx*r.grip*dt*Math.min(1,sp/4)*(r.v<0?-1:1)*(1-.5*sp/r.max);r.yaw+=dy;P.yaw+=dy;r.st+=(sx-r.st)*Math.min(1,dt*8);
  const fx=-Math.sin(r.yaw),fz=-Math.cos(r.yaw),nx=r.x+fx*r.v*dt,nzz=r.z+fz*r.v*dt,hl=(r.len/2-.3)*(r.v<0?-1:1),rad=bike?.45:.95,hit=(x,z)=>blocked(x,z,0,rad)||floorAt(x,z,.2)>0;
  if(hit(nx+fx*hl,nzz+fz*hl)||hit(nx,nzz)){if(sp>5){P.shk=Math.max(P.shk,Math.min(1.2,sp*.07));nz(.3,260,.2);tone(80,.2,.15,'sawtooth',50);if(sp>12)hurt(Math.round((sp-8)*(bike?1.6:.8)));}r.v*=-.25;}else{r.x=nx;r.z=nzz;}
- if(sp>6)for(const e of enemies)if(e.alive&&!e.ride&&!e.dog&&!e.civ&&Math.abs(e.y)<1&&Math.hypot(e.x-(r.x+fx*hl),e.z-(r.z+fz*hl))<(bike?1:1.5)){kill(e,false,{blast:{x:r.x-fx,y:0,z:r.z-fz}});r.v*=bike?.6:.85;P.shk=Math.max(P.shk,.6);nz(.3,200,.15);}
+ if(sp>6)for(const e of enemies)if(e.alive&&!e.ride&&!e.civ&&Math.abs(e.y)<1&&Math.hypot(e.x-(r.x+fx*hl),e.z-(r.z+fz*hl))<(bike?1:1.5)){kill(e,false,{blast:{x:r.x-fx,y:0,z:r.z-fz}});r.v*=bike?.6:.85;P.shk=Math.max(P.shk,.6);nz(.3,200,.15);}
  P.x=r.x;P.z=r.z;P.y=0;P.vy=0;
  r.et-=dt;if(r.et<=0){r.et=.1;nz(.03+.04*sp/r.max,70+sp*(bike?9:5),.13);if(bike)tone(60+sp*5,.015,.1,'sawtooth');if(sp>3)enemies.forEach(e=>{if(!e.ride)hear(e,Ppos(),.5,34);});}
  if(sp>5&&Math.random()<dt*14)puff(new V3(r.x-fx*hl,.2,r.z-fz*hl),MS.env.dust,.4,.8,new V3(0,.6,0),.3);rideSync(r,dt);}

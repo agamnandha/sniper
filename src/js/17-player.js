@@ -4,10 +4,10 @@ function throwS(){if(state!=='play'||P.scd>0||P.drag)return;P.scd=1.2;const dir=
 function updStones(dt){for(let i=stones.length-1;i>=0;i--){const g=stones[i];g.t-=dt;if(!g.rest){g.v.y-=14*dt;const step=g.v.clone().multiplyScalar(dt),L=step.length();rc.set(g.p,step.clone().divideScalar(L||1));rc.near=0;rc.far=L+.1;const h=rc.intersectObjects(solids,false)[0];let b=false;
    if(h&&h.face){const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);g.v.addScaledVector(n,-2*g.v.dot(n)).multiplyScalar(.3);g.p.copy(h.point).addScaledVector(n,.1);b=true;}else g.p.add(step);
    if(g.p.y<.07){g.p.y=.07;b=b||g.v.y<-1.5;g.v.y=Math.abs(g.v.y)*.25;g.v.x*=.5;g.v.z*=.5;if(g.v.length()<.6)g.rest=true;}
-   if(b&&!g.hit){g.hit=true;const a=att(Math.hypot(g.p.x-P.x,g.p.z-P.z),40);nz(.22*a,1800,.05,'bandpass');tone(600,.05*a,.05);noiseAt(g.p,18,.35);enemies.forEach(o=>{if(o.dog&&o.alive&&o.state!=='flee'&&Math.hypot(o.x-g.p.x,o.z-g.p.z)<24){o.fetch=14;o.state='patrol';o.spotted=false;o.tx=g.p.x;o.tz=g.p.z;o.route=null;}});}
+   if(b&&!g.hit){g.hit=true;const a=att(Math.hypot(g.p.x-P.x,g.p.z-P.z),40);nz(.22*a,1800,.05,'bandpass');tone(600,.05*a,.05);noiseAt(g.p,18,.35);}
    g.m.position.copy(g.p);}
   if(g.t<=0){drop(g.m);stones.splice(i,1);}}}
-function nearEnemy(){let b=null,bd=2.3;for(const e of enemies){if(!e.alive||e.ride||e.dog)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<bd&&Math.abs(e.y-P.y)<1.5){bd=d;b=e;}}
+function nearEnemy(){let b=null,bd=2.3;for(const e of enemies){if(!e.alive||e.ride)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<bd&&Math.abs(e.y-P.y)<1.5){bd=d;b=e;}}
  if(!b)return null;const behind=(P.x-b.x)*-Math.sin(b.yaw)+(P.z-b.z)*-Math.cos(b.yaw)<0;return b.state!=='combat'||behind?b:null;}
 function nearBody(){let b=null,bd=2.3;for(const e of enemies){if(e.alive||e.ride||e.dT<1)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<bd&&Math.abs(e.y-P.y)<1.5){bd=d;b=e;}}return b;}
 function useE(){if(P.drag){P.drag=null;tick(200,.04,.06);return;}const e=nearEnemy();

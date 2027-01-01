@@ -1,8 +1,8 @@
 // ---------- AI ----------
-function hear(o,p,s,r){if(r)r*=WX.hear;if(!o.alive||o.ride||o.script||o.dog||o.state==='combat'||o.state==='alarm'||o.state==='flee')return;if(r&&Math.hypot(o.x-p.x,o.z-p.z)>r)return;
+function hear(o,p,s,r){if(r)r*=WX.hear;if(!o.alive||o.ride||o.script||o.state==='combat'||o.state==='alarm'||o.state==='flee')return;if(r&&Math.hypot(o.x-p.x,o.z-p.z)>r)return;
  if(o.state==='patrol')bark(o,'search');o.state='search';o.sp={x:p.x,y:p.y||0,z:p.z};o.spT=7;o.spW=0;o.sus=Math.max(o.sus,s);o.route=null;}
 function raise(p){if(!alarm||alarm.on||!alarm.pos)return;if(p)alarm.know=p;if((alarm.runner&&alarm.runner.alive)||alarm.cool>0)return;
- const c=enemies.filter(e=>e.alive&&!e.static&&!e.dog&&!e.ride&&!e.target&&e.state!=='flee').sort((a,b)=>dist(a,alarm.pos)-dist(b,alarm.pos))[0];if(!c)return;
+ const c=enemies.filter(e=>e.alive&&!e.static&&!e.ride&&!e.target&&e.state!=='flee').sort((a,b)=>dist(a,alarm.pos)-dist(b,alarm.pos))[0];if(!c)return;
  if(alarm.sent>=3)return;alarm.sent++;c.state='alarm';c.useT=0;c.hes=2;c.route=null;c.spotted=true;alarm.runner=c;barkT=0;bark(c,'run');say('A guard is going for the alarm. Stop him or shoot the alarm box.',4);}
 function breakAlarm(p){if(!alarm.pos||alarm.on)return;const r=alarm.runner;alarm.pos=null;alarm.runner=null;alarm.lm.material.color.set(0x111111);puff(p,0xffd27a,.3);tick(1900,.06,.1);
  if(r&&r.alive){r.state='search';r.sp=alarm.know||{x:r.x,y:r.y,z:r.z};r.spT=8;r.spW=0;r.route=null;}say('Alarm box destroyed. They cannot call for help.',3.5);}
@@ -11,8 +11,8 @@ function soundAlarm(e){alarm.on=true;alarm.runner=null;stats.alarm=true;reinfT=1
 function combat(e){if(!e.alive||e.state==='combat'||e.ride)return;stats.seen=true;e.state='combat';e.sus=1;e.fireT=.9+Math.random()*.8;e.last=Ppos();e.lostT=0;e.spotted=true;e.route=null;e.fw=null;
  e.mode=!e.static&&e.flanker&&dist(e,P)>40?'flank':'peek';e.modeT=1.5+Math.random()*2;bark(e,'alert');
  enemies.forEach(o=>{if(o!==e&&dist(o,e)<35)hear(o,Ppos(),.85);});raise(Ppos());
- if(e.spot&&!e.called){e.called=true;say('The spotter has called in your position',4);tone(1200,.05,.08,'square');tone(1200,.05,.08,'square',0,.14);enemies.forEach(o=>{if(o!==e&&o.alive&&!o.dog&&!o.script&&!o.civ&&!o.duel&&!o.hunt&&!o.ride&&dist(o,e)<95){hear(o,Ppos(),.95);if(dist(o,P)<110)combat(o);}});}}
-function kill(e,head,info){if(e.dog){dogFlee(e);return;}if(!e.alive)return;e.alive=false;if(e.h.blob)e.h.blob.visible=false;if(e.glint)e.glint.visible=false;e.dT=0;stats.kills++;if(head)stats.hs++;hsT=1.1;$('hs').textContent=head?'Headshot':'Target down';
+ if(e.spot&&!e.called){e.called=true;say('The spotter has called in your position',4);tone(1200,.05,.08,'square');tone(1200,.05,.08,'square',0,.14);enemies.forEach(o=>{if(o!==e&&o.alive&&!o.script&&!o.civ&&!o.duel&&!o.hunt&&!o.ride&&dist(o,e)<95){hear(o,Ppos(),.95);if(dist(o,P)<110)combat(o);}});}}
+function kill(e,head,info){if(!e.alive)return;e.alive=false;if(e.h.blob)e.h.blob.visible=false;if(e.glint)e.glint.visible=false;e.dT=0;stats.kills++;if(head)stats.hs++;hsT=1.1;$('hs').textContent=head?'Headshot':'Target down';
  if(info&&info.ko){stats.kills--;if(head)stats.hs--;$('hs').textContent='Knocked out';}else if(CFG.noKill)finish(false,'The order was no bodies. A guard is dead.');
  if(e.target){say(CFG.targets>1?'Lieutenant down':'Target down');if(CFG.onDown)CFG.onDown();}else if(e.duel)say('Marksman down',3);
  const i=info||{};let ty=Math.random()<.5?'back':'front';
@@ -35,7 +35,7 @@ function killFx(e,head,pt,b){const dir=b.v.clone().normalize(),d=Math.hypot(e.x-
  const hs=$('hs'),n=KS.n;hs.textContent=(ko?'Knocked out':n===2?'Double kill':n===3?'Triple kill':n>3?n+' kills':head?'Headshot':'Target down')+(n>1&&head?' · headshot':'')+(d>=40?' · '+Math.round(d)+' m':'');hs.classList.remove('pop');void hs.offsetWidth;hs.classList.add('pop');hsT=1.5;
  if(!(head&&!ko&&smp('head',.7))){tone(72,.24,.24,'sine',36);nz(.15,230,.13);if(head){[2550,3034,3786,4684].forEach((f,q)=>tone(f*(.98+Math.random()*.04),.055-.009*q,.36-.05*q,'sine'));nz(.1,5200,.07,'bandpass',0,2);}}if(n>1)tone(520*Math.pow(1.122,Math.min(n,8)),.06,.16,'triangle',0,.08);
  try{if(MOB&&navigator.vibrate)navigator.vibrate(head?45:25);if(PAD.on)for(const g of navigator.getGamepads())if(g&&g.vibrationActuator)g.vibrationActuator.playEffect('dual-rumble',{duration:head?170:110,strongMagnitude:head?.9:.6,weakMagnitude:.5});}catch(er){}
- enemies.forEach(o=>{if(o!==e&&o.alive&&!o.dog&&!o.script&&!o.civ&&dist(o,e)<9){o.duck=Math.max(o.duck||0,.7);o.fl=Math.max(o.fl||0,.25);}});
+ enemies.forEach(o=>{if(o!==e&&o.alive&&!o.script&&!o.civ&&dist(o,e)<9){o.duck=Math.max(o.duck||0,.7);o.fl=Math.max(o.fl||0,.25);}});
  if(!e.ride&&!e.aboard){const k=big?3.4:1.8;e.kb={x:dir.x*k,z:dir.z*k};}if(CFG.heal&&!ko)P.hp=Math.min(P.max,P.hp+CFG.heal);
  if(ko)return;
  for(let i=0;i<(head?16:10);i++){const m=new THREE.Mesh(BX(.045,.045,.045),new THREE.MeshBasicMaterial({color:i%3?0x7a100c:0x4a0806,transparent:true}));m.position.copy(pt);scene.add(m);fx.push({m,t:0,life:.5+Math.random()*.4,k:'shell',v:dir.clone().multiplyScalar(2+Math.random()*(big?6:4)).add(new V3((Math.random()-.5)*3,.6+Math.random()*2.6,(Math.random()-.5)*3))});}
@@ -66,7 +66,7 @@ function guardAnim(e,dt){const H=e.h;if(!H.armed)return;const cb=e.state==='comb
  // the head's hit shape follows the lean so a round at the head he shows still lands
  if(e.hits[1])e.hits[1].position.x=Math.sin(-rz)*.9;}
 function limp(H,k){H.aR.sh.rotation.set(.5*(1-k)-.4*k,0,-.3-.5*k);H.aR.el.rotation.x=1.2*(1-k)+.2*k;H.aL.sh.rotation.set(1.2*(1-k)-.3*k,0,.7*(1-k)+.8*k);H.aL.el.rotation.x=.2;}
-function deathAnim(e,dt){const H=e.h,g=e.g;if(e.gone)return;if(e.dog){if(e.dT<1){e.dT=Math.min(1,e.dT+dt*3);g.rotation.z=e.dT*Math.PI/2;g.position.set(e.x,e.y+.12*e.dT,e.z);}return;}
+function deathAnim(e,dt){const H=e.h,g=e.g;if(e.gone)return;
  if(e.hatFx&&!e.hatFx.done){const q=e.hatFx,m=q.m;q.vy-=12*dt;m.position.x+=q.vx*dt;m.position.z+=q.vz*dt;m.position.y+=q.vy*dt;m.rotation.x+=q.sp*dt;m.rotation.z+=q.sp*.6*dt;if(m.position.y<=q.fl&&q.vy<0){m.position.y=q.fl;q.done=true;const fd=dist(e,P);if(fd<30)nz(.05*att(fd,12),2800,.05,'bandpass',0,3);}}
  if(e.kb&&e.dT<1){const q=e.kb,nx=e.x+q.x*dt,nzz=e.z+q.z*dt;if(!blocked(nx,nzz,e.y,.3)&&floorAt(nx,nzz,e.y+.3)>=e.y-.3){e.x=nx;e.z=nzz;}const f=Math.max(0,1-dt*4);q.x*=f;q.z*=f;}
  if(e.gd&&!e.gd.done){const q=e.gd,m=q.m;q.vy-=12*dt;m.position.x+=q.vx*dt;m.position.z+=q.vz*dt;m.position.y+=q.vy*dt;m.rotation.x+=q.sp*dt;if(m.position.y<=q.fl){m.position.y=q.fl;m.rotation.set(0,m.rotation.y,Math.PI/2);q.done=true;}}
@@ -97,7 +97,6 @@ function findCover(e){const pc=chest();for(const r of[3,6,10])for(let k=0;k<10;k
 function updEnemy(e,dt){
  if(e.ride){const v=e.ride;e.x=v.x+e.off.x;e.z=v.z+e.off.z;e.y=(v.ry||0)+e.off.y;}
  if(!e.alive){deathAnim(e,dt);return;}
- if(e.dog){dogStep(e,dt);return;}
  if(e.duel){if(e.stalk)updStalk(e,dt);else updDuel(e,dt);return;}
  if(e.hunt){updHunter(e,dt);return;}
  if(e.civ){if(e.tx===undefined){e.tx=e.x;e.tz=e.z;e.wait=1;e.sp=1.1;e.stk=0;}civStep(e,dt);return;}
