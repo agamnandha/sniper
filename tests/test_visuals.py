@@ -35,7 +35,7 @@ def main():
         ok&=check('Low: a lighter mountain mesh',r['GF']==0 and 5000<r['mtn']<14000,r)
         pg.wait_for_timeout(600);r=pg.evaluate(SURF);ok&=check('Low: the surface layers and the cube map are off',r['paint']+r['plaster']+r['grime']+r['pud']==0 and r['cube']==0,r);quit_contract(pg)
         pg.evaluate("()=>{__d.SET.gfx=1;__d.applyGfx()}");start(pg,6,wait=2500);pg.wait_for_timeout(600);r=pg.evaluate(SURF)
-        ok&=check('Rain: puddles spread and ripple, and the layers come back on Medium',r['rain']==1 and r['wet']>.7 and r['pud']>=1 and r['cube']==1,r);quit_contract(pg)
+        ok&=check('Rain: puddles spread and ripple, and the layers come back on Medium',r['rain']==1 and r['wet']>.4 and r['pud']>=1 and r['cube']==1,r);quit_contract(pg)
         pg.evaluate("()=>{__d.SET.gfx=2;__d.applyGfx()}");start(pg,16,wait=2500);pg.wait_for_timeout(1500)
         ok&=check('no shader or page errors on any of them',not errs,errs[:3])
     return 0 if ok else 1

@@ -83,7 +83,9 @@ const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],ra=[],
    mags[s]=B.mg;MZ[s]=h.mz-B.dz;ra[s].position.set(r[0],r[1],r[2]);la[s].position.set(h.l[0],h.l[1],h.l[2]);la[s].userData.y=h.l[1];});};
  [...mags,...la].forEach(m=>{if(m)m.userData.y=m.position.y;});
  const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd9a0,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));flash.scale.setScalar(.34);root.add(flash);
- root.scale.setScalar(.74);return{root,guns,arms,flash,MZ,mags,la,bolt,sup,arm:arm_,ly:0,lp:0,sx:0,sy:0,fl:0};})();
+ root.scale.setScalar(.74);// two gloved hands on a rope, for the helicopter insertion and extraction; drawn in the world rather than with the gun
+ const ropeRig=()=>{const R=new THREE.Group(),q=new THREE.Group();R.add(q);for(const s of[-1,1]){const a=new THREE.Group();a.position.set(s*.012,s<0?-.1:-.3,-.36);a.rotation.set(s<0?.9:.6,s*.42,0);q.add(a);bx(a,.07,.072,.4,0x4f5a38,0,0,.25,.012);bx(a,.078,.08,.05,0x3c4529,0,0,.075,.008);hand(a,s,s*1.5,[1.5,.25,1.3],.02);}return R;};
+return{root,guns,arms,flash,MZ,mags,la,bolt,sup,ropeRig,arm:arm_,ly:0,lp:0,sx:0,sy:0,fl:0};})();
 const FP=()=>state!=='title'&&state!=='menu'&&!kc&&!DR.on&&!BENCH;
 function vmMuzzle(){VM.root.updateMatrixWorld(true);return camera.localToWorld(VM.root.localToWorld(new V3(0,.012,VM.MZ[P.w])));}
 function updVM(dt){const g=VM.root,sl=P.slK,air=P.vy!==0,w=W[P.w];

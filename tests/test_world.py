@@ -13,8 +13,8 @@ SURF="""()=>{const d=__d,P=d.P,o={err:''};try{d.audio();for(let k=0;k<8;k++){d.f
   const cls={};for(const b of d.boxes){if(!b.m||!b.m.userData.mt)continue;const k=d.surfAt({x:(b.x0+b.x1)/2,z:(b.z0+b.z1)/2,y:b.top});(cls[b.m.userData.mt]=cls[b.m.userData.mt]||{})[k]=1;}
   o.wood=Object.keys(cls.wood||{}).join();o.plaster=Object.keys(cls.plaster||{}).join();o.ground=d.surfAt({x:P.x,z:P.z,y:0});o.gs=d.groundSurf(new d.V3(P.x,0,P.z));
   const veh=d.world.children.find(q=>q.isGroup&&q.userData.metal);o.metal=veh?d.hitSurf({object:veh.children[0],point:new d.V3(),face:null}):-1;let n=0;for(let x=-60;x<=60;x+=4)for(let z=-60;z<=60;z+=4)if(d.pudAt(x,z))n++;o.pud=n;return o}"""
-ANIM="""()=>{const d=__d,P=d.P,e=d.en.find(e=>e.alive&&!e.target&&e.y<1),H=e.h,o={};P.hp=1e9;P.safe=false;e.path=null;e.static=true;P.x=e.x-Math.sin(e.yaw)*14;P.z=e.z-Math.cos(e.yaw)*14;P.y=0;
-  for(let i=0;i<20;i++)d.updEnemy(e,.05);o.carry=H.gun.rotation.x<-.2&&H.gun.rotation.y>.2;e.state='combat';e.sus=1;e.mode='peek';e.modeT=99;e.fireT=9;e.last={x:P.x,y:0,z:P.z};for(let i=0;i<30;i++)d.updEnemy(e,.05);o.aim=e.rdy>.9&&Math.abs(H.gun.rotation.y)<.05;
+ANIM="""()=>{const d=__d,P=d.P,e=d.en.find(e=>e.alive&&!e.target&&e.y<1),H=e.h,o={};P.hp=1e9;P.safe=true;e.path=null;e.static=true;P.x=e.x-Math.sin(e.yaw)*14;P.z=e.z-Math.cos(e.yaw)*14;P.y=0;
+  for(let i=0;i<20;i++)d.updEnemy(e,.05);o.carry=H.gun.rotation.x<-.2&&H.gun.rotation.y>.2;P.safe=false;e.state='combat';e.sus=1;e.mode='peek';e.modeT=99;e.fireT=9;e.last={x:P.x,y:0,z:P.z};for(let i=0;i<30;i++)d.updEnemy(e,.05);o.aim=e.rdy>.9&&Math.abs(H.gun.rotation.y)<.05;
   const y0=H.up.rotation.y;e.fl=.225;e.flD={leg:false,s:1,f:1};d.updEnemy(e,.001);o.flinch=Math.abs(H.up.rotation.y-y0)>.3;e.fl=.225;e.flD={leg:true,s:1,f:1};d.updEnemy(e,.001);o.leg=H.hip.position.y<.8;e.fl=0;
   e.lnS=1;e.lnT=9;e.fireT=.3;for(let i=0;i<20;i++){e.lnT=9;e.fireT=.3;d.updEnemy(e,.05);}o.lean=H.up.rotation.z<-.1&&e.hits[1].position.x>.05;
   d.kill(e,false,{dir:new d.V3(-Math.sin(e.yaw),0,-Math.cos(e.yaw)).negate(),part:'body'});const ty=e.death;let mid=0;for(let i=0;i<200&&e.dT<1;i++){d.updEnemy(e,.02);if(e.dT>.25&&e.dT<.35)mid=H.hip.position.y;}
@@ -36,7 +36,7 @@ def main():
         start(pg,1,wait=2000);r=pg.evaluate("()=>{const d=__d,b=d.world.children.filter(q=>q.userData.mt==='bag');return {bags:b.filter(q=>!q.geometry.parameters&&q.visible).length,walls:b.filter(q=>q.geometry.parameters&&!q.visible&&d.solids.includes(q)).length}}")
         ok&=check('Props: sandbag walls are drawn as bags over an unseen wall that still stops rounds',r['bags']>=1 and r['bags']==r['walls'],r);quit_contract(pg)
         start(pg,6,wait=2000);r=pg.evaluate("()=>{const d=__d;let n=0;for(let x=-80;x<=80;x+=4)for(let z=-80;z<=80;z+=4)if(d.pudAt(x,z))n++;return {n,wet:d.VIS.S.sWet.value}}")
-        ok&=check('Surfaces: in rain a good share of the ground is puddle for the splash sounds',r['wet']>.7 and 150<r['n']<900,r);quit_contract(pg)
+        ok&=check('Surfaces: in rain a good share of the ground is puddle for the splash sounds',r['wet']>.4 and 80<r['n']<900,r);quit_contract(pg)
         ok&=check('no page errors',not [e for e in errs if 'ERR_' not in e],errs[:3])
     sys.exit(0 if ok else 1)
 if __name__=='__main__': main()

@@ -33,6 +33,7 @@ python3 tests/run_all.py         # or one file: python3 tests/test_smoke.py
 | `test_terrain.py` | Each raised start is a hill walked up and down on foot with no staircase, guards can path to the top, and a watch tower cannot be walked through |
 | `test_hands_bodies.py` | The detailed guns in the player's hands and the parts fitted to them, guards finding a body, seated vehicle crews, the rebuilt trucks and jeeps, Blackout's way in and the explosion sound |
 | `test_explosions_hud.py` | Explosion effects and camera shake, Border Run's pursuers and road marks, Blackout's pistol, automatic reloading, what shows through the scope, the retired duels, Overwatch's pace, the Workshop's live picture, the health bar, the alarm box marker and the loading tips |
+| `test_objectives.py` | The objective tasks (documents, bindings, charges, the case), the rope insertion and extraction on hostage contracts, the flare, per-contract puddles and the Holdout wave gaps |
 | `test_batch.py` | Still meshes are drawn in batches: far fewer draws for the same frame, a batched wall still blocks sight, and anything smashed, moved, repainted or hidden leaves its batch |
 | `test_menu.py` | The menu's home page and its tabbed pages on a desktop and a phone: every contract reachable in two taps, no page scrolling, weapons and mods apart, the picture on every level, weapon and piece of gear, the field of view limit, and the loading screen going up before a map is built and down as play starts |
 

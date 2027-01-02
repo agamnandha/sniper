@@ -1,7 +1,7 @@
 // ---------- loop ----------
 let last=performance.now();
 function loop(now){requestAnimationFrame(loop);if(mnOn!==(state==='menu')){mnOn=state==='menu';document.body.classList.toggle('mn',mnOn);}{const w=MOB&&(state==='play'||editing);if(tcEl.hidden===w)tcEl.hidden=!w;}fpsWatch(now-last);if(BENCH)benchTick(now-last);const rdt=Math.max(.001,Math.min(.05,(now-last)/1000)),dt=rdt*(kc&&state==='play'?.16:SLO>0&&state==='play'?(SLO-=rdt,.2):1);last=now;tNow+=dt;
- if(smoke){smoke.material.opacity=(.22+Math.sin(tNow*2)*.08)*Math.max(0,Math.min(1,(Math.hypot(camera.position.x-EX.x,camera.position.z-EX.z)-3.5)/6));smoke.scale.x=smoke.scale.z=1+Math.sin(tNow*1.3)*.08;}
+ if(flare)updFlare(flare,rdt);
  if(state==='play'){stats.t+=dt;
   if(convoy&&!convoy.halted){if(convoy.t>0){convoy.t-=dt;if(convoy.t<=0)say('The convoy is entering the canyon from the west',3.5);}
    else{vehicles.forEach(v=>{v.x+=6.5*dt;v.g.position.x=v.x;});if(vehicles[0].x>166)finish(false,'The convoy got through.');}}
@@ -14,7 +14,7 @@ function loop(now){requestAnimationFrame(loop);if(mnOn!==(state==='menu')){mnOn=
       if(P.z<WZ-.5&&P.y>1)finish(false,'You were still aboard when she cast off.');else if(tgtLeft()>0)say('The boat is casting off',3);}}
     else{sail.v=Math.min(4,sail.v+.4*dt);const dx=sail.v*dt;G.position.x+=dx;enemies.forEach(e=>{if(e.aboard){e.x+=dx;e.px=e.x;if(!e.alive)e.g.position.x+=dx;}});if(G.position.x>90&&tgtLeft()>0)finish(false,'The boat sailed with the target aboard.');}}}
   vehicles.forEach(v=>{if(v.dead){v.sm-=dt;if(v.sm<=0){v.sm=.35;puff(new V3(v.x+v.len/2-.6,1.5,0),0x2a2a2a,.5,1.4);}}});
-  if(!kc)updPlayer(dt);enemies.forEach(e=>updEnemy(e,dt));squad(dt);updBullets(dt);updGrenades(dt);updStones(dt);ambTick(rdt);
+  ropeTick(dt);if(!kc&&!(ROPE&&ROPE.hold))updPlayer(dt);jobTick(dt);enemies.forEach(e=>updEnemy(e,dt));squad(dt);updBullets(dt);updGrenades(dt);updStones(dt);ambTick(rdt);
   if(kc){kc.t+=rdt;if(kc.phase==='fly'){if(!bullets.includes(kc.b)){if(kc.victim.alive)kc=null;else{kc.phase='hold';kc.t=0;kc.dir=kc.b.v.clone().normalize();kcHold();}}else if(kc.t>9)kc=null;}else if(kc.t>1.7)kc=null;}
   alarm.cool-=dt;if(!alarm.on){if(alarm.runner&&!alarm.runner.alive){alarm.runner=null;alarm.cool=10;say('Runner down');}else if(alarm.runner&&alarm.runner.state!=='alarm'){alarm.runner=null;alarm.cool=2;}else if(!alarm.runner&&alarm.cool<=0&&enemies.some(e=>e.alive&&e.state==='combat'))raise();}
   if(alarm.on){alarm.lm.material.color.set(Math.sin(tNow*10)>0?0xff3020:0x5a1a14);if(reinfT>0){reinfT-=dt;if(reinfT<=0){const k=alarm.know||Ppos();for(let i=0;i<DF.reinf;i++){const e=spawn({x:CFG.reinf[0]-DF.reinf+1+i*2,z:CFG.reinf[1]+(i%2)*1.5,y:CFG.reinf[2]||0},i,true);e.state='combat';e.sus=1;e.last={...k};e.lostT=3;e.mode=e.flanker?'flank':'push';}say('Reinforcements have arrived',3);}}}

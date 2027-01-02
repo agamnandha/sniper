@@ -292,10 +292,10 @@ void main(){vec3 c;vec4 pc=rp*vec4(v*2.0-1.0,1.0,1.0);vec2 vel=(v-(pc.xy/pc.w*0.
  return{U,S:SU,POST:POSTX,sync,mountains,water,waterMat,sweep,guns,tag:g=>{g.userData.metal=1;return g;},
   frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();if(capT&&--capT===0)capture();BAT.frame();},
   // called once a contract is built: palette extras, clouds, reflections and the grade for this map
-  load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);{const wx=(DF&&DF.wx)||MS.wx;SU.sRain.value=wx==='rain'?1:0;SU.sWet.value=MS.wet!==undefined?MS.wet:wx==='rain'?.85:wx==='storm'?.08:MS.snow?.3:n?.2:.13;if(MS.snow){SU.sPudC.value.set(.5,.62,.74);SU.sDamp.value=.88;SU.sF0.value=.1;}else{SU.sPudC.value.set(.34,.34,.34);SU.sDamp.value=.62;SU.sF0.value=.04;}}
+  load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);{const wx=(DF&&DF.wx)||MS.wx;SU.sRain.value=wx==='rain'?1:0;SU.sWet.value=wx==='rain'?(MS.wx==='rain'&&MS.wet!==undefined?MS.wet:.85):MS.wet!==undefined?MS.wet:wx==='storm'?.08:MS.snow?.3:n?.2:.13;if(MS.snow){SU.sPudC.value.set(.5,.62,.74);SU.sDamp.value=.88;SU.sF0.value=.1;}else{SU.sPudC.value.set(.34,.34,.34);SU.sDamp.value=.62;SU.sF0.value=.04;}}
    SU.sCubeK.value=0;SU.sCube.value=null;sync();envMake();guns();sweep();capT=2;vmH.intensity*=.74;
    if(POSTX){const g=MS.grade||'saturate(1.14) contrast(1.05)',f=(k,d)=>{const m=g.match(new RegExp(k+'\\(([\\d.]+)\\)'));return m?+m[1]:d;};POSTX.sat=f('saturate',1);POSTX.con=f('contrast',1);POSTX.bri=f('brightness',1);}}};})();
 const POST=VIS.POST;
 // The colour grade is done in the film pass when that is running, and by a page filter otherwise.
 const baseFilter=()=>GF===2&&MS&&!(POST&&POST.ok)?(MS.grade||'saturate(1.14) contrast(1.05)'):'none';
-function drawFrame(){VIS.frame();const fp=FP()&&!P.scoped;if(POST&&POST.ok&&GF===2){POST.render(fp);return;}renderer.autoClear=true;renderer.render(scene,camera);if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}}
+function drawFrame(){VIS.frame();const fp=FP()&&!P.scoped&&!(ROPE&&ROPE.hold);if(POST&&POST.ok&&GF===2){POST.render(fp);return;}renderer.autoClear=true;renderer.render(scene,camera);if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}}

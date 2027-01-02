@@ -253,3 +253,59 @@ body.mob #inv{pointer-events:auto;max-height:92vh;overflow:auto;padding:14px 18p
 @media(max-height:520px) and (max-width:780px){.kg{grid-template-columns:40px minmax(0,1fr);column-gap:6px;padding:5px 7px}.kg b{font-size:14px}.kg span{font-size:11.5px;line-height:1.15}.kg em{font-size:10px;letter-spacing:0}.kl{gap:6px}#p-gr .kh span{font-size:12px}#mbody section{padding-top:6px;padding-bottom:6px}}
 /* if the condensed face has not loaded the words run wider: the description keeps to three lines so the page still fits */
 @media(max-height:520px){.kg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.kg em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* objective tasks: a card over the live view, so the player can still see who is coming */
+#job{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(ellipse at center,#0a0d07b0,#0a0d0738 72%);touch-action:none}
+#job[hidden]{display:none}
+.jw{width:min(540px,94vw);background:#141a10f0;border-left:3px solid var(--sand);padding:12px 16px;box-shadow:0 14px 44px #000a}
+.jh b{display:block;font:400 21px 'Saira Stencil One';color:var(--sand)}
+.jh span{display:block;font-size:19px;line-height:1.2;color:#fff}
+.jm{display:block;min-height:22px;font-style:normal;font-size:16px;color:#ff8a76}.jm.ok{color:#b5e09b}
+.jb{margin:4px 0 10px}
+.jn{text-align:center;color:var(--dim);font-size:15px;margin-top:6px}
+.jk{display:flex;gap:8px;flex-wrap:wrap}
+.jk button{font:600 15px 'Barlow Condensed',system-ui,sans-serif;color:var(--sand);background:#23281c;border:1px solid #e6d3ad44;padding:5px 11px 5px 6px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.jk kbd{font:600 14px 'Barlow Condensed',system-ui,sans-serif;background:var(--sand);color:var(--ol);min-width:24px;padding:1px 6px;text-align:center}
+#job.mob .jk button{flex:1;justify-content:center;padding:12px 8px;font-size:17px}
+.jfold{position:relative;height:min(46vh,320px);background:#a98a52;padding:10px 12px;overflow:hidden;cursor:pointer}
+.jpage{position:relative;height:100%;background:#ebe4d0;color:#2b2924;font:700 14px/1.35 'Courier New',monospace;padding:12px 16px;box-shadow:0 2px 8px #0007;transform:rotate(-.5deg);overflow:hidden;text-shadow:none}
+.jpage.r{animation:jpr .2s ease-out}.jpage.l{animation:jpl .2s ease-out}
+@keyframes jpr{from{transform:translateX(48%) rotate(5deg);opacity:.2}}
+@keyframes jpl{from{transform:translateX(-48%) rotate(-5deg);opacity:.2}}
+.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #2b2924;padding-bottom:4px;margin-bottom:10px}
+.ph b{font-size:16px}.ph span{font-size:13px}
+.pr{display:flex;gap:14px}.pr svg{width:88px;height:106px;flex:none;border:1px solid #2b2924}
+.pi b{display:block;font-size:20px;margin-bottom:4px}.pi span{display:block}
+.pl{margin-top:10px}.pl i{display:block;height:6px;background:#2b29242e;margin:6px 0}
+.pc{font-size:13px}.pc b{display:block;font-size:30px;letter-spacing:.06em;margin:0 0 6px}
+.pt{border-collapse:collapse;width:100%}.pt td{border:1px solid #2b292488;padding:3px 8px}.pt td:first-child{width:34%;font-weight:400}
+.ps{position:absolute;right:20px;bottom:16px;font:700 26px 'Courier New',monospace;border:3px solid;padding:1px 12px;transform:rotate(-12deg);letter-spacing:.1em;opacity:.82}
+.ps.p{color:#b3261a}.ps.h{color:#24508c}.ps.v{color:#2b2924}
+.jvf i{position:absolute;width:26px;height:26px;border:2px solid #fff;opacity:.9;pointer-events:none}
+.jvf i:nth-child(1){left:5px;top:5px;border-right:0;border-bottom:0}.jvf i:nth-child(2){right:5px;top:5px;border-left:0;border-bottom:0}.jvf i:nth-child(3){left:5px;bottom:5px;border-right:0;border-top:0}.jvf i:nth-child(4){right:5px;bottom:5px;border-left:0;border-top:0}
+.jfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.jfl.on{animation:jfl .35s ease-out}
+@keyframes jfl{from{opacity:.95}to{opacity:0}}
+.jrope{position:relative;height:132px;background:#0d110a;border:1px solid #e6d3ad33;cursor:pointer;overflow:hidden}
+.js{position:absolute;left:-2%;right:-2%;height:14px;margin-top:-7px;background:repeating-linear-gradient(115deg,#c2a468 0 7px,#8c7244 7px 13px);border-radius:7px;opacity:.55;transition:opacity .3s,transform .3s}
+.jrope.n3 .js:nth-child(1){top:25%}.jrope.n3 .js:nth-child(2){top:50%}.jrope.n3 .js:nth-child(3){top:75%}
+.jrope.n2 .js:nth-child(1){top:33.3%}.jrope.n2 .js:nth-child(2){top:66.6%}
+.js.on{opacity:1}.js.cut{opacity:.16;transform:translateY(9px) rotate(-1.2deg)}
+#job.case .js{height:18px;margin-top:-9px;border-radius:2px;background:linear-gradient(#9aa09a,#5c625e)}
+.jz{position:absolute;height:28px;margin-top:-14px;border:2px solid #fff;background:#fff3;pointer-events:none}
+.jbl{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--red);pointer-events:none}
+.jbl:before{content:'';position:absolute;left:-6px;top:0;border:7.5px solid transparent;border-top:12px solid var(--red)}
+.jord{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+.jord b{width:40px;height:40px;display:grid;place-items:center;font:400 22px 'Saira Stencil One';border:1px solid #e6d3ad55;color:var(--dim)}
+.jord b.done{background:var(--sand);color:var(--ol)}.jord b.next{border:2px solid #fff;color:#fff}
+.jsw{display:flex;gap:12px;justify-content:center}
+.jsw i{position:relative;width:66px;height:112px;background:#0d110a;border:2px solid #e6d3ad33;cursor:pointer}
+.jsw i:before{content:'';position:absolute;left:50%;top:14px;width:8px;height:56px;margin-left:-4px;background:#2c3224;border-radius:4px}
+.jsw i.sel{border-color:#fff}
+.jsw u{position:absolute;left:50%;top:50px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#8a8f7c;transition:top .12s,background .12s}
+.jsw i.up u{top:10px;background:var(--red)}
+.jsw em{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:400 19px 'Saira Stencil One';font-style:normal;color:var(--dim)}
+@media (max-height:520px){.jw{padding:8px 12px;width:min(620px,96vw)}.jh b{font-size:18px}.jh span{font-size:17px}.jm{min-height:18px;font-size:15px}
+ .jfold{height:calc(100vh - 176px);min-height:150px;padding:7px 9px}.jpage{padding:8px 12px;font-size:13px}.ph{margin-bottom:6px;padding-bottom:2px}
+ .pr svg{width:62px;height:75px}.pi b{font-size:17px;margin-bottom:1px}.pl{display:none}.pc b{font-size:22px;margin:0 0 3px}.pt td{padding:1px 8px}.pt tr:nth-child(4){display:none}.ps{font-size:20px;bottom:8px;right:12px}
+ .jn{margin-top:3px;font-size:14px}.jrope{height:96px}.jsw i{height:84px}.jsw i:before{top:8px;height:40px}.jsw u{top:30px}.jsw i.up u{top:6px}.jsw em{bottom:0;font-size:17px}
+ .jord{margin:2px 0 8px}.jord b{width:34px;height:34px;font-size:19px}#job.mob .jk button{padding:9px 6px}}
+@media (prefers-reduced-motion:reduce){.jpage.r,.jpage.l{animation:none}}

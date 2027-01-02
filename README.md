@@ -31,6 +31,9 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - Guard types: heavies, spotters and marksmen
 - Weather: dust fronts and rain that change what guards can see and hear
 - Yellow markers over every place you still have to go
+- Objectives are small tasks, not a held key: flip through a folder and photograph the page the brief asks for, stop a moving blade on each strand to cut a hostage free, throw a charge's switches in the printed order, spring the latches on a case. The world keeps running behind them
+- On hostage contracts you slide in down a rope from a hovering helicopter and are winched out from the flare
+- The exit is a burning flare: a lit tip, sparks, a glow on the ground and red smoke that leans with the wind
 - A kill camera on long headshots and a beat of slow motion on kills (one switch in the pause menu turns both off)
 - Career points, ranks, medals and a service record
 - A menu of pages over the live map, none of which scrolls: a grid of levels, separate pages for weapons, mods and gear, a picture of every one of them, and a loading screen around every map
@@ -107,6 +110,7 @@ The pictures are kept in the repository, so a normal build needs nothing extra. 
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
 | `16b-gun-models` | the detailed gun models, used in the menu and in the player's hands, the parts fitted to them and the Workshop's live picture |
 | `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |
+| `17b-tasks` | the objective tasks (documents, bindings, charges, the case) and the rope insertion and extraction |
 | `18-hud` | objectives, minimap, markers |
 | `19-missions` | every contract's map and rules |
 | `20` to `23` | career, medals and run mode, main loop, menu, settings and touch controls |
