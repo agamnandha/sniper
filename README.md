@@ -15,7 +15,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - A training course, an endless Holdout mode, a daily contract with modifiers, and Run mode: five random contracts on one life with an upgrade to pick after each
 - Three difficulties, first person throughout
 - A loadout before each contract: bolt-action or semi-automatic long gun; carbine, shotgun or machine gun; silenced pistol; plus gear earned by rank
-- A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts. Its picture of the gun is drawn live, with the parts you have fitted
+- A workshop: barrels, magazines, optics, a bipod and more, two to a gun, unlocked by the stars you earn on contracts. Its picture of the gun is drawn live, with the parts you have fitted, and the same parts show on the gun in your hands
 - Raised starts are real hills: every face can be walked, with a worn way up, and no staircases
 - Gadgets: a recon drone that tags guards, night vision, a thermal scope and tripwire charges
 - Scenery and light built in code: mountains shaped by simulated erosion, a sea of summed waves, a scattering-style sky with low haze and light shafts, a raymarched cloud layer, paint that chips to bare steel and rust, plaster broken back to brick, grime, puddles that mirror a cube map captured from each map, and a film pass (motion blur, bloom, filmic highlights, grading). Graphics levels scale it down and Auto steps down by itself if the frame rate drops
@@ -23,7 +23,7 @@ To host it, turn on GitHub Pages for this repository (Settings, Pages, deploy fr
 - A jeep and a motorbike you can drive, ram with and shoot from
 - Buildings you can go into: a doorway, window openings to shoot from, and in tall ones an upper floor reached by stairs inside
 - Destruction: rifle rounds go through wood, canvas and thin sheet metal; crates break up; fuel drums burn and explode and set each other off; a knocked-out vehicle blows if it is hit hard again
-- Stealth: sight cones, hearing, bodies being found, alarm runners, takedowns, thrown stones
+- Stealth: sight cones, hearing, alarm runners, takedowns, thrown stones. A guard who sees a body walks over and kneels by it before the alarm is raised, which is the moment to stop him
 - Guards that work together: some flank, one throws a grenade when you sit tight, a wounded man is pulled into cover
 - Guards that carry their weapons low and shoulder them to fight, flinch by where they are hit, limp, lean out past cover, and fall knees first
 - Sound by surface: footsteps and bullet strikes differ on sand, stone, wood, metal, snow, sandbags and standing water, and rain drips in puddles
@@ -105,7 +105,7 @@ The pictures are kept in the repository, so a normal build needs nothing extra. 
 | `07c-batch` | drawing: still meshes that share a material are drawn together, and leave the batch the moment they move, change or go |
 | `11-audio`, `12-music` | sound effects (generated in code, plus the headshot recordings) and the music |
 | `14-ai`, `15-squad-behaviour` | guard state machine, flanking, grenades, helping the wounded |
-| `16b-gun-models` | the detailed gun models for the menu, the parts fitted to them and the Workshop's live picture |
+| `16b-gun-models` | the detailed gun models, used in the menu and in the player's hands, the parts fitted to them and the Workshop's live picture |
 | `16-weapons`, `17-player` | weapon table, loadout and workshop, firing, penetration and destruction, gadgets, movement and mantling |
 | `18-hud` | objectives, minimap, markers |
 | `19-missions` | every contract's map and rules |

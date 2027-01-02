@@ -289,7 +289,7 @@ void main(){vec3 c;vec4 pc=rp*vec4(v*2.0-1.0,1.0,1.0);vec2 vel=(v-(pc.xy/pc.w*0.
     if(fp){renderer.autoClear=false;renderer.clearDepth();renderer.render(vmS,vmC);renderer.autoClear=true;}}catch(e){ok=false;renderer.setRenderTarget(null);}}};}catch(e){return null;}})();
 
  let fr=0;
- return{U,S:SU,POST:POSTX,sync,mountains,water,waterMat,sweep,tag:g=>{g.userData.metal=1;return g;},
+ return{U,S:SU,POST:POSTX,sync,mountains,water,waterMat,sweep,guns,tag:g=>{g.userData.metal=1;return g;},
   frame(){U.tm.value=(performance.now()%3600000)/1000;if(++fr%45===0)sweep();if(capT&&--capT===0)capture();BAT.frame();},
   // called once a contract is built: palette extras, clouds, reflections and the grade for this map
   load(){const e=MS.env,n=!!MS.night;U.night.value=n?1:0;U.cov.value=e.cloud?(MS.cov!==undefined?MS.cov:COV[MS.name]||.5):0;U.cc.value.set(e.cloud||0xffffff).lerp(new THREE.Color(0xffffff),.4);{const wx=(DF&&DF.wx)||MS.wx;SU.sRain.value=wx==='rain'?1:0;SU.sWet.value=MS.wet!==undefined?MS.wet:wx==='rain'?.85:wx==='storm'?.08:MS.snow?.3:n?.2:.13;if(MS.snow){SU.sPudC.value.set(.5,.62,.74);SU.sDamp.value=.88;SU.sF0.value=.1;}else{SU.sPudC.value.set(.34,.34,.34);SU.sDamp.value=.62;SU.sF0.value=.04;}}

@@ -27,7 +27,7 @@ function gunLab(){if(GLAB)return GLAB;const T=THREE,R=renderer,G={VM};
   grp=(p,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.set(rx,ry,rz);p.add(g);return g;};
  const MODELS={
   // the game's own long rifle, with its hands taken away and its parts given steel and oiled wood
-  rifle:(dmr)=>{G.VM.arm(dmr?'dmr':'rifle','carb');const src=G.VM.guns[0],hid=[];G.VM.arms.forEach(a=>{if(a.parent&&a.parent.parent===src){hid.push([a.parent,a.parent.visible]);a.parent.visible=false;}});if(G.VM.sup){hid.push([G.VM.sup,G.VM.sup.visible]);G.VM.sup.visible=false;}
+  rifle:(dmr)=>{G.VM.arm(dmr?'dmr':'rifle','carb',true);const src=G.VM.guns[0],hid=[];G.VM.arms.forEach(a=>{if(a.parent&&a.parent.parent===src){hid.push([a.parent,a.parent.visible]);a.parent.visible=false;}});if(G.VM.sup){hid.push([G.VM.sup,G.VM.sup.visible]);G.VM.sup.visible=false;}
    src.updateMatrixWorld(true);const g=src.clone(true);hid.forEach(([o,v])=>o.visible=v);g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.setScalar(1);
    g.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=true;const m=o.material,c=m.color?m.color.getHex():0;if(m.roughness<.2){o.material=LENS;return;}
     o.material=c===0x5a3d26?W(0x5e3c22):c===0x4a3220?W(0x46301c):c===0x8a8a84||c===0x6a6a64?S(BRT,.28):c===0x161616?P(0x151515,.8):c===0x2b2b26?S(0x40434a,.36):S(0x2b2d32,.4);});return g;},
@@ -134,7 +134,8 @@ function gunLab(){if(GLAB)return GLAB;const T=THREE,R=renderer,G={VM};
     const t=s.top;if(t[3]>t[2])each(g,(c,b)=>{const z=(b.min.z+b.max.z)/2;if(b.min.y>=t[0]&&z>t[2]&&z<t[3])c.visible=false;});scopeAt(g,t[0],t[1]);},
    bipod(g,s){bipodAt(g,s.bip[0],s.bip[1]);},
    ext(g,s,o,k){const K=P(0x1a1b1d,.58),B=P(0x0d0d0e,.5),A=S(0x2b2d32,.4),D=S(DARK,.46);
-    if(k==='dmr'){bx(g,.043,.078,.08,A,0,-.2,-.122,.004).rotation.x=.05;bx(g,.047,.01,.085,A,0,-.243,-.124,.003).rotation.x=.05;}
+    if(k==='dmr'&&o.mag){bx(o.mag,.043,.075,.074,A,0,-.166,.012,.004);bx(o.mag,.047,.01,.08,A,0,-.208,.012,.003);}   // in the hands: on the magazine itself, so it drops with it
+    else if(k==='dmr'){bx(g,.043,.078,.08,A,0,-.2,-.122,.004).rotation.x=.05;bx(g,.047,.01,.085,A,0,-.243,-.124,.003).rotation.x=.05;}
     else if(k==='carb'){const m=g.userData.mag;bx(m,.024,.062,.062,K,0,-.116,0,.004);bx(m,.027,.008,.066,B,0,-.149,0,.003);for(const q of[-1,1])bx(m,.002,.05,.01,B,q*.0125,-.116,.012,.0006);}
     else if(k==='shot'){each(g,(c,b)=>{if(b.max.z<-.58&&b.min.z>-.63&&b.max.y<.002)c.visible=false;});cz(g,.0118,.135,S(0x30333a,.38),0,-.014,-.655,20);lat(g,[[.0118,.016],[.014,.012],[.014,-.012],[.011,-.018],[0,-.018]],D,0,-.014,-.735,16);bx(g,.036,.05,.02,D,0,.002,-.69,.004);}
     else{bx(g,.026,.04,.046,K,0,-.128,.071,.004).rotation.x=.16;bx(g,.031,.008,.058,B,0,-.152,.075,.003).rotation.x=.16;}},
@@ -143,7 +144,9 @@ function gunLab(){if(GLAB)return GLAB;const T=THREE,R=renderer,G={VM};
     else if(k==='shot'){const h=grp(g,0,-.03,.112,-.3);bx(h,.034,.1,.044,K,0,-.05,0,.009);for(let i=0;i<5;i++)bx(h,.036,.004,.028,P(0x0c0c0d,.6),0,-.03-i*.014,0,.001);bx(g,.046,.074,.03,S(0x30333a,.38),0,0,.128,.006);
      bx(g,.016,.016,.3,K,0,.014,.29,.004);bx(g,.016,.016,.3,K,0,-.052,.295,.004).rotation.x=-.17;bx(g,.04,.12,.016,PAD,0,-.036,.448,.006);}
     else{bx(g,.042,.042,.026,A,0,.008,.186,.005);cz(g,.012,.2,D,0,.02,.29,14);bx(g,.013,.013,.2,K,0,-.043,.29,.004).rotation.x=-.3;bx(g,.013,.09,.013,K,0,-.03,.385,.004);bx(g,.03,.112,.012,PAD,0,-.02,.396,.004);}}},
-  model=(k,parts)=>{const g=MODELS[k](),s=SPEC[k],o={};for(const p of['long','brake','optic','bipod','ext','light'])if(parts&&parts.includes(p)&&PARTS[p])PARTS[p](g,s,o,k);return g;};
+  // fit puts parts onto a gun that already exists; model builds a gun and fits it
+  fit=(g,k,parts,o={})=>{const s=SPEC[k];for(const p of['long','brake','optic','bipod','ext','light'])if(parts&&parts.includes(p)&&PARTS[p])PARTS[p](g,s,o,k);return o;},
+  model=(k,parts)=>{const g=MODELS[k]();g.userData.dz=fit(g,k,parts).dz||0;return g;};
  // ---- the picture: the model in a small studio, fitted to the frame and drawn once into a canvas. box keeps the framing of a
  // gun steady while its parts change, by fitting the frame to the gun with every part it can take.
  const FIT={},VIEW={rifle:-.42,dmr:-.42,carb:-.42,shot:-.42,lmg:-.5,pistol:-.5};
@@ -158,7 +161,7 @@ function gunLab(){if(GLAB)return GLAB;const T=THREE,R=renderer,G={VM};
   const px=new Uint8Array(Wd*Hd*4);R.readRenderTargetPixels(rt,0,0,Wd,Hd,px);R.setRenderTarget(null);R.setClearColor(oc,oa);R.shadowMap.enabled=sh;R.shadowMap.autoUpdate=au;R.shadowMap.needsUpdate=true;rt.dispose();
   const x=cv.getContext('2d'),im=x.createImageData(Wd,Hd);for(let y=0;y<Hd;y++)im.data.set(px.subarray((Hd-1-y)*Wd*4,(Hd-y)*Wd*4),y*Wd*4);x.putImageData(im,0,0);
   sc.traverse(q=>{if(q.isMesh)q.geometry.dispose();});if(key.shadow.map)key.shadow.map.dispose();};
- return GLAB={MODELS,model,picture};}
+ return GLAB={MODELS,model,fit,picture};}
 // A gun with the given parts fitted. The two rifles are copied from the first-person model, which is put back afterwards.
 function gunModel(k,parts){const g=gunLab().model(k,parts||[]);if(k==='rifle'||k==='dmr')VM.arm(W[0].k,W[1].k);return g;}
 // The Workshop's live picture: draw the gun on show with the parts now fitted. Each look is drawn once and kept.

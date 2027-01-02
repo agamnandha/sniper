@@ -69,14 +69,6 @@ function carKit(col,len,y0,wz,o={}){const g=new THREE.Group(),hz=len/2,B=(a,b,c,
  const gl=[];if(o.cab!==undefined){const cz=o.cab;for(const s of[-1,1])gl.push([B(.03,.5,.9,.008),at4(s*1.012,1.88,cz)]);gl.push([B(1.7,.5,.03,.008),at4(0,1.88,cz-.762)]);dk.push([cylG(.05,.05,1.3,7),at4(.88,2.3,cz+.82)]);dk.push([cylG(.3,.3,.9,10),at4(-1.02,.62,cz+1.5,0,0,Math.PI/2)]);}
  const mesh=(L,mat,rub)=>{if(!L.length)return;const m=new THREE.Mesh(mergeGeo(L),mat);m.castShadow=true;if(rub)m.userData.rub=1;g.add(m);};
  mesh(dk,M(0x2a2a26));mesh(bd,M(col));mesh(sf,M(0x1c1a17),1);mesh(lt,LAMPM,1);mesh(tl,TAILM,1);mesh(gl,GLASSM,1);return g;}
-// the same for a motorbike: forks, lamp, mudguards, engine, exhaust, grips and pegs
-function bikeKit(){const g=new THREE.Group(),B=(a,b,c,r=.012)=>BV(a,b,c,r),dk=[],ch=[],sf=[];
- for(const s of[-1,1]){ch.push([cylG(.026,.026,.78,6),at4(s*.1,.74,-.66,.17)]);sf.push([B(.11,.09,.09,.03),at4(s*.34,1.12,-.62)]);ch.push([cylG(.012,.012,.2,5),at4(s*.3,1.26,-.6)]);dk.push([B(.05,.07,.1),at4(s*.3,1.38,-.6)]);}
- for(const z of[-.72,.72]){dk.push([B(.17,.035,.5,.012),at4(0,.8,z)]);for(const e of[-1,1])dk.push([B(.17,.035,.22,.012),at4(0,.73,z+e*.32,e*.7)]);}
- dk.push([B(.34,.3,.42,.04),at4(0,.5,-.02)]);for(let i=0;i<4;i++)ch.push([B(.38,.02,.3,.004),at4(0,.42+i*.06,-.02)]);ch.push([cylG(.05,.06,.95,8),at4(.17,.42,.42,Math.PI/2-.06)]);
- dk.push([cylG(.11,.11,.1,10),at4(0,1.0,-.8,Math.PI/2)]);dk.push([B(.5,.03,.06),at4(0,.4,.12)]);dk.push([B(.03,.3,.03),at4(-.14,.24,.2,0,0,.5)]);
- const mesh=(L,mat,rub)=>{const m=new THREE.Mesh(mergeGeo(L),mat);m.castShadow=true;if(rub)m.userData.rub=1;g.add(m);};mesh(dk,M(0x2a2a26));mesh(ch,M(0x8a8c86));mesh(sf,M(0x161512),1);
- const hl=new THREE.Mesh(cylG(.09,.09,.02,10),LAMPM);hl.rotation.x=Math.PI/2;hl.position.set(0,1.0,-.86);hl.userData.rub=1;g.add(hl);const tl=new THREE.Mesh(BV(.1,.06,.03,.008),TAILM);tl.position.set(0,.84,1.02);tl.userData.rub=1;g.add(tl);return g;}
 // hoops, a rolled rim and a bung on a drum
 let DRUMG=null;
 function drumKit(b){if(!DRUMG){const L=[];for(const y of[-.19,.19])L.push([new THREE.TorusGeometry(.425,.022,5,14),at4(0,y,0,Math.PI/2)]);for(const y of[-.54,.54])L.push([new THREE.TorusGeometry(.415,.02,5,14),at4(0,y,0,Math.PI/2)]);L.push([cylG(.05,.05,.03,7),at4(.22,.56,.1)]);L.push([cylG(.03,.03,.03,6),at4(-.2,.56,-.14)]);DRUMG=mergeGeo(L);}

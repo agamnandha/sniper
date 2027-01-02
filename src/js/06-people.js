@@ -54,6 +54,8 @@ function makeHuman(o){const g=new THREE.Group();g.rotation.order='YXZ';g.userDat
  hb(BX(.8,1.5,.65),-.12,'body');hb(new THREE.SphereGeometry(.29,8,6),.9,'head');
  const blob=new THREE.Mesh(blobGeo,blobMat);blob.rotation.x=-Math.PI/2;blob.position.y=.04;g.add(blob);
  return{blob,g,hits,hip,up,gun,guns,L,R,aL,aR,armed,blind,hat,bound:!!o.bound};}
+// a seated body: on a seat with the feet on the floor, or astride a motorbike and leaning to the bars
+function sit(h,bike){h.hip.position.y=bike?.62:.5;for(const[q,s]of[[h.L,1],[h.R,-1]]){q.h.rotation.x=bike?1.2:1.45;q.h.rotation.z=s*(bike?.32:.08);q.k.rotation.x=bike?-1.5:-1.45;}h.up.rotation.x=bike?-.32:-.04;h.up.rotation.y=0;if(h.armed){h.gun.position.y=.58;h.gun.rotation.z=0;}}
 function pose(h,ph,amp,cr){const s=Math.sin(ph),c=Math.cos(ph);
  h.hip.position.y=.9-.38*cr+Math.cos(ph*2)*.035*amp;
  h.L.h.rotation.x=s*amp+cr;h.L.k.rotation.x=-1.5*amp*Math.max(0,c)-cr*1.9;

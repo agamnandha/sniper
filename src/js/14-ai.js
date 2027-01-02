@@ -8,7 +8,7 @@ function breakAlarm(p){if(!alarm.pos||alarm.on)return;const r=alarm.runner;alarm
  if(r&&r.alive){r.state='search';r.sp=alarm.know||{x:r.x,y:r.y,z:r.z};r.spT=8;r.spW=0;r.route=null;}say('Alarm box destroyed. They cannot call for help.',3.5);}
 function soundAlarm(e){alarm.on=true;alarm.runner=null;stats.alarm=true;reinfT=15;siren();alarm.lm.material.color.set(0xff3020);say('The alarm is up. Reinforcements on the way.',3.5);
  const k=alarm.know||{x:e.x,y:0,z:e.z};e.state='search';e.sp={...k};e.spT=8;e.spW=0;e.sus=.8;e.route=null;enemies.forEach(o=>{if(o!==e)hear(o,k,.7);});}
-function combat(e){if(!e.alive||e.state==='combat'||e.ride)return;stats.seen=true;e.state='combat';e.sus=1;e.fireT=.9+Math.random()*.8;e.last=Ppos();e.lostT=0;e.spotted=true;e.route=null;e.fw=null;
+function combat(e){if(!e.alive||e.state==='combat'||e.ride)return;if(e.body){e.body.rep=true;e.body=null;}stats.seen=true;e.state='combat';e.sus=1;e.fireT=.9+Math.random()*.8;e.last=Ppos();e.lostT=0;e.spotted=true;e.route=null;e.fw=null;
  e.mode=!e.static&&e.flanker&&dist(e,P)>40?'flank':'peek';e.modeT=1.5+Math.random()*2;bark(e,'alert');
  enemies.forEach(o=>{if(o!==e&&dist(o,e)<35)hear(o,Ppos(),.85);});raise(Ppos());
  if(e.spot&&!e.called){e.called=true;say('The spotter has called in your position',4);tone(1200,.05,.08,'square');tone(1200,.05,.08,'square',0,.14);enemies.forEach(o=>{if(o!==e&&o.alive&&!o.script&&!o.civ&&!o.duel&&!o.hunt&&!o.ride&&dist(o,e)<95){hear(o,Ppos(),.95);if(dist(o,P)<110)combat(o);}});}}
@@ -104,13 +104,19 @@ function updEnemy(e,dt){
  if(e.carried){e.wp+=dt*3;e.cr+=(1-e.cr)*Math.min(1,dt*8);e.px=e.x;e.pz=e.z;pose(e.h,e.wp,.25,e.cr);place(e);return;}
  if(e.hidden&&e.state!=='patrol'){e.hidden=false;e.g.visible=true;}
  if(e.glint){const on=e.mark?e.state==='combat'&&e.see&&e.fireT<1.1:Math.sin(tNow*1.9+e.ph)>.55;e.glint.visible=on;if(on){const cd=camera.position.distanceTo(e.g.position);e.glint.position.set(e.x-Math.sin(e.yaw)*.35,e.y+1.66-.4*e.cr,e.z-Math.cos(e.yaw)*.35);e.glint.scale.setScalar(Math.max(.35,cd*(e.mark?.02:.013))*camera.fov/70);}}
- if(e.ride){e.yaw=e.rideYaw!==undefined?e.rideYaw:-Math.PI/2;pose(e.h,0,0,.9);e.h.gun.rotation.x=-.3;place(e);return;}
+ // crews sit: astride a bike, on a seat in a car, truck or helicopter. The gunner in the back of a pursuit car stays crouched to fire over the cab.
+ if(e.ride){e.yaw=e.rideYaw!==undefined?e.rideYaw:-Math.PI/2;const v=e.ride;if(v.k==='car'&&e.sh)pose(e.h,0,0,.9);else{sit(e.h,v.k==='bike');e.sat=1;}e.h.gun.rotation.x=-.3;place(e);return;}
+ if(e.sat){e.sat=0;e.h.L.h.rotation.z=e.h.R.h.rotation.z=0;}
  e.chk-=dt;
  if(e.chk<=0){if(!e.static&&blocked(e.x,e.z,e.y,.05))unstick(e);e.chk=.15+Math.random()*.05;const eye=new V3(e.x,e.y+1.7-.4*e.cr,e.z),pc=chest(),d=eye.distanceTo(pc),vis=MS.night?(lit()?1.15:.4):1;
   const R=Math.min(CFG.seeMax||1e9,e.state==='combat'?170*Math.max(vis,.6)*WX.see:Math.min(e.range*DF.see,e.rmax)*WX.see*vis*(P.crouch?.6:1)*(inBush()?.3:1)*(e.state!=='patrol'?1.3:1)*(alarm.on?1.25:1));
   let ok=d<R&&e.cr<.5&&!e.hidden;if(ok&&e.state!=='combat'){const fx_=-Math.sin(e.yaw),fz=-Math.cos(e.yaw);ok=((pc.x-e.x)*fx_+(pc.z-e.z)*fz)/Math.max(.01,Math.hypot(pc.x-e.x,pc.z-e.z))>.42;}
   e.see=ok&&!P.safe&&los(eye,pc);e.seeD=d;e.R=R;
-  if(e.state!=='combat'&&e.state!=='flee')for(const b of enemies)if(!b.alive&&!b.found&&!b.ride&&b.dT>=1&&dist(b,e)<24&&los(eye,new V3(b.x,b.y+.4,b.z))){b.found=true;const bp={x:b.x,y:b.y,z:b.z};hear(e,bp,.75);say(CFG.noKill?'A guard found a man down':'A guard found a body');raise(bp);}}
+  // A body: a guard notices one in front of him, from closer in the dark unless it lies under a lamp. He walks over and kneels
+  // by it, and only then is the alarm raised and the men nearby told. Kill him first and the body is undiscovered again.
+  if(e.state!=='combat'&&e.state!=='flee'&&e.state!=='alarm'&&!e.body){const fx_=-Math.sin(e.yaw),fz=-Math.cos(e.yaw);for(const b of enemies){if(b.alive||b.ride||b.gone||b.dT<1||b.rep||(b.found&&b.fby&&b.fby.alive&&b.fby.body===b))continue;
+    const bd=dist(b,e),far=24*WX.see*(MS.night&&!lamps.some(l=>l.on&&Math.hypot(l.x-b.x,l.z-b.z)<(l.r||9))?.5:1);if(bd>far||(bd>3&&((b.x-e.x)*fx_+(b.z-e.z)*fz)/bd<.2)||!los(eye,new V3(b.x,b.y+.4,b.z)))continue;
+    b.found=true;b.fby=e;e.body=b;e.bodyT=0;hear(e,{x:b.x,y:b.y,z:b.z},.75);say(CFG.noKill?'A guard has seen a man down':'A guard has seen a body');break;}}}
  if(e.state==='patrol'||e.state==='search'){if(e.see){e.sus+=dt*DF.rate*(P.sneak||1)*(.22+1*Math.max(0,1-e.seeD/e.R))*(e.state==='search'?1.4:1);if(e.sus>=1)combat(e);}else e.sus=Math.max(0,e.sus-dt*.16);}
  e.crT=0;if(e.duck>0){e.duck-=dt;e.crT=1;}const mob=!e.static;
  if(e.state==='combat'){
@@ -131,8 +137,10 @@ function updEnemy(e,dt){
     else if(navTo(e,e.last,4.2,dt))e.mode='push';}}
   if(e.lostT>18){e.state='search';e.sp={...e.last};e.spT=8;e.spW=0;e.sus=.9;e.route=null;}}
  else if(e.state==='search'){e.spW+=dt;
-  if(mob&&!e.see){if(navTo(e,e.sp,2.8,dt)||e.spW>14){e.yaw+=dt*1.3;e.spT-=dt;}}else{turnTo(e,e.see?P.x:e.sp.x,e.see?P.z:e.sp.z,dt*3);e.spT-=dt;}
-  if(e.spT<=0){if(e.sus<.5){e.state='patrol';e.route=null;}else e.spT=3;}}
+  if(e.body&&!e.see){const b=e.body,at=!mob||dist(b,e)<2.3||e.spW>14;if(mob&&!at)navTo(e,b,3.2,dt);else{turnTo(e,b.x,b.z,dt*4);if(mob)e.crT=1;e.bodyT+=dt;
+    if(e.bodyT>(mob?2.6:3.4)){const bp={x:b.x,y:b.y,z:b.z};b.rep=true;e.body=null;e.spT=6;e.sus=Math.max(e.sus,.75);say(CFG.noKill?'A guard found a man down':'A guard found a body');raise(bp);for(const o of enemies)if(o!==e&&o.alive&&o.state==='patrol'&&dist(o,e)<30)hear(o,bp,.5);}}}
+  else if(mob&&!e.see){if(navTo(e,e.sp,2.8,dt)||e.spW>14){e.yaw+=dt*1.3;e.spT-=dt;}}else{turnTo(e,e.see?P.x:e.sp.x,e.see?P.z:e.sp.z,dt*3);e.spT-=dt;}
+  if(e.spT<=0&&!e.body){if(e.sus<.5){e.state='patrol';e.route=null;}else e.spT=3;}}
  else if(e.state==='alarm'){if(!alarm.pos)e.state='patrol';else if(e.hes>0){e.hes-=dt;turnTo(e,alarm.pos.x,alarm.pos.z,dt*4);}else if(navTo(e,alarm.pos,4.4,dt)){e.useT+=dt;if(e.useT>2.5)soundAlarm(e);}}
  else if(e.state==='flee'){if(navTo(e,CFG.flee,4.6,dt))finish(false,'The officer slipped away.');}
  else if(e.path){if(e.wait>0){e.wait-=dt;if(e.wait<=0&&e.hidden){e.hidden=false;e.g.visible=true;}}else if(navTo(e,e.path[e.pi],e.speed,dt)){const hd=e.path[e.pi].hide;e.pi=(e.pi+1)%e.path.length;e.wait=hd||1.5+Math.random()*1.5;if(hd){e.hidden=true;e.g.visible=false;e.spotted=false;}}}

@@ -19,6 +19,12 @@ function nz(v,f,len,type='lowpass',when=0,q=.7){if(!ac||v<=.002)return;const t=a
  const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(fl);fl.connect(g);g.connect(OUT||master);send(g);s.start(t,Math.random()*1.5);s.stop(t+len+.02);}
 function tone(f,v,len,type='square',f2=0,when=0){if(!ac||v<=.002)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len);
  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g);g.connect(OUT||master);o.start(t);o.stop(t+len+.02);}
+// An explosion heard from xd metres away. The sound arrives late over distance: a crack and a thump up close, a long low body,
+// an echo that rolls back after it, and bits coming down nearby. From far off only the dull part is left. sz is the weight.
+function blastSnd(p,xd,sz=1){const w=Math.min(1.1,xd/343),k=.75+.25*sz;at(p.x,p.z,()=>{nz(.3*att(xd,22)*k,5200,.07,'highpass',w,.7);
+  rv(.75,()=>{nz((.95*att(xd,70)+.12)*k,460,1+.3*sz,'lowpass',w);nz(.55*att(xd,110)*k,150,1.5+.5*sz,'lowpass',w+.03);nz(.45*att(xd,40),2400,.32,'lowpass',w);tone(72,.55*att(xd,55)*k,.6+.25*sz,'sine',26,w);if(sz>1.3)tone(44,.5*att(xd,90),1.3,'sine',20,w);});
+  rv(1,()=>nz(.28*att(xd,140)*k,240,2.2,'lowpass',w+.38+Math.min(.5,xd/400)));
+  for(let i=0;i<7;i++)nz(.055*att(xd,24),700+Math.random()*2600,.04+Math.random()*.06,'bandpass',w+.35+Math.random()*1.2,.4+Math.random()*1.2);});}
 const boom=(v,f,len)=>nz(v,f,len),tick=(fr,v=.08,len=.05)=>tone(fr,v,len),att=(d,k=30)=>1/(1+(d/k)*(d/k)),click=(when=0,f=2800,v=.09)=>nz(v,f,.035,'bandpass',when,4);
 function voice(d,seq){if(!ac)return;const v=.17*att(d,45);if(v<.004)return;let w=0;for(const[f1,f2,len]of seq){const t=ac.currentTime+w,o=ac.createOscillator(),fl=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+len);
   fl.type='bandpass';fl.frequency.setValueAtTime(700+Math.random()*500,t);fl.frequency.linearRampToValueAtTime(1100+Math.random()*500,t+len);fl.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);

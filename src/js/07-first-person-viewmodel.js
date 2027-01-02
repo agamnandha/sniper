@@ -1,6 +1,6 @@
 // ---------- first-person viewmodel ----------
 const vmS=new THREE.Scene(),vmC=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.02,10),vmH=new THREE.HemisphereLight(0xffffff,0x555555,.8),vmD=new THREE.DirectionalLight(0xffffff,.8);vmS.add(vmH,vmD);
-const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],MZ=[-1.02,-.68,-.4];let bolt=null,sup=null;vmS.add(root);
+const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],ra=[],MZ=[-1.02,-.68,-.4];let bolt=null,sup=null;vmS.add(root);
  const bx=(p,w,h,d,c,x,y,z,r)=>{const m=new THREE.Mesh(BV(w,h,d,r),M(c));m.position.set(x,y,z);p.add(m);return m;},
   cy=(p,r,l,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,10),M(c));m.rotation.x=Math.PI/2;m.position.set(x,y,z);p.add(m);return m;},
   // lathe: a turned part from a profile of [radius, distance along the barrel]
@@ -47,15 +47,40 @@ const VM=(()=>{const root=new THREE.Group(),guns=[],arms=[],mags=[],la=[],MZ=[-1
    scr(g,0,-.03,.2,1,0x6a6a64);
    arm(g,.04,-.095,.14,.12,.45,.42);la[0]=arm(g,-.012,-.068,-.36,-.62,.8,.42,-1);}
 
-  else if(k===1){bx(g,.06,.09,.34,0x30302c,0,0,-.02);bx(g,.058,.066,.26,0x3a3d33,0,0,-.32);bx(g,.026,.026,.2,0x151515,0,.01,-.54);bx(g,.036,.036,.05,0x101010,0,.01,-.66);bx(g,.05,.08,.24,0x30302c,0,-.01,.27);bx(g,.055,.12,.04,0x1c1c1a,0,-.02,.4);
-   mags[1]=bx(g,.045,.2,.075,0x1c1c1a,0,-.14,-.08);mags[1].rotation.x=.16;bx(g,.045,.1,.05,0x1c1c1a,0,-.09,.11).rotation.x=-.25;bx(g,.012,.05,.012,0x151515,0,.065,-.43);bx(g,.04,.045,.07,0x1c1c1a,0,.068,.02);bx(g,.03,.006,.05,0xe8452c,0,.07,.02).material=new THREE.MeshBasicMaterial({color:0xff5a3c});
-   arm(g,.04,-.125,.165,.12,.45,.42);la[1]=arm(g,-.012,-.055,-.32,-.62,.8,.42,-1);}
-  else{bx(g,.036,.046,.2,0x1c1c1a,0,.03,-.06);bx(g,.034,.11,.05,0x242424,0,-.045,.02).rotation.x=.2;cy(g,.022,.2,0x2e2e2a,0,.032,-.26);bx(g,.01,.03,.06,0x1c1c1a,0,-.02,-.05);mags[2]=bx(g,.026,.1,.04,0x0e0e0e,0,-.06,.024);mags[2].rotation.x=.2;arm(g,.034,-.08,.085,.1,.4,.42);la[2]=arm(g,-.02,-.085,.03,-.55,.5,.42,-1);}}
- const ex={dmr:[bx(mags[0],.044,.12,.074,0x1a1a18,0,-.065,.012),bx(mags[0],.048,.012,.08,0x111111,0,-.128,.012)],
-  shot:[cy(guns[1],.024,.42,0x151515,0,.012,-.5),cy(guns[1],.02,.3,0x1c1c1a,0,-.03,-.46),bx(guns[1],.07,.062,.15,0x5a3d26,0,-.032,-.42),bx(guns[1],.05,.08,.26,0x5a3d26,0,-.01,.27)],
-  lmg:[bx(guns[1],.12,.12,.12,0x2c3326,-.07,-.13,-.08),cy(guns[1],.02,.3,0x151515,0,.01,-.72),bx(guns[1],.012,.2,.012,0x1c1c1a,-.05,-.1,-.6),bx(guns[1],.012,.2,.012,0x1c1c1a,.05,-.1,-.6),bx(guns[1],.03,.03,.3,0x1c1c1a,0,.06,-.3)]};
- ex.lmg[2].rotation.z=-.35;ex.lmg[3].rotation.z=.35;Object.values(ex).flat().forEach(m=>m.visible=false);
- const arm_=(a,b)=>{ex.dmr.forEach(m=>m.visible=a==='dmr');if(bolt)bolt.visible=a!=='dmr';ex.shot.forEach(m=>m.visible=b==='shot');ex.lmg.forEach(m=>m.visible=b==='lmg');if(mags[1])mags[1].visible=b==='carb';MZ[0]=a==='dmr'?-.96:-1.02;MZ[1]=b==='carb'?-.68:b==='shot'?-.72:-.88;};
+  else if(k===1){ra[1]=arm(g,.04,-.125,.165,.12,.45,.42);la[1]=arm(g,-.012,-.055,-.32,-.62,.8,.42,-1);}
+  else{ra[2]=arm(g,.034,-.08,.085,.1,.4,.42);la[2]=arm(g,-.02,-.085,.03,-.55,.5,.42,-1);}}
+ const ex={dmr:[bx(mags[0],.044,.12,.074,0x1a1a18,0,-.065,.012),bx(mags[0],.048,.012,.08,0x111111,0,-.128,.012)]};ex.dmr.forEach(m=>m.visible=false);
+ // The carbine, shotgun, machine gun and pistol are the detailed menu models (16b-gun-models). Each is built the first time
+ // it is carried, with the parts fitted to it, merged down to one mesh per material, and kept. HOLD says how each sits in the
+ // hands: o is [down, back, scale], mz the muzzle, r and l where the right and left hands go (rl: right hand on a light stock).
+ const HOLD={carb:{o:[-.012,.02,1],mz:-.684,r:[.04,-.125,.165],l:[-.012,-.055,-.32]},shot:{o:[-.006,0,1],mz:-.76,r:[.04,-.092,.2],l:[-.012,-.075,-.3],rl:[.04,-.125,.16]},
+   lmg:{o:[-.008,0,1],mz:-.79,r:[.04,-.13,.17],l:[-.012,-.055,-.32]},pistol:{o:[-.006,-.053,1.12],mz:-.345,r:[.034,-.08,.085],l:[-.02,-.085,.03]}},BODY={},cur=[null,null,null],vmat=new Map();let undo=null;
+ // menu materials carry a studio reflection; in the hands they take the level's light instead
+ const toVM=m=>{let q=vmat.get(m);if(!q){q=m.clone();q.envMap=null;q.userData={};if(q.envMapIntensity>1.5){q.envMapIntensity=.45;q.metalness=.55;q.color.set(0x0b1622);}vmat.set(m,q);}return q;},   // the last is lens glass, kept dark
+  shown=(o,top)=>{for(let q=o;q&&q!==top;q=q.parent)if(!q.visible)return false;return true;},
+  // every visible mesh under top, except those under skip, becomes one mesh per material
+  fuse=(top,skip)=>{top.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(top.matrixWorld).invert(),by=new Map(),old=[];
+   top.traverse(o=>{if(!o.isMesh)return;for(let q=o;q&&q!==top;q=q.parent)if(q===skip)return;old.push(o);if(!shown(o,top))return;if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push([o.geometry,new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)]);});
+   old.forEach(o=>o.parent.remove(o));top.children.slice().forEach(c=>{if(c!==skip&&c.isGroup&&!c.children.length)top.remove(c);});for(const[m,l]of by)top.add(new THREE.Mesh(mergeGeo(l),m));};
+ function body(k,parts){const key=k+'|'+parts.join();if(BODY[key])return BODY[key];const src=gunLab().model(k,parts),h=HOLD[k],wrap=new THREE.Group(),mg=new THREE.Group(),bb=o=>new THREE.Box3().setFromObject(o);
+  // what drops out on a reload: the carbine's magazine, the machine gun's belt box, the pistol's floor plate with a magazine body above it
+  src.updateMatrixWorld(true);
+  if(k==='carb')mg.add(src.userData.mag.parent);
+  else if(k==='lmg')src.children.slice().forEach(c=>{if(!c.visible)return;const b=bb(c);if(!b.isEmpty()&&b.max.y<=-.02&&b.min.z>=-.14&&b.max.z<=0)mg.add(c);});
+  else if(k==='pistol'){src.children.slice().forEach(c=>{if(!c.visible)return;const b=bb(c);if(!b.isEmpty()&&b.max.y<=-.095)mg.add(c);});if(mg.children.length){const m=new THREE.Mesh(BV(.02,.1,.032,.004),mg.children[0].material);m.position.set(0,-.055,.058);m.rotation.x=.16;mg.add(m);}}
+  src.add(mg);src.position.set(0,h.o[0],h.o[1]);src.scale.setScalar(h.o[2]);wrap.add(src);src.traverse(o=>{if(o.isMesh){o.material=toVM(o.material);o.castShadow=o.receiveShadow=false;}});
+  vmS.add(wrap);if(typeof VIS!=='undefined'&&VIS&&VIS.guns)VIS.guns();vmS.remove(wrap);fuse(mg);fuse(src,mg);mg.userData.y=0;
+  return BODY[key]={wrap,mg:mg.children.length?mg:null,dz:(src.userData.dz||0)*h.o[2],light:parts.includes('light')};}
+ // the two rifles are this file's own model: parts are fitted onto it, and taken off again before the next set goes on
+ function fitLong(k,parts){const g=guns[0],kids=new Set(g.children),mk=new Set(mags[0].children),st=g.children.map(c=>[c,c.position.z,c.visible]),pv=g.visible,sv=sup.visible;root.remove(g);g.visible=sup.visible=true;
+  const o=gunLab().fit(g,k,parts,{mag:mags[0]});g.visible=pv;root.add(g);const fresh=[...g.children.filter(c=>!kids.has(c)),...mags[0].children.filter(c=>!mk.has(c))];
+  fresh.forEach(c=>c.traverse(q=>{if(q.isMesh){q.material=toVM(q.material);q.castShadow=q.receiveShadow=false;}}));if(typeof VIS!=='undefined'&&VIS&&VIS.guns)VIS.guns();
+  undo=()=>{fresh.forEach(c=>c.parent.remove(c));st.forEach(([c,z,v])=>{c.position.z=z;c.visible=v;});};sup.visible=sv;return o.dz||0;}
+ // a and b are the long gun and the close gun carried; bare leaves every part off (the menu copies the rifle that way)
+ const arm_=(a,b,bare)=>{ex.dmr.forEach(m=>m.visible=a==='dmr');if(bolt)bolt.visible=a!=='dmr';MZ[0]=a==='dmr'?-.96:-1.02;if(undo){undo();undo=null;}if(bare)return;
+  const fits=k=>attFor(k).map(q=>q.k).sort(),quiet=typeof KIT!=='undefined'&&KIT&&KIT.sup,pa=fits(a).filter(q=>!(q==='brake'&&quiet));if(pa.length)MZ[0]-=fitLong(a,pa);
+  [[1,b],[2,'pistol']].forEach(([s,k])=>{const B=body(k,fits(k)),h=HOLD[k],g=guns[s],r=B.light&&h.rl?h.rl:h.r;if(cur[s]!==B){if(cur[s])g.remove(cur[s].wrap);g.add(B.wrap);cur[s]=B;}
+   mags[s]=B.mg;MZ[s]=h.mz-B.dz;ra[s].position.set(r[0],r[1],r[2]);la[s].position.set(h.l[0],h.l[1],h.l[2]);la[s].userData.y=h.l[1];});};
  [...mags,...la].forEach(m=>{if(m)m.userData.y=m.position.y;});
  const flash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd9a0,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));flash.scale.setScalar(.34);root.add(flash);
  root.scale.setScalar(.74);return{root,guns,arms,flash,MZ,mags,la,bolt,sup,arm:arm_,ly:0,lp:0,sx:0,sy:0,fl:0};})();
